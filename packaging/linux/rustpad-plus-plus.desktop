@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Rustpad++
+GenericName=Text Editor
+Comment=Cross-platform text editor for code and plain text
+Exec=rustpad-plus-plus %F
+Icon=rustpad-plus-plus
+Terminal=false
+Categories=Development;TextEditor;
+StartupWMClass=Rustpad++
+Keywords=editor;code;text;rustpad;

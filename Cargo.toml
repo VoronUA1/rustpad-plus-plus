@@ -1,0 +1,110 @@
+[package]
+name = "rustpad-plus-plus"
+autotests = false
+description = "Rustpad++ cross-platform text editor"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+authors = ["Barış Kısır <bariskisir@gmail.com>"]
+repository = "https://github.com/bariskisir/rustpad-plus-plus"
+
+[features]
+test-support = ["gpui-kit/test-support"]
+
+[dependencies]
+roxmltree = "0.21.2"
+encoding_rs = "0.8"
+md-5 = "0.11"
+sha1 = "0.11"
+trash = "5"
+url = "2"
+anyhow = "1.0"
+chrono = { version = "0.4.45", default-features = false, features = ["clock", "std", "serde"] }
+directories = "6.0.0"
+flate2 = "1.1.11"
+gpui-kit = { version = "0.11.0", default-features = false, features = ["component", "assets", "syntect"] }
+regex = "1.13.2"
+rfd = "0.18.0"
+schemars = { version = "1.2.3", default-features = false, features = ["derive"] }
+semver = "1.0.28"
+serde = { version = "1.0", default-features = false, features = ["derive", "std"] }
+serde_json = "1.0.154"
+sha2 = "0.11.2"
+tar = "0.4.46"
+tempfile = "3.27.0"
+thiserror = "2"
+ureq = { version = "3.5.2", default-features = false, features = ["json", "rustls"] }
+zip = { version = "9.9.0", default-features = false, features = ["deflate"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+gpui-kit = { version = "0.11.0", default-features = false, features = ["x11"] }
+
+[build-dependencies]
+serde_json = "1.0"
+
+[target.'cfg(windows)'.build-dependencies]
+winresource = "0.1"
+
+[dev-dependencies]
+gpui-kit = { version = "0.11.0", default-features = false, features = ["test-support"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+unexpected_cfgs = "warn"
+
+[lints.clippy]
+await_holding_invalid_type = "deny"
+await_holding_lock = "deny"
+dbg_macro = "deny"
+disallowed_methods = "deny"
+expect_used = "deny"
+identity_op = "deny"
+manual_clamp = "deny"
+manual_filter = "deny"
+manual_find = "deny"
+manual_flatten = "deny"
+manual_map = "deny"
+manual_memcpy = "deny"
+manual_non_exhaustive = "deny"
+manual_ok_or = "deny"
+manual_range_contains = "deny"
+manual_retain = "deny"
+manual_strip = "deny"
+manual_try_fold = "deny"
+manual_unwrap_or = "deny"
+needless_borrow = "deny"
+needless_borrowed_reference = "deny"
+needless_collect = "deny"
+needless_late_init = "deny"
+needless_option_as_deref = "deny"
+needless_question_mark = "deny"
+needless_update = "deny"
+redundant_clone = "deny"
+redundant_closure = "deny"
+redundant_closure_for_method_calls = "deny"
+redundant_static_lifetimes = "deny"
+todo = "deny"
+trivially_copy_pass_by_ref = "deny"
+unimplemented = "deny"
+uninlined_format_args = "deny"
+unnecessary_filter_map = "deny"
+unnecessary_lazy_evaluations = "deny"
+unnecessary_sort_by = "deny"
+unnecessary_to_owned = "deny"
+unwrap_used = "deny"
+
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.release]
+lto = "thin"
+debug = "line-tables-only"
+split-debuginfo = "off"
+strip = false
+codegen-units = 4
+
+[profile.profiling]
+inherits = "release"
+debug = "full"
+lto = false
+strip = false

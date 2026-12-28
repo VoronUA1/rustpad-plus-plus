@@ -1,0 +1,12 @@
+/target
+**/*.rs.bk
+*.pdb
+*.old
+.DS_Store
+Thumbs.db
+.idea/
+*.swp
+*.swo
+/temp
+/old
+/dist

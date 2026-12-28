@@ -1,0 +1,594 @@
+[
+  {
+    "name": "normal",
+    "ext": "txt"
+  },
+  {
+    "name": "actionscript",
+    "ext": "as mx",
+    "commentLine": "//",
+    "commentStart": "/*",
+    "commentEnd": "*/"
+  },
+  {
+    "name": "ada",
+    "ext": "ada ads adb",
+    "commentLine": "--",
+    "commentStart": "",
+    "commentEnd": ""
+  },
+  {
+    "name": "asm",
+    "ext": "asm",
+    "commentLine": ";",
+    "commentStart": "",
+    "commentEnd": ""
+  },
+  {
+    "name": "asn1",
+    "ext": "mib",
+    "commentLine": "",
+    "commentStart": "",
+    "commentEnd": ""
+  },
+  {
+    "name": "asp",
+    "ext": "asp aspx",
+    "commentLine": "'"
+  },
+  {
+    "name": "autoit",
+    "ext": "au3",
+    "commentLine": ";",
+    "commentStart": "#CS",
+    "commentEnd": "#CE"
+  },
+  {
+    "name": "avs",
+    "ext": "avs avsi",
+    "commentLine": "#",
+    "commentStart": "/*",
+    "commentEnd": "*/"
+  },
+  {
+    "name": "baanc",
+    "ext": "bc cln",
+    "commentLine": "|"
+  },
+  {
+    "name": "bash",
+    "ext": "bash sh bsh csh bash_profile bashrc profile",
+    "commentLine": "#"
+  },
+  {
+    "name": "batch",
+    "ext": "bat cmd nt",
+    "commentLine": "REM"
+  },
+  {
+    "name": "blitzbasic",
+    "ext": "bb",
+    "commentLine": "",
+    "commentStart": "",
+    "commentEnd": ""
+  },
+  {
+    "name": "c",
+    "ext": "c lex",
+    "commentLine": "//",
+    "commentStart": "/*",
+    "commentEnd": "*/"
+  },
+  {
+    "name": "caml",
+    "ext": "ml mli sml thy",
+    "commentLine": "",
+    "commentStart": "(*",
+    "commentEnd": "*)"
+  },
+  {
+    "name": "cmake",
+    "ext": "cmake",
+    "commentLine": "#"
+  },
+  {
+    "name": "cobol",
+    "ext": "cbl cbd cdb cdc cob cpy copy lst",
+    "commentLine": "*>"
+  },
+  {
+    "name": "csound",
+    "ext": "orc sco csd",
+    "commentLine": ";",
+    "commentStart": "",
+    "commentEnd": ""
+  },
+  {
+    "name": "coffeescript",
+    "ext": "coffee litcoffee",
+    "commentLine": "#",
+    "commentStart": "",
+    "commentEnd": ""
+  },
+  {
+    "name": "cpp",
+    "ext": "cpp cxx cc h hh hpp hxx ino",
+    "commentLine": "//",
+    "commentStart": "/*",
+    "commentEnd": "*/"
+  },
+  {
+    "name": "cs",
+    "ext": "cs",
+    "commentLine": "//",
+    "commentStart": "/*",
+    "commentEnd": "*/"
+  },
+  {
+    "name": "css",
+    "ext": "css",
+    "commentStart": "/*",
+    "commentEnd": "*/"
+  },
+  {
+    "name": "d",
+    "ext": "d",
+    "commentLine": "//",
+    "commentStart": "/*",
+    "commentEnd": "*/"
+  },
+  {
+    "name": "diff",
+    "ext": "diff patch"
+  },
+  {
+    "name": "erlang",
+    "ext": "erl hrl",
+    "commentLine": "%",
+    "commentStart": "",
+    "commentEnd": ""
+  },
+  {
+    "name": "errorlist",
+    "ext": "err",
+    "commentLine": "#"
+  },
+  {
+    "name": "escseq",
+    "ext": "ans",
+    "commentLine": "#"
+  },
+  {
+    "name": "escript",
+    "ext": "src em",
+    "commentLine": "",
+    "commentStart": "",
+    "commentEnd": ""
+  },
+  {
+    "name": "forth",
+    "ext": "forth",
+    "commentLine": "\\",
+    "commentStart": "(",
+    "commentEnd": ")"
+  },
+  {
+    "name": "fortran",
+    "ext": "f for f90 f95 f2k f23",
+    "commentLine": "!"
+  },
+  {
+    "name": "fortran77",
+    "ext": "f77",
+    "commentLine": "C"
+  },
+  {
+    "name": "freebasic",
+    "ext": "bas bi",
+    "commentLine": "",
+    "commentStart": "",
+    "commentEnd": ""
+  },
+  {
+    "name": "go",
+    "ext": "go",
+    "commentLine": "//",
+    "commentStart": "/*",
+    "commentEnd": "*/"
+  },
+  {
+    "name": "gui4cli",
+    "ext": "gui",
+    "commentLine": "//"
+  },
+  {
+    "name": "haskell",
+    "ext": "hs lhs las",
+    "commentLine": "--"
+  },
+  {
+    "name": "hollywood",
+    "ext": "hws",
+    "commentLine": ";",
+    "commentStart": "/*",
+    "commentEnd": "*/"
+  },
+  {
+    "name": "html",
+    "ext": "html htm shtml shtm xhtml xht hta",
+    "commentLine": "",
+    "commentStart": "<!--",
+    "commentEnd": "-->"
+  },
+  {
+    "name": "ini",
+    "ext": "ini inf url wer",
+    "commentLine": ";"
+  },
+  {
+    "name": "inno",
+    "ext": "iss",
+    "commentLine": ";",
+    "commentStart": "",
+    "commentEnd": ""
+  },
+  {
+    "name": "ihex",
+    "ext": "hex"
+  },
+  {
+    "name": "java",
+    "ext": "java",
+    "commentLine": "//",
+    "commentStart": "/*",
+    "commentEnd": "*/"
+  },
+  {
+    "name": "javascript",
+    "ext": "",
+    "commentLine": "//",
+    "commentStart": "/*",
+    "commentEnd": "*/"
+  },
+  {
+    "name": "javascript.js",
+    "ext": "js jsm jsx mjs vue",
+    "commentLine": "//",
+    "commentStart": "/*",
+    "commentEnd": "*/"
+  },
+  {
+    "name": "json",
+    "ext": "json",
+    "commentLine": "",
+    "commentStart": "",
+    "commentEnd": ""
+  },
+  {
+    "name": "json5",
+    "ext": "json5 jsonc",
+    "commentLine": "//",
+    "commentStart": "/*",
+    "commentEnd": "*/"
+  },
+  {
+    "name": "jsp",
+    "ext": "jsp",
+    "commentLine": "//",
+    "commentStart": "/*",
+    "commentEnd": "*/"
+  },
+  {
+    "name": "kix",
+    "ext": "kix",
+    "commentLine": ";",
+    "commentStart": "",
+    "commentEnd": ""
+  },
+  {
+    "name": "lisp",
+    "ext": "lsp lisp",
+    "commentLine": ";"
+  },
+  {
+    "name": "latex",
+    "ext": "tex sty",
+    "commentLine": "%",
+    "commentStart": "",
+    "commentEnd": ""
+  },
+  {
+    "commentLine": "--",
+    "ext": "lua",
+    "name": "lua"
+  },
+  {
+    "name": "makefile",
+    "ext": "mak mk",
+    "commentLine": "#"
+  },
+  {
+    "name": "matlab",
+    "ext": "m",
+    "commentLine": "%",
+    "commentStart": "",
+    "commentEnd": ""
+  },
+  {
+    "name": "mssql",
+    "ext": "tsql",
+    "commentStart": "/*",
+    "commentEnd": "*/",
+    "commentLine": "--"
+  },
+  {
+    "name": "mmixal",
+    "ext": "mms",
+    "commentLine": "%",
+    "commentStart": "",
+    "commentEnd": ""
+  },
+  {
+    "name": "nim",
+    "ext": "nim",
+    "commentLine": "#",
+    "commentStart": "",
+    "commentEnd": ""
+  },
+  {
+    "name": "nncrontab",
+    "ext": "tab spf",
+    "commentLine": "\\",
+    "commentStart": "",
+    "commentEnd": ""
+  },
+  {
+    "name": "nfo",
+    "ext": "nfo"
+  },
+  {
+    "name": "nsis",
+    "ext": "nsi nsh",
+    "commentLine": ";",
+    "commentStart": "/*",
+    "commentEnd": "*/"
+  },
+  {
+    "name": "oscript",
+    "ext": "osx",
+    "commentLine": "//",
+    "commentStart": "/*",
+    "commentEnd": "*/"
+  },
+  {
+    "name": "objc",
+    "ext": "mm",
+    "commentLine": "//",
+    "commentStart": "/*",
+    "commentEnd": "*/"
+  },
+  {
+    "name": "pascal",
+    "ext": "pas pp p inc lpr dpr",
+    "commentStart": "{",
+    "commentEnd": "}"
+  },
+  {
+    "name": "perl",
+    "ext": "pl pm plx t",
+    "commentLine": "#"
+  },
+  {
+    "name": "php",
+    "ext": "php php3 php4 php5 phps phpt phtml",
+    "commentLine": "//",
+    "commentStart": "/*",
+    "commentEnd": "*/"
+  },
+  {
+    "name": "postscript",
+    "ext": "ps",
+    "commentLine": "%"
+  },
+  {
+    "name": "powershell",
+    "ext": "ps1 psm1 psd1",
+    "commentLine": "#",
+    "commentStart": "<#",
+    "commentEnd": "#>"
+  },
+  {
+    "name": "props",
+    "ext": "properties conf cf cfg gitattributes gitconfig gitmodules editorconfig",
+    "commentLine": "#"
+  },
+  {
+    "name": "purebasic",
+    "ext": "pb",
+    "commentLine": "",
+    "commentStart": "",
+    "commentEnd": ""
+  },
+  {
+    "name": "python",
+    "ext": "py pyw pyx pxd pxi pyi",
+    "commentLine": "#"
+  },
+  {
+    "name": "gdscript",
+    "ext": "gd",
+    "commentLine": "#"
+  },
+  {
+    "name": "r",
+    "ext": "r s splus",
+    "commentLine": "#"
+  },
+  {
+    "name": "raku",
+    "ext": "raku rakumod rakudoc rakutest p6 pm6 pod6 t6",
+    "commentLine": "#",
+    "commentStart": "`{",
+    "commentEnd": "}"
+  },
+  {
+    "name": "rebol",
+    "ext": "r2 r3 reb",
+    "commentLine": ";",
+    "commentStart": "",
+    "commentEnd": ""
+  },
+  {
+    "name": "registry",
+    "ext": "reg",
+    "commentLine": ";;",
+    "commentStart": "",
+    "commentEnd": ""
+  },
+  {
+    "name": "rc",
+    "ext": "rc",
+    "commentLine": "//",
+    "commentStart": "/*",
+    "commentEnd": "*/"
+  },
+  {
+    "name": "ruby",
+    "ext": "rb rbw",
+    "commentLine": "#"
+  },
+  {
+    "name": "rust",
+    "ext": "rs",
+    "commentLine": "//",
+    "commentStart": "/*",
+    "commentEnd": "*/"
+  },
+  {
+    "name": "sas",
+    "ext": "sas",
+    "commentLine": "*",
+    "commentStart": "/*",
+    "commentEnd": "*/"
+  },
+  {
+    "name": "scheme",
+    "ext": "scm smd ss",
+    "commentLine": ";"
+  },
+  {
+    "name": "smalltalk",
+    "ext": "st",
+    "commentStart": "\"",
+    "commentEnd": "\""
+  },
+  {
+    "name": "fcST",
+    "ext": "stx",
+    "commentLine": "//",
+    "commentStart": "(*",
+    "commentEnd": "*)"
+  },
+  {
+    "name": "spice",
+    "ext": "scp out",
+    "commentLine": "*",
+    "commentStart": "",
+    "commentEnd": ""
+  },
+  {
+    "name": "sql",
+    "ext": "sql",
+    "commentStart": "/*",
+    "commentEnd": "*/",
+    "commentLine": "--"
+  },
+  {
+    "name": "srec",
+    "ext": "mot srec"
+  },
+  {
+    "name": "swift",
+    "ext": "swift",
+    "commentLine": "//",
+    "commentStart": "/*",
+    "commentEnd": "*/"
+  },
+  {
+    "name": "tcl",
+    "ext": "tcl itcl",
+    "commentLine": "#"
+  },
+  {
+    "name": "tehex",
+    "ext": "tek"
+  },
+  {
+    "name": "tex",
+    "ext": "tex",
+    "commentLine": "%"
+  },
+  {
+    "name": "toml",
+    "ext": "toml",
+    "commentLine": "#"
+  },
+  {
+    "name": "vb",
+    "ext": "vb vba vbs",
+    "commentLine": "'",
+    "commentStart": "",
+    "commentEnd": ""
+  },
+  {
+    "name": "txt2tags",
+    "ext": "t2t",
+    "commentLine": "",
+    "commentStart": "",
+    "commentEnd": ""
+  },
+  {
+    "name": "typescript",
+    "ext": "ts tsx",
+    "commentLine": "//",
+    "commentStart": "/*",
+    "commentEnd": "*/"
+  },
+  {
+    "name": "verilog",
+    "ext": "v sv vh svh",
+    "commentLine": "//",
+    "commentStart": "/*",
+    "commentEnd": "*/"
+  },
+  {
+    "name": "vhdl",
+    "ext": "vhd vhdl",
+    "commentLine": "--",
+    "commentStart": "/*",
+    "commentEnd": "*/"
+  },
+  {
+    "name": "visualprolog",
+    "ext": "pro cl i pack ph",
+    "commentLine": "%",
+    "commentStart": "/*",
+    "commentEnd": "*/"
+  },
+  {
+    "name": "xml",
+    "ext": "xml xaml xsl xslt xsd xul kml svg mxml xsml wsdl xlf xliff xbl sxbl sitemap gml gpx plist slnx targets vcproj vcxproj csproj csxproj vbproj dbproj dproj wxs wixproj ilproj",
+    "commentLine": "",
+    "commentStart": "<!--",
+    "commentEnd": "-->"
+  },
+  {
+    "name": "yaml",
+    "ext": "yml yaml",
+    "commentLine": "#"
+  },
+  {
+    "name": "searchResult",
+    "ext": ""
+  }
+]

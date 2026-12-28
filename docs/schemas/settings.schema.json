@@ -1,0 +1,290 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Settings",
+  "type": "object",
+  "properties": {
+    "theme": {
+      "$ref": "#/$defs/Appearance",
+      "default": "Light"
+    },
+    "font": {
+      "type": "string",
+      "default": "Courier New"
+    },
+    "size": {
+      "type": "integer",
+      "format": "uint16",
+      "minimum": 0,
+      "maximum": 65535,
+      "default": 13
+    },
+    "wrap": {
+      "type": "boolean",
+      "default": false
+    },
+    "indent": {
+      "type": "boolean",
+      "default": true
+    },
+    "numbers": {
+      "type": "boolean",
+      "default": true
+    },
+    "toolbar": {
+      "type": "boolean",
+      "default": true
+    },
+    "status": {
+      "type": "boolean",
+      "default": true
+    },
+    "tabs": {
+      "type": "integer",
+      "format": "uint",
+      "minimum": 0,
+      "default": 4
+    },
+    "hard_tabs": {
+      "type": "boolean",
+      "default": true
+    },
+    "restore": {
+      "type": "boolean",
+      "default": true
+    },
+    "snapshot": {
+      "type": "boolean",
+      "default": true
+    },
+    "backup_seconds": {
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0,
+      "default": 7
+    },
+    "backup_mode": {
+      "type": "integer",
+      "format": "uint8",
+      "minimum": 0,
+      "maximum": 255,
+      "default": 0
+    },
+    "backup_directory": {
+      "type": "string",
+      "default": ""
+    },
+    "updates": {
+      "type": "boolean",
+      "default": true
+    },
+    "recent": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "session": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "shortcuts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "default": {}
+    },
+    "macros": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "default": {}
+    },
+    "date_format": {
+      "type": "string",
+      "default": "yyyy-MM-dd HH:mm:ss"
+    },
+    "search_url": {
+      "type": "string",
+      "default": "https://www.google.com/search?q="
+    },
+    "proxy": {
+      "type": "string",
+      "default": ""
+    },
+    "context": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [
+        "EDIT_CUT",
+        "EDIT_COPY",
+        "EDIT_PASTE",
+        "EDIT_DELETE",
+        "",
+        "EDIT_SELECTALL",
+        "",
+        "EDIT_UPPERCASE",
+        "EDIT_LOWERCASE",
+        "",
+        "EDIT_BLOCK_COMMENT",
+        "EDIT_BLOCK_UNCOMMENT",
+        "EDIT_STREAM_COMMENT",
+        "",
+        "EDIT_TOGGLEREADONLY"
+      ]
+    },
+    "preset": {
+      "type": "string",
+      "default": "Default (stylers.xml)"
+    },
+    "override_font": {
+      "type": "string",
+      "default": ""
+    },
+    "override_size": {
+      "type": "integer",
+      "format": "uint16",
+      "minimum": 0,
+      "maximum": 65535,
+      "default": 10
+    },
+    "options": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "boolean"
+      },
+      "default": {}
+    },
+    "values": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "default": {}
+    },
+    "theme_colors": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "format": "uint32",
+        "minimum": 0
+      },
+      "default": {}
+    },
+    "colors": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "format": "uint32",
+        "minimum": 0
+      },
+      "default": {
+        "background": 16777215,
+        "caret": 8388863,
+        "comment": 32512,
+        "foreground": 0,
+        "guide": 12632256,
+        "gutter": 15000804,
+        "invisible": 16758122,
+        "keyword": 127,
+        "line": 15263999,
+        "number": 32639,
+        "numbers": 8421504,
+        "operator": 0,
+        "override_bg": 16744448,
+        "override_fg": 16777088,
+        "selection": 12632256,
+        "string": 8323199,
+        "type": 127,
+        "variable": 0,
+        "widget_11_bgColor": 14737632,
+        "widget_12_bgColor": 14737632,
+        "widget_13_bgColor": 16744448,
+        "widget_13_fgColor": 16744448,
+        "widget_14_bgColor": 10534912,
+        "widget_14_fgColor": 10534912,
+        "widget_15_bgColor": 4235455,
+        "widget_15_fgColor": 4235455,
+        "widget_16_bgColor": 40960,
+        "widget_16_fgColor": 40960,
+        "widget_17_bgColor": 15987699,
+        "widget_17_fgColor": 8421504,
+        "widget_18_fgColor": 16711680,
+        "widget_19_bgColor": 15329769,
+        "widget_19_fgColor": 16777215,
+        "widget_1_bgColor": 16777215,
+        "widget_21_bgColor": 65280,
+        "widget_22_bgColor": 16711680,
+        "widget_23_fgColor": 16711680,
+        "widget_24_fgColor": 255,
+        "widget_25_fgColor": 32768,
+        "widget_26_bgColor": 65535,
+        "widget_27_bgColor": 16744448,
+        "widget_28_bgColor": 16776960,
+        "widget_29_bgColor": 8388863,
+        "widget_2_bgColor": 16777215,
+        "widget_2_fgColor": 16711680,
+        "widget_30_bgColor": 32768,
+        "widget_31_bgColor": 33023,
+        "widget_32_bgColor": 8388863,
+        "widget_33_bgColor": 16776960,
+        "widget_34_fgColor": 16427580,
+        "widget_35_fgColor": 16763568,
+        "widget_36_fgColor": 0,
+        "widget_37_bgColor": 12632256,
+        "widget_37_fgColor": 8421504,
+        "widget_38_bgColor": 15986891,
+        "widget_39_bgColor": 14414795,
+        "widget_3_bgColor": 16777215,
+        "widget_3_fgColor": 8388608,
+        "widget_40_bgColor": 13360115,
+        "widget_41_bgColor": 15981515,
+        "widget_42_bgColor": 15977454,
+        "widget_43_bgColor": 8419400,
+        "widget_44_bgColor": 5668936,
+        "widget_45_bgColor": 5271700,
+        "widget_46_bgColor": 8407113,
+        "widget_47_bgColor": 7686272,
+        "widget_48_fgColor": 255,
+        "widget_49_bgColor": 16777215,
+        "widget_49_fgColor": 16744448,
+        "widget_50_fgColor": 14342874,
+        "widget_51_fgColor": 16758122,
+        "widget_5_fgColor": 0,
+        "widget_6_bgColor": 12632256,
+        "widget_8_fgColor": 4210752,
+        "widget_9_fgColor": 8454143
+      }
+    },
+    "plugins": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "default": {}
+    }
+  },
+  "$defs": {
+    "Appearance": {
+      "type": "string",
+      "enum": [
+        "System",
+        "Light",
+        "Dark"
+      ]
+    }
+  }
+}

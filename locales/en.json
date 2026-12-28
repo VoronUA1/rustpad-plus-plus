@@ -1,0 +1,2765 @@
+[
+  {
+    "label": "File",
+    "items": [
+      {
+        "label": "New",
+        "id": "FILE_NEW",
+        "keys": [
+          "Ctrl+N"
+        ]
+      },
+      {
+        "label": "Open...",
+        "id": "FILE_OPEN",
+        "keys": [
+          "Ctrl+O"
+        ]
+      },
+      {
+        "label": "Open Containing Folder",
+        "items": [
+          {
+            "label": "Explorer",
+            "id": "FILE_OPEN_FOLDER"
+          },
+          {
+            "label": "cmd",
+            "id": "FILE_OPEN_CMD"
+          },
+          {
+            "label": "PowerShell",
+            "id": "FILE_OPEN_POWERSHELL"
+          },
+          {},
+          {
+            "label": "Folder as Workspace",
+            "id": "FILE_CONTAININGFOLDERASWORKSPACE"
+          }
+        ]
+      },
+      {
+        "label": "Open in Default Viewer",
+        "id": "FILE_OPEN_DEFAULT_VIEWER"
+      },
+      {
+        "label": "Open Folder as Workspace...",
+        "id": "FILE_OPENFOLDERASWORKSPACE"
+      },
+      {
+        "label": "Reload from Disk",
+        "id": "FILE_RELOAD",
+        "keys": [
+          "Ctrl+R"
+        ]
+      },
+      {
+        "label": "Save",
+        "id": "FILE_SAVE",
+        "keys": [
+          "Ctrl+S"
+        ]
+      },
+      {
+        "label": "Save As...",
+        "id": "FILE_SAVEAS",
+        "keys": [
+          "Ctrl+Alt+S"
+        ]
+      },
+      {
+        "label": "Save a Copy As...",
+        "id": "FILE_SAVECOPYAS"
+      },
+      {
+        "label": "Save All",
+        "id": "FILE_SAVEALL",
+        "keys": [
+          "Ctrl+Shift+S"
+        ]
+      },
+      {
+        "label": "Rename...",
+        "id": "FILE_RENAME"
+      },
+      {
+        "label": "Close",
+        "id": "FILE_CLOSE",
+        "keys": [
+          "Ctrl+W"
+        ]
+      },
+      {
+        "label": "Close All",
+        "id": "FILE_CLOSEALL",
+        "keys": [
+          "Ctrl+Shift+W"
+        ]
+      },
+      {
+        "label": "Close Multiple Documents",
+        "items": [
+          {
+            "label": "Close All but Active Document",
+            "id": "FILE_CLOSEALL_BUT_CURRENT"
+          },
+          {
+            "label": "Close All but Pinned Documents",
+            "id": "FILE_CLOSEALL_BUT_PINNED"
+          },
+          {
+            "label": "Close All to the Left",
+            "id": "FILE_CLOSEALL_TOLEFT"
+          },
+          {
+            "label": "Close All to the Right",
+            "id": "FILE_CLOSEALL_TORIGHT"
+          },
+          {
+            "label": "Close All Unchanged",
+            "id": "FILE_CLOSEALL_UNCHANGED"
+          }
+        ]
+      },
+      {
+        "label": "Move to Recycle Bin",
+        "id": "FILE_DELETE"
+      },
+      {},
+      {
+        "label": "Load Session...",
+        "id": "FILE_LOADSESSION"
+      },
+      {
+        "label": "Save Session...",
+        "id": "FILE_SAVESESSION"
+      },
+      {},
+      {
+        "label": "Print...",
+        "id": "FILE_PRINT",
+        "keys": [
+          "Ctrl+P"
+        ]
+      },
+      {
+        "label": "Print Now",
+        "id": "FILE_PRINTNOW"
+      },
+      {},
+      {
+        "label": "Exit",
+        "id": "FILE_EXIT",
+        "keys": [
+          "Alt+F4"
+        ]
+      }
+    ]
+  },
+  {
+    "label": "Edit",
+    "items": [
+      {
+        "label": "Undo",
+        "id": "EDIT_UNDO",
+        "keys": [
+          "Ctrl+Z"
+        ]
+      },
+      {
+        "label": "Redo",
+        "id": "EDIT_REDO",
+        "keys": [
+          "Ctrl+Y"
+        ]
+      },
+      {},
+      {
+        "label": "Cut",
+        "id": "EDIT_CUT",
+        "keys": [
+          "Shift+Delete",
+          "Ctrl+X"
+        ]
+      },
+      {
+        "label": "Copy",
+        "id": "EDIT_COPY",
+        "keys": [
+          "Ctrl+Insert",
+          "Ctrl+C"
+        ]
+      },
+      {
+        "label": "Paste",
+        "id": "EDIT_PASTE",
+        "keys": [
+          "Shift+Insert",
+          "Ctrl+V"
+        ]
+      },
+      {
+        "label": "Delete",
+        "id": "EDIT_DELETE",
+        "keys": [
+          "Delete"
+        ]
+      },
+      {
+        "label": "Select All",
+        "id": "EDIT_SELECTALL",
+        "keys": [
+          "Ctrl+A"
+        ]
+      },
+      {
+        "label": "Begin/End Select",
+        "id": "EDIT_BEGINENDSELECT",
+        "keys": [
+          "Ctrl+Shift+B"
+        ]
+      },
+      {
+        "label": "Begin/End Select in Column Mode",
+        "id": "EDIT_BEGINENDSELECT_COLUMNMODE",
+        "keys": [
+          "Alt+Shift+B"
+        ]
+      },
+      {},
+      {
+        "label": "Insert",
+        "items": [
+          {
+            "label": "Date Time (short)",
+            "id": "EDIT_INSERT_DATETIME_SHORT"
+          },
+          {
+            "label": "Date Time (long)",
+            "id": "EDIT_INSERT_DATETIME_LONG"
+          },
+          {
+            "label": "Date Time (customized)",
+            "id": "EDIT_INSERT_DATETIME_CUSTOMIZED"
+          }
+        ]
+      },
+      {
+        "label": "Copy to Clipboard",
+        "items": [
+          {
+            "label": "Copy Current Full File path",
+            "id": "EDIT_FULLPATHTOCLIP"
+          },
+          {
+            "label": "Copy Current Filename",
+            "id": "EDIT_FILENAMETOCLIP"
+          },
+          {
+            "label": "Copy Current Dir. Path",
+            "id": "EDIT_CURRENTDIRTOCLIP"
+          },
+          {},
+          {
+            "label": "Copy All Filenames",
+            "id": "EDIT_COPY_ALL_NAMES"
+          },
+          {
+            "label": "Copy All File Paths",
+            "id": "EDIT_COPY_ALL_PATHS"
+          }
+        ]
+      },
+      {
+        "label": "Indent",
+        "items": [
+          {
+            "label": "Increase Line Indent",
+            "id": "EDIT_INS_TAB"
+          },
+          {
+            "label": "Decrease Line Indent",
+            "id": "EDIT_RMV_TAB"
+          }
+        ]
+      },
+      {
+        "label": "Convert Case to",
+        "items": [
+          {
+            "label": "UPPERCASE",
+            "id": "EDIT_UPPERCASE",
+            "keys": [
+              "Ctrl+Shift+U"
+            ]
+          },
+          {
+            "label": "lowercase",
+            "id": "EDIT_LOWERCASE",
+            "keys": [
+              "Ctrl+U"
+            ]
+          },
+          {
+            "label": "Proper Case",
+            "id": "EDIT_PROPERCASE_FORCE",
+            "keys": [
+              "Alt+U"
+            ]
+          },
+          {
+            "label": "Proper Case (blend)",
+            "id": "EDIT_PROPERCASE_BLEND",
+            "keys": [
+              "Alt+Shift+U"
+            ]
+          },
+          {
+            "label": "Sentence case",
+            "id": "EDIT_SENTENCECASE_FORCE",
+            "keys": [
+              "Ctrl+Alt+U"
+            ]
+          },
+          {
+            "label": "Sentence case (blend)",
+            "id": "EDIT_SENTENCECASE_BLEND",
+            "keys": [
+              "Ctrl+Alt+Shift+U"
+            ]
+          },
+          {
+            "label": "iNVERT cASE",
+            "id": "EDIT_INVERTCASE"
+          },
+          {
+            "label": "ranDOm CasE",
+            "id": "EDIT_RANDOMCASE"
+          }
+        ]
+      },
+      {
+        "label": "Line Operations",
+        "items": [
+          {
+            "label": "Duplicate Current Line",
+            "id": "EDIT_DUP_LINE"
+          },
+          {
+            "label": "Remove Duplicate Lines",
+            "id": "EDIT_REMOVE_ANY_DUP_LINES"
+          },
+          {
+            "label": "Remove Consecutive Duplicate Lines",
+            "id": "EDIT_REMOVE_CONSECUTIVE_DUP_LINES"
+          },
+          {
+            "label": "Split Lines",
+            "id": "EDIT_SPLIT_LINES",
+            "keys": [
+              "Ctrl+I"
+            ]
+          },
+          {
+            "label": "Join Lines",
+            "id": "EDIT_JOIN_LINES",
+            "keys": [
+              "Ctrl+J"
+            ]
+          },
+          {
+            "label": "Move Up Current Line",
+            "id": "EDIT_LINE_UP",
+            "keys": [
+              "Ctrl+Shift+Up"
+            ]
+          },
+          {
+            "label": "Move Down Current Line",
+            "id": "EDIT_LINE_DOWN",
+            "keys": [
+              "Ctrl+Shift+Down"
+            ]
+          },
+          {
+            "label": "Remove Empty Lines",
+            "id": "EDIT_REMOVEEMPTYLINES"
+          },
+          {
+            "label": "Remove Empty Lines (Containing Blank characters)",
+            "id": "EDIT_REMOVEEMPTYLINESWITHBLANK"
+          },
+          {
+            "label": "Insert Blank Line Above Current",
+            "id": "EDIT_BLANKLINEABOVECURRENT",
+            "keys": [
+              "Ctrl+Alt+Enter"
+            ]
+          },
+          {
+            "label": "Insert Blank Line Below Current",
+            "id": "EDIT_BLANKLINEBELOWCURRENT",
+            "keys": [
+              "Ctrl+Alt+Shift+Enter"
+            ]
+          },
+          {
+            "label": "Reverse Line Order",
+            "id": "EDIT_SORTLINES_REVERSE_ORDER"
+          },
+          {
+            "label": "Randomize Line Order",
+            "id": "EDIT_SORTLINES_RANDOMLY"
+          },
+          {},
+          {
+            "label": "Sort Lines Lexicographically Ascending",
+            "id": "EDIT_SORTLINES_LEXICOGRAPHIC_ASCENDING"
+          },
+          {
+            "label": "Sort Lines Lex. Ascending Ignoring Case",
+            "id": "EDIT_SORTLINES_LEXICO_CASE_INSENS_ASCENDING"
+          },
+          {
+            "label": "Sort Lines In Locale Order Ascending",
+            "id": "EDIT_SORTLINES_LOCALE_ASCENDING"
+          },
+          {
+            "label": "Sort Lines As Integers Ascending",
+            "id": "EDIT_SORTLINES_INTEGER_ASCENDING"
+          },
+          {
+            "label": "Sort Lines As Decimals (Comma) Ascending",
+            "id": "EDIT_SORTLINES_DECIMALCOMMA_ASCENDING"
+          },
+          {
+            "label": "Sort Lines As Decimals (Dot) Ascending",
+            "id": "EDIT_SORTLINES_DECIMALDOT_ASCENDING"
+          },
+          {
+            "label": "Sort Lines By Length Ascending",
+            "id": "EDIT_SORTLINES_LENGTH_ASCENDING"
+          },
+          {},
+          {
+            "label": "Sort Lines Lexicographically Descending",
+            "id": "EDIT_SORTLINES_LEXICOGRAPHIC_DESCENDING"
+          },
+          {
+            "label": "Sort Lines Lex. Descending Ignoring Case",
+            "id": "EDIT_SORTLINES_LEXICO_CASE_INSENS_DESCENDING"
+          },
+          {
+            "label": "Sort Lines In Locale Order Descending",
+            "id": "EDIT_SORTLINES_LOCALE_DESCENDING"
+          },
+          {
+            "label": "Sort Lines As Integers Descending",
+            "id": "EDIT_SORTLINES_INTEGER_DESCENDING"
+          },
+          {
+            "label": "Sort Lines As Decimals (Comma) Descending",
+            "id": "EDIT_SORTLINES_DECIMALCOMMA_DESCENDING"
+          },
+          {
+            "label": "Sort Lines As Decimals (Dot) Descending",
+            "id": "EDIT_SORTLINES_DECIMALDOT_DESCENDING"
+          },
+          {
+            "label": "Sort Lines By Length Descending",
+            "id": "EDIT_SORTLINES_LENGTH_DESCENDING"
+          }
+        ]
+      },
+      {
+        "label": "Comment/Uncomment",
+        "items": [
+          {
+            "label": "Toggle Single Line Comment",
+            "id": "EDIT_BLOCK_COMMENT",
+            "keys": [
+              "Ctrl+Q"
+            ]
+          },
+          {
+            "label": "Single Line Comment",
+            "id": "EDIT_BLOCK_COMMENT_SET",
+            "keys": [
+              "Ctrl+K"
+            ]
+          },
+          {
+            "label": "Single Line Uncomment",
+            "id": "EDIT_BLOCK_UNCOMMENT",
+            "keys": [
+              "Ctrl+Shift+K"
+            ]
+          },
+          {
+            "label": "Block Comment",
+            "id": "EDIT_STREAM_COMMENT",
+            "keys": [
+              "Ctrl+Shift+Q"
+            ]
+          },
+          {
+            "label": "Block Uncomment",
+            "id": "EDIT_STREAM_UNCOMMENT"
+          }
+        ]
+      },
+      {
+        "label": "Auto-Completion",
+        "items": [
+          {
+            "label": "Function Completion",
+            "id": "EDIT_AUTOCOMPLETE",
+            "keys": [
+              "Ctrl+Space"
+            ]
+          },
+          {
+            "label": "Word Completion",
+            "id": "EDIT_AUTOCOMPLETE_CURRENTFILE",
+            "keys": [
+              "Ctrl+Enter"
+            ]
+          },
+          {
+            "label": "Function Parameters Hint",
+            "id": "EDIT_FUNCCALLTIP",
+            "keys": [
+              "Ctrl+Shift+Space"
+            ]
+          },
+          {
+            "label": "Function Parameters Previous Hint",
+            "id": "EDIT_FUNCCALLTIP_PREVIOUS",
+            "keys": [
+              "Alt+Up"
+            ]
+          },
+          {
+            "label": "Function Parameters Next Hint",
+            "id": "EDIT_FUNCCALLTIP_NEXT",
+            "keys": [
+              "Alt+Down"
+            ]
+          },
+          {
+            "label": "Path Completion",
+            "id": "EDIT_AUTOCOMPLETE_PATH",
+            "keys": [
+              "Ctrl+Alt+Space"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "EOL Conversion",
+        "items": [
+          {
+            "label": "Windows (CR LF)",
+            "id": "FORMAT_TODOS"
+          },
+          {
+            "label": "Unix (LF)",
+            "id": "FORMAT_TOUNIX"
+          },
+          {
+            "label": "Macintosh (CR)",
+            "id": "FORMAT_TOMAC"
+          }
+        ]
+      },
+      {
+        "label": "Blank Operations",
+        "items": [
+          {
+            "label": "Trim Trailing Space",
+            "id": "EDIT_TRIMTRAILING"
+          },
+          {
+            "label": "Trim Leading Space",
+            "id": "EDIT_TRIMLINEHEAD"
+          },
+          {
+            "label": "Trim Leading and Trailing Space",
+            "id": "EDIT_TRIM_BOTH"
+          },
+          {
+            "label": "EOL to Space",
+            "id": "EDIT_EOL2WS"
+          },
+          {
+            "label": "Trim both and EOL to Space",
+            "id": "EDIT_TRIMALL"
+          },
+          {},
+          {
+            "label": "TAB to Space",
+            "id": "EDIT_TAB2SW"
+          },
+          {
+            "label": "Space to TAB (All)",
+            "id": "EDIT_SW2TAB_ALL"
+          },
+          {
+            "label": "Space to TAB (Leading)",
+            "id": "EDIT_SW2TAB_LEADING"
+          }
+        ]
+      },
+      {
+        "label": "Paste Special",
+        "items": [
+          {
+            "label": "Paste HTML Content",
+            "id": "EDIT_PASTE_AS_HTML"
+          },
+          {
+            "label": "Paste RTF Content",
+            "id": "EDIT_PASTE_AS_RTF"
+          },
+          {},
+          {
+            "label": "Copy Binary Content",
+            "id": "EDIT_COPY_BINARY"
+          },
+          {
+            "label": "Cut Binary Content",
+            "id": "EDIT_CUT_BINARY"
+          },
+          {
+            "label": "Paste Binary Content",
+            "id": "EDIT_PASTE_BINARY"
+          }
+        ]
+      },
+      {
+        "label": "On Selection",
+        "items": [
+          {
+            "label": "Open File",
+            "id": "EDIT_OPENSELECTEDFILETOEDIT"
+          },
+          {
+            "label": "Open Containing Folder in Explorer",
+            "id": "EDIT_OPENSELECTEDFILEFOLDERINEXPLORER"
+          },
+          {},
+          {
+            "label": "Redact Selection █ (Shift: ●)",
+            "id": "EDIT_REDACT_SELECTION"
+          },
+          {},
+          {
+            "label": "Search on Internet",
+            "id": "EDIT_SEARCHONINTERNET"
+          },
+          {
+            "label": "Change Search Engine...",
+            "id": "EDIT_CHANGESEARCHENGINE"
+          }
+        ]
+      },
+      {},
+      {
+        "label": "Multi-select All",
+        "items": [
+          {
+            "label": "Ignore Case & Whole Word",
+            "id": "EDIT_MULTISELECTALL"
+          },
+          {
+            "label": "Match Case Only",
+            "id": "EDIT_MULTISELECTALLMATCHCASE"
+          },
+          {
+            "label": "Match Whole Word Only",
+            "id": "EDIT_MULTISELECTALLWHOLEWORD"
+          },
+          {
+            "label": "Match Case & Whole Word",
+            "id": "EDIT_MULTISELECTALLMATCHCASEWHOLEWORD"
+          }
+        ]
+      },
+      {
+        "label": "Multi-select Next",
+        "items": [
+          {
+            "label": "Ignore Case & Whole Word",
+            "id": "EDIT_MULTISELECTNEXT"
+          },
+          {
+            "label": "Match Case Only",
+            "id": "EDIT_MULTISELECTNEXTMATCHCASE"
+          },
+          {
+            "label": "Match Whole Word Only",
+            "id": "EDIT_MULTISELECTNEXTWHOLEWORD"
+          },
+          {
+            "label": "Match Case & Whole Word",
+            "id": "EDIT_MULTISELECTNEXTMATCHCASEWHOLEWORD"
+          }
+        ]
+      },
+      {
+        "label": "Undo the Latest Added Multi-Select",
+        "id": "EDIT_MULTISELECTUNDO"
+      },
+      {
+        "label": "Skip Current & Go to Next Multi-select",
+        "id": "EDIT_MULTISELECTSSKIP"
+      },
+      {},
+      {
+        "label": "Column Mode...",
+        "id": "EDIT_COLUMNMODETIP"
+      },
+      {
+        "label": "Column Editor...",
+        "id": "EDIT_COLUMNMODE",
+        "keys": [
+          "Alt+C"
+        ]
+      },
+      {
+        "label": "Character Panel",
+        "id": "EDIT_CHAR_PANEL"
+      },
+      {
+        "label": "Clipboard History",
+        "id": "EDIT_CLIPBOARDHISTORY_PANEL"
+      },
+      {},
+      {
+        "label": "Read-Only in Rustpad++",
+        "items": [
+          {
+            "label": "Read-Only on Current Document",
+            "id": "EDIT_TOGGLEREADONLY"
+          },
+          {
+            "label": "Read-Only for All Documents",
+            "id": "EDIT_SETREADONLYFORALLDOCS"
+          },
+          {
+            "label": "Clear Read-Only for All Documents",
+            "id": "EDIT_CLEARREADONLYFORALLDOCS"
+          }
+        ]
+      },
+      {
+        "label": "Read-Only Attribute in Windows",
+        "id": "EDIT_TOGGLESYSTEMREADONLY"
+      }
+    ]
+  },
+  {
+    "label": "Search",
+    "items": [
+      {
+        "label": "Find...",
+        "id": "SEARCH_FIND",
+        "keys": [
+          "Ctrl+F"
+        ]
+      },
+      {
+        "label": "Find in Files...",
+        "id": "SEARCH_FINDINFILES",
+        "keys": [
+          "Ctrl+Shift+F"
+        ]
+      },
+      {
+        "label": "Find Next",
+        "id": "SEARCH_FINDNEXT",
+        "keys": [
+          "F3"
+        ]
+      },
+      {
+        "label": "Find Previous",
+        "id": "SEARCH_FINDPREV",
+        "keys": [
+          "Shift+F3"
+        ]
+      },
+      {
+        "label": "Select and Find Next",
+        "id": "SEARCH_SETANDFINDNEXT",
+        "keys": [
+          "Ctrl+F3"
+        ]
+      },
+      {
+        "label": "Select and Find Previous",
+        "id": "SEARCH_SETANDFINDPREV",
+        "keys": [
+          "Ctrl+Shift+F3"
+        ]
+      },
+      {
+        "label": "Find (Volatile) Next",
+        "id": "SEARCH_VOLATILE_FINDNEXT",
+        "keys": [
+          "Ctrl+Alt+F3"
+        ]
+      },
+      {
+        "label": "Find (Volatile) Previous",
+        "id": "SEARCH_VOLATILE_FINDPREV",
+        "keys": [
+          "Ctrl+Alt+Shift+F3"
+        ]
+      },
+      {
+        "label": "Replace...",
+        "id": "SEARCH_REPLACE",
+        "keys": [
+          "Ctrl+H"
+        ]
+      },
+      {
+        "label": "Incremental Search",
+        "id": "SEARCH_FINDINCREMENT",
+        "keys": [
+          "Ctrl+Alt+I"
+        ]
+      },
+      {
+        "label": "Search Results Window",
+        "id": "FOCUS_ON_FOUND_RESULTS",
+        "keys": [
+          "F7"
+        ]
+      },
+      {
+        "label": "Next Search Result",
+        "id": "SEARCH_GOTONEXTFOUND",
+        "keys": [
+          "F4"
+        ]
+      },
+      {
+        "label": "Previous Search Result",
+        "id": "SEARCH_GOTOPREVFOUND",
+        "keys": [
+          "Shift+F4"
+        ]
+      },
+      {
+        "label": "Go to...",
+        "id": "SEARCH_GOTOLINE",
+        "keys": [
+          "Ctrl+G"
+        ]
+      },
+      {
+        "label": "Go to Matching Brace",
+        "id": "SEARCH_GOTOMATCHINGBRACE",
+        "keys": [
+          "Ctrl+B"
+        ]
+      },
+      {
+        "label": "Select All In-between {} [] or ()",
+        "id": "SEARCH_SELECTMATCHINGBRACES",
+        "keys": [
+          "Ctrl+Alt+B"
+        ]
+      },
+      {
+        "label": "Mark...",
+        "id": "SEARCH_MARK",
+        "keys": [
+          "Ctrl+M"
+        ]
+      },
+      {},
+      {
+        "label": "Change History",
+        "items": [
+          {
+            "label": "Go to Next Change",
+            "id": "SEARCH_CHANGED_NEXT"
+          },
+          {
+            "label": "Go to Previous Change",
+            "id": "SEARCH_CHANGED_PREV"
+          },
+          {
+            "label": "Clear Change History",
+            "id": "SEARCH_CLEAR_CHANGE_HISTORY"
+          }
+        ]
+      },
+      {},
+      {
+        "label": "Style All Occurrences of Token",
+        "items": [
+          {
+            "label": "Using 1st Style",
+            "id": "SEARCH_MARKALLEXT1"
+          },
+          {
+            "label": "Using 2nd Style",
+            "id": "SEARCH_MARKALLEXT2"
+          },
+          {
+            "label": "Using 3rd Style",
+            "id": "SEARCH_MARKALLEXT3"
+          },
+          {
+            "label": "Using 4th Style",
+            "id": "SEARCH_MARKALLEXT4"
+          },
+          {
+            "label": "Using 5th Style",
+            "id": "SEARCH_MARKALLEXT5"
+          }
+        ]
+      },
+      {
+        "label": "Style One Token",
+        "items": [
+          {
+            "label": "Using 1st Style",
+            "id": "SEARCH_MARKONEEXT1"
+          },
+          {
+            "label": "Using 2nd Style",
+            "id": "SEARCH_MARKONEEXT2"
+          },
+          {
+            "label": "Using 3rd Style",
+            "id": "SEARCH_MARKONEEXT3"
+          },
+          {
+            "label": "Using 4th Style",
+            "id": "SEARCH_MARKONEEXT4"
+          },
+          {
+            "label": "Using 5th Style",
+            "id": "SEARCH_MARKONEEXT5"
+          }
+        ]
+      },
+      {
+        "label": "Clear Style",
+        "items": [
+          {
+            "label": "Clear 1st Style",
+            "id": "SEARCH_UNMARKALLEXT1"
+          },
+          {
+            "label": "Clear 2nd Style",
+            "id": "SEARCH_UNMARKALLEXT2"
+          },
+          {
+            "label": "Clear 3rd Style",
+            "id": "SEARCH_UNMARKALLEXT3"
+          },
+          {
+            "label": "Clear 4th Style",
+            "id": "SEARCH_UNMARKALLEXT4"
+          },
+          {
+            "label": "Clear 5th Style",
+            "id": "SEARCH_UNMARKALLEXT5"
+          },
+          {
+            "label": "Clear all Styles",
+            "id": "SEARCH_CLEARALLMARKS"
+          }
+        ]
+      },
+      {
+        "label": "Jump Up",
+        "items": [
+          {
+            "label": "1st Style",
+            "id": "SEARCH_GOPREVMARKER1",
+            "keys": [
+              "Ctrl+Shift+1"
+            ]
+          },
+          {
+            "label": "2nd Style",
+            "id": "SEARCH_GOPREVMARKER2",
+            "keys": [
+              "Ctrl+Shift+2"
+            ]
+          },
+          {
+            "label": "3rd Style",
+            "id": "SEARCH_GOPREVMARKER3",
+            "keys": [
+              "Ctrl+Shift+3"
+            ]
+          },
+          {
+            "label": "4th Style",
+            "id": "SEARCH_GOPREVMARKER4",
+            "keys": [
+              "Ctrl+Shift+4"
+            ]
+          },
+          {
+            "label": "5th Style",
+            "id": "SEARCH_GOPREVMARKER5",
+            "keys": [
+              "Ctrl+Shift+5"
+            ]
+          },
+          {
+            "label": "Find Mark Style",
+            "id": "SEARCH_GOPREVMARKER_DEF",
+            "keys": [
+              "Ctrl+Shift+0"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Jump Down",
+        "items": [
+          {
+            "label": "1st Style",
+            "id": "SEARCH_GONEXTMARKER1",
+            "keys": [
+              "Ctrl+1"
+            ]
+          },
+          {
+            "label": "2nd Style",
+            "id": "SEARCH_GONEXTMARKER2",
+            "keys": [
+              "Ctrl+2"
+            ]
+          },
+          {
+            "label": "3rd Style",
+            "id": "SEARCH_GONEXTMARKER3",
+            "keys": [
+              "Ctrl+3"
+            ]
+          },
+          {
+            "label": "4th Style",
+            "id": "SEARCH_GONEXTMARKER4",
+            "keys": [
+              "Ctrl+4"
+            ]
+          },
+          {
+            "label": "5th Style",
+            "id": "SEARCH_GONEXTMARKER5",
+            "keys": [
+              "Ctrl+5"
+            ]
+          },
+          {
+            "label": "Find Mark Style",
+            "id": "SEARCH_GONEXTMARKER_DEF",
+            "keys": [
+              "Ctrl+0"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Copy Styled Text",
+        "items": [
+          {
+            "label": "1st Style",
+            "id": "SEARCH_STYLE1TOCLIP"
+          },
+          {
+            "label": "2nd Style",
+            "id": "SEARCH_STYLE2TOCLIP"
+          },
+          {
+            "label": "3rd Style",
+            "id": "SEARCH_STYLE3TOCLIP"
+          },
+          {
+            "label": "4th Style",
+            "id": "SEARCH_STYLE4TOCLIP"
+          },
+          {
+            "label": "5th Style",
+            "id": "SEARCH_STYLE5TOCLIP"
+          },
+          {
+            "label": "All Styles",
+            "id": "SEARCH_ALLSTYLESTOCLIP"
+          },
+          {
+            "label": "Find Mark Style",
+            "id": "SEARCH_MARKEDTOCLIP"
+          }
+        ]
+      },
+      {},
+      {
+        "label": "Bookmark",
+        "items": [
+          {
+            "label": "Toggle Bookmark",
+            "id": "SEARCH_TOGGLE_BOOKMARK",
+            "keys": [
+              "Ctrl+F2"
+            ]
+          },
+          {
+            "label": "Next Bookmark",
+            "id": "SEARCH_NEXT_BOOKMARK",
+            "keys": [
+              "F2"
+            ]
+          },
+          {
+            "label": "Previous Bookmark",
+            "id": "SEARCH_PREV_BOOKMARK",
+            "keys": [
+              "Shift+F2"
+            ]
+          },
+          {
+            "label": "Clear All Bookmarks",
+            "id": "SEARCH_CLEAR_BOOKMARKS"
+          },
+          {
+            "label": "Cut Bookmarked Lines",
+            "id": "SEARCH_CUTMARKEDLINES"
+          },
+          {
+            "label": "Copy Bookmarked Lines",
+            "id": "SEARCH_COPYMARKEDLINES"
+          },
+          {
+            "label": "Paste to (Replace) Bookmarked Lines",
+            "id": "SEARCH_PASTEMARKEDLINES"
+          },
+          {
+            "label": "Remove Bookmarked Lines",
+            "id": "SEARCH_DELETEMARKEDLINES"
+          },
+          {
+            "label": "Remove Non-Bookmarked Lines",
+            "id": "SEARCH_DELETEUNMARKEDLINES"
+          },
+          {
+            "label": "Inverse Bookmarks",
+            "id": "SEARCH_INVERSEMARKS"
+          }
+        ]
+      },
+      {},
+      {
+        "label": "Find characters in range...",
+        "id": "SEARCH_FINDCHARINRANGE"
+      }
+    ]
+  },
+  {
+    "label": "View",
+    "items": [
+      {
+        "label": "Always on Top",
+        "id": "VIEW_ALWAYSONTOP"
+      },
+      {
+        "label": "Toggle Full Screen Mode",
+        "id": "VIEW_FULLSCREENTOGGLE",
+        "keys": [
+          "F11"
+        ]
+      },
+      {
+        "label": "Post-It",
+        "id": "VIEW_POSTIT",
+        "keys": [
+          "F12"
+        ]
+      },
+      {
+        "label": "Distraction Free Mode",
+        "id": "VIEW_DISTRACTIONFREE"
+      },
+      {},
+      {
+        "label": "View Current File in",
+        "items": [
+          {
+            "label": "Firefox",
+            "id": "VIEW_IN_FIREFOX"
+          },
+          {
+            "label": "Chrome",
+            "id": "VIEW_IN_CHROME"
+          },
+          {
+            "label": "Edge",
+            "id": "VIEW_IN_EDGE"
+          },
+          {
+            "label": "IE",
+            "id": "VIEW_IN_IE"
+          }
+        ]
+      },
+      {},
+      {
+        "label": "Show Symbol",
+        "items": [
+          {
+            "label": "Show Space and Tab",
+            "id": "VIEW_TAB_SPACE"
+          },
+          {
+            "label": "Show End of Line",
+            "id": "VIEW_EOL"
+          },
+          {
+            "label": "Show Non-Printing Characters",
+            "id": "VIEW_NPC"
+          },
+          {
+            "label": "Show Control Characters & Unicode EOL",
+            "id": "VIEW_NPC_CCUNIEOL"
+          },
+          {
+            "label": "Show All Characters",
+            "id": "VIEW_ALL_CHARACTERS"
+          },
+          {},
+          {
+            "label": "Show Indent Guide",
+            "id": "VIEW_INDENT_GUIDE"
+          },
+          {
+            "label": "Show Wrap Symbol",
+            "id": "VIEW_WRAP_SYMBOL"
+          }
+        ]
+      },
+      {
+        "label": "Zoom",
+        "items": [
+          {
+            "label": "Zoom In (Ctrl+Mouse Wheel Up)",
+            "id": "VIEW_ZOOMIN",
+            "keys": [
+              "Ctrl+Num +"
+            ]
+          },
+          {
+            "label": "Zoom Out (Ctrl+Mouse Wheel Down)",
+            "id": "VIEW_ZOOMOUT",
+            "keys": [
+              "Ctrl+Num -"
+            ]
+          },
+          {
+            "label": "Restore Default Zoom",
+            "id": "VIEW_ZOOMRESTORE",
+            "keys": [
+              "Ctrl+Num /"
+            ]
+          },
+          {},
+          {
+            "label": "Synchronize Across Views",
+            "id": "VIEW_ZOOM_SYNC"
+          }
+        ]
+      },
+      {
+        "label": "Move/Clone Current Document",
+        "items": [
+          {
+            "label": "Move to Other View",
+            "id": "VIEW_GOTO_ANOTHER_VIEW"
+          },
+          {
+            "label": "Clone to Other View",
+            "id": "VIEW_CLONE_TO_ANOTHER_VIEW"
+          },
+          {
+            "label": "Move to New Instance",
+            "id": "VIEW_GOTO_NEW_INSTANCE"
+          },
+          {
+            "label": "Open in New Instance",
+            "id": "VIEW_LOAD_IN_NEW_INSTANCE"
+          }
+        ]
+      },
+      {
+        "label": "Tab",
+        "items": [
+          {
+            "label": "1st Tab",
+            "id": "VIEW_TAB1",
+            "keys": [
+              "Ctrl+Numpad1"
+            ]
+          },
+          {
+            "label": "2nd Tab",
+            "id": "VIEW_TAB2",
+            "keys": [
+              "Ctrl+Numpad2"
+            ]
+          },
+          {
+            "label": "3rd Tab",
+            "id": "VIEW_TAB3",
+            "keys": [
+              "Ctrl+Numpad3"
+            ]
+          },
+          {
+            "label": "4th Tab",
+            "id": "VIEW_TAB4",
+            "keys": [
+              "Ctrl+Numpad4"
+            ]
+          },
+          {
+            "label": "5th Tab",
+            "id": "VIEW_TAB5",
+            "keys": [
+              "Ctrl+Numpad5"
+            ]
+          },
+          {
+            "label": "6th Tab",
+            "id": "VIEW_TAB6",
+            "keys": [
+              "Ctrl+Numpad6"
+            ]
+          },
+          {
+            "label": "7th Tab",
+            "id": "VIEW_TAB7",
+            "keys": [
+              "Ctrl+Numpad7"
+            ]
+          },
+          {
+            "label": "8th Tab",
+            "id": "VIEW_TAB8",
+            "keys": [
+              "Ctrl+Numpad8"
+            ]
+          },
+          {
+            "label": "9th Tab",
+            "id": "VIEW_TAB9",
+            "keys": [
+              "Ctrl+Numpad9"
+            ]
+          },
+          {},
+          {
+            "label": "First Tab",
+            "id": "VIEW_TAB_START"
+          },
+          {
+            "label": "Last Tab",
+            "id": "VIEW_TAB_END"
+          },
+          {
+            "label": "Next Tab",
+            "id": "VIEW_TAB_NEXT",
+            "keys": [
+              "Ctrl+PageDown"
+            ]
+          },
+          {
+            "label": "Previous Tab",
+            "id": "VIEW_TAB_PREV",
+            "keys": [
+              "Ctrl+PageUp"
+            ]
+          },
+          {},
+          {
+            "label": "Move to Start",
+            "id": "VIEW_GOTO_START"
+          },
+          {
+            "label": "Move to End",
+            "id": "VIEW_GOTO_END"
+          },
+          {
+            "label": "Move Tab Forward",
+            "id": "VIEW_TAB_MOVEFORWARD",
+            "keys": [
+              "Ctrl+Shift+PageDown"
+            ]
+          },
+          {
+            "label": "Move Tab Backward",
+            "id": "VIEW_TAB_MOVEBACKWARD",
+            "keys": [
+              "Ctrl+Shift+PageUp"
+            ]
+          },
+          {},
+          {
+            "label": "Apply Color 1",
+            "id": "VIEW_TAB_COLOUR_1"
+          },
+          {
+            "label": "Apply Color 2",
+            "id": "VIEW_TAB_COLOUR_2"
+          },
+          {
+            "label": "Apply Color 3",
+            "id": "VIEW_TAB_COLOUR_3"
+          },
+          {
+            "label": "Apply Color 4",
+            "id": "VIEW_TAB_COLOUR_4"
+          },
+          {
+            "label": "Apply Color 5",
+            "id": "VIEW_TAB_COLOUR_5"
+          },
+          {
+            "label": "Remove Color",
+            "id": "VIEW_TAB_COLOUR_NONE"
+          }
+        ]
+      },
+      {
+        "label": "Word wrap",
+        "id": "VIEW_WRAP"
+      },
+      {
+        "label": "Focus on Another View",
+        "id": "VIEW_SWITCHTO_OTHER_VIEW",
+        "keys": [
+          "F8"
+        ]
+      },
+      {
+        "label": "Hide Lines",
+        "id": "VIEW_HIDELINES",
+        "keys": [
+          "Alt+H"
+        ]
+      },
+      {},
+      {
+        "label": "Fold All",
+        "id": "VIEW_FOLDALL",
+        "keys": [
+          "Alt+0"
+        ]
+      },
+      {
+        "label": "Unfold All",
+        "id": "VIEW_UNFOLDALL",
+        "keys": [
+          "Alt+Shift+0"
+        ]
+      },
+      {
+        "label": "Fold Current Level",
+        "id": "VIEW_FOLD_CURRENT",
+        "keys": [
+          "Ctrl+Alt+F"
+        ]
+      },
+      {
+        "label": "Unfold Current Level",
+        "id": "VIEW_UNFOLD_CURRENT",
+        "keys": [
+          "Ctrl+Alt+Shift+F"
+        ]
+      },
+      {
+        "label": "Fold Level",
+        "items": [
+          {
+            "label": "1",
+            "id": "VIEW_FOLD_1",
+            "keys": [
+              "Alt+1"
+            ]
+          },
+          {
+            "label": "2",
+            "id": "VIEW_FOLD_2",
+            "keys": [
+              "Alt+2"
+            ]
+          },
+          {
+            "label": "3",
+            "id": "VIEW_FOLD_3",
+            "keys": [
+              "Alt+3"
+            ]
+          },
+          {
+            "label": "4",
+            "id": "VIEW_FOLD_4",
+            "keys": [
+              "Alt+4"
+            ]
+          },
+          {
+            "label": "5",
+            "id": "VIEW_FOLD_5",
+            "keys": [
+              "Alt+5"
+            ]
+          },
+          {
+            "label": "6",
+            "id": "VIEW_FOLD_6",
+            "keys": [
+              "Alt+6"
+            ]
+          },
+          {
+            "label": "7",
+            "id": "VIEW_FOLD_7",
+            "keys": [
+              "Alt+7"
+            ]
+          },
+          {
+            "label": "8",
+            "id": "VIEW_FOLD_8",
+            "keys": [
+              "Alt+8"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Unfold Level",
+        "items": [
+          {
+            "label": "1",
+            "id": "VIEW_UNFOLD_1",
+            "keys": [
+              "Alt+Shift+1"
+            ]
+          },
+          {
+            "label": "2",
+            "id": "VIEW_UNFOLD_2",
+            "keys": [
+              "Alt+Shift+2"
+            ]
+          },
+          {
+            "label": "3",
+            "id": "VIEW_UNFOLD_3",
+            "keys": [
+              "Alt+Shift+3"
+            ]
+          },
+          {
+            "label": "4",
+            "id": "VIEW_UNFOLD_4",
+            "keys": [
+              "Alt+Shift+4"
+            ]
+          },
+          {
+            "label": "5",
+            "id": "VIEW_UNFOLD_5",
+            "keys": [
+              "Alt+Shift+5"
+            ]
+          },
+          {
+            "label": "6",
+            "id": "VIEW_UNFOLD_6",
+            "keys": [
+              "Alt+Shift+6"
+            ]
+          },
+          {
+            "label": "7",
+            "id": "VIEW_UNFOLD_7",
+            "keys": [
+              "Alt+Shift+7"
+            ]
+          },
+          {
+            "label": "8",
+            "id": "VIEW_UNFOLD_8",
+            "keys": [
+              "Alt+Shift+8"
+            ]
+          }
+        ]
+      },
+      {},
+      {
+        "label": "Summary...",
+        "id": "VIEW_SUMMARY"
+      },
+      {},
+      {
+        "label": "Project Panels",
+        "items": [
+          {
+            "label": "Project Panel 1",
+            "id": "VIEW_PROJECT_PANEL_1"
+          },
+          {
+            "label": "Project Panel 2",
+            "id": "VIEW_PROJECT_PANEL_2"
+          },
+          {
+            "label": "Project Panel 3",
+            "id": "VIEW_PROJECT_PANEL_3"
+          }
+        ]
+      },
+      {
+        "label": "Folder as Workspace",
+        "id": "VIEW_FILEBROWSER"
+      },
+      {
+        "label": "Document Map",
+        "id": "VIEW_DOC_MAP"
+      },
+      {
+        "label": "Document List",
+        "id": "VIEW_DOCLIST"
+      },
+      {
+        "label": "Function List",
+        "id": "VIEW_FUNC_LIST"
+      },
+      {},
+      {
+        "label": "Synchronize Vertical Scrolling",
+        "id": "VIEW_SYNSCROLLV"
+      },
+      {
+        "label": "Synchronize Horizontal Scrolling",
+        "id": "VIEW_SYNSCROLLH"
+      },
+      {},
+      {
+        "label": "Text Direction RTL",
+        "id": "EDIT_RTL",
+        "keys": [
+          "Ctrl+Alt+R"
+        ]
+      },
+      {
+        "label": "Text Direction LTR",
+        "id": "EDIT_LTR",
+        "keys": [
+          "Ctrl+Alt+L"
+        ]
+      },
+      {},
+      {
+        "label": "Monitoring (tail -f)",
+        "id": "VIEW_MONITORING"
+      }
+    ]
+  },
+  {
+    "label": "Encoding",
+    "items": [
+      {
+        "label": "ANSI",
+        "id": "FORMAT_ANSI"
+      },
+      {
+        "label": "UTF-8",
+        "id": "FORMAT_AS_UTF_8"
+      },
+      {
+        "label": "UTF-8-BOM",
+        "id": "FORMAT_UTF_8"
+      },
+      {
+        "label": "UTF-16 BE BOM",
+        "id": "FORMAT_UTF_16BE"
+      },
+      {
+        "label": "UTF-16 LE BOM",
+        "id": "FORMAT_UTF_16LE"
+      },
+      {
+        "label": "Character sets",
+        "items": [
+          {
+            "label": "Arabic",
+            "items": [
+              {
+                "label": "ISO 8859-6",
+                "id": "FORMAT_ISO_8859_6"
+              },
+              {
+                "label": "OEM 720",
+                "id": "FORMAT_DOS_720"
+              },
+              {
+                "label": "Windows-1256",
+                "id": "FORMAT_WIN_1256"
+              }
+            ]
+          },
+          {
+            "label": "Baltic",
+            "items": [
+              {
+                "label": "ISO 8859-4",
+                "id": "FORMAT_ISO_8859_4"
+              },
+              {
+                "label": "ISO 8859-13",
+                "id": "FORMAT_ISO_8859_13"
+              },
+              {
+                "label": "OEM 775",
+                "id": "FORMAT_DOS_775"
+              },
+              {
+                "label": "Windows-1257",
+                "id": "FORMAT_WIN_1257"
+              }
+            ]
+          },
+          {
+            "label": "Celtic",
+            "items": [
+              {
+                "label": "ISO 8859-14",
+                "id": "FORMAT_ISO_8859_14"
+              }
+            ]
+          },
+          {
+            "label": "Cyrillic",
+            "items": [
+              {
+                "label": "ISO 8859-5",
+                "id": "FORMAT_ISO_8859_5"
+              },
+              {
+                "label": "KOI8-R",
+                "id": "FORMAT_KOI8R_CYRILLIC"
+              },
+              {
+                "label": "KOI8-U",
+                "id": "FORMAT_KOI8U_CYRILLIC"
+              },
+              {
+                "label": "Macintosh",
+                "id": "FORMAT_MAC_CYRILLIC"
+              },
+              {
+                "label": "OEM 855",
+                "id": "FORMAT_DOS_855"
+              },
+              {
+                "label": "OEM 866",
+                "id": "FORMAT_DOS_866"
+              },
+              {
+                "label": "Windows-1251",
+                "id": "FORMAT_WIN_1251"
+              }
+            ]
+          },
+          {
+            "label": "Central European",
+            "items": [
+              {
+                "label": "OEM 852",
+                "id": "FORMAT_DOS_852"
+              },
+              {
+                "label": "Windows-1250",
+                "id": "FORMAT_WIN_1250"
+              }
+            ]
+          },
+          {
+            "label": "Chinese",
+            "items": [
+              {
+                "label": "Big5 (Traditional)",
+                "id": "FORMAT_BIG5"
+              },
+              {
+                "label": "GB2312 (Simplified)",
+                "id": "FORMAT_GB2312"
+              }
+            ]
+          },
+          {
+            "label": "Eastern European",
+            "items": [
+              {
+                "label": "ISO 8859-2",
+                "id": "FORMAT_ISO_8859_2"
+              }
+            ]
+          },
+          {
+            "label": "Greek",
+            "items": [
+              {
+                "label": "ISO 8859-7",
+                "id": "FORMAT_ISO_8859_7"
+              },
+              {
+                "label": "OEM 737",
+                "id": "FORMAT_DOS_737"
+              },
+              {
+                "label": "OEM 869",
+                "id": "FORMAT_DOS_869"
+              },
+              {
+                "label": "Windows-1253",
+                "id": "FORMAT_WIN_1253"
+              }
+            ]
+          },
+          {
+            "label": "Hebrew",
+            "items": [
+              {
+                "label": "ISO 8859-8",
+                "id": "FORMAT_ISO_8859_8"
+              },
+              {
+                "label": "OEM 862",
+                "id": "FORMAT_DOS_862"
+              },
+              {
+                "label": "Windows-1255",
+                "id": "FORMAT_WIN_1255"
+              }
+            ]
+          },
+          {
+            "label": "Japanese",
+            "items": [
+              {
+                "label": "Shift-JIS",
+                "id": "FORMAT_SHIFT_JIS"
+              }
+            ]
+          },
+          {
+            "label": "Korean",
+            "items": [
+              {
+                "label": "Windows 949",
+                "id": "FORMAT_KOREAN_WIN"
+              },
+              {
+                "label": "EUC-KR",
+                "id": "FORMAT_EUC_KR"
+              }
+            ]
+          },
+          {
+            "label": "North European",
+            "items": [
+              {
+                "label": "OEM 861 : Icelandic",
+                "id": "FORMAT_DOS_861"
+              },
+              {
+                "label": "OEM 865 : Nordic",
+                "id": "FORMAT_DOS_865"
+              }
+            ]
+          },
+          {
+            "label": "Thai",
+            "items": [
+              {
+                "label": "TIS-620",
+                "id": "FORMAT_TIS_620"
+              }
+            ]
+          },
+          {
+            "label": "Turkish",
+            "items": [
+              {
+                "label": "ISO 8859-3",
+                "id": "FORMAT_ISO_8859_3"
+              },
+              {
+                "label": "ISO 8859-9",
+                "id": "FORMAT_ISO_8859_9"
+              },
+              {
+                "label": "OEM 857",
+                "id": "FORMAT_DOS_857"
+              },
+              {
+                "label": "Windows-1254",
+                "id": "FORMAT_WIN_1254"
+              }
+            ]
+          },
+          {
+            "label": "Western European",
+            "items": [
+              {
+                "label": "ISO 8859-1",
+                "id": "FORMAT_ISO_8859_1"
+              },
+              {
+                "label": "ISO 8859-15",
+                "id": "FORMAT_ISO_8859_15"
+              },
+              {
+                "label": "OEM 850",
+                "id": "FORMAT_DOS_850"
+              },
+              {
+                "label": "OEM 858",
+                "id": "FORMAT_DOS_858"
+              },
+              {
+                "label": "OEM 860 : Portuguese",
+                "id": "FORMAT_DOS_860"
+              },
+              {
+                "label": "OEM 863 : French",
+                "id": "FORMAT_DOS_863"
+              },
+              {
+                "label": "OEM-US : CP437",
+                "id": "FORMAT_DOS_437"
+              },
+              {
+                "label": "Windows-1252",
+                "id": "FORMAT_WIN_1252"
+              }
+            ]
+          },
+          {
+            "label": "Vietnamese",
+            "items": [
+              {
+                "label": "Windows-1258",
+                "id": "FORMAT_WIN_1258"
+              }
+            ]
+          }
+        ]
+      },
+      {},
+      {
+        "label": "Convert to ANSI",
+        "id": "FORMAT_CONV2_ANSI"
+      },
+      {
+        "label": "Convert to UTF-8",
+        "id": "FORMAT_CONV2_AS_UTF_8"
+      },
+      {
+        "label": "Convert to UTF-8-BOM",
+        "id": "FORMAT_CONV2_UTF_8"
+      },
+      {
+        "label": "Convert to UTF-16 BE BOM",
+        "id": "FORMAT_CONV2_UTF_16BE"
+      },
+      {
+        "label": "Convert to UTF-16 LE BOM",
+        "id": "FORMAT_CONV2_UTF_16LE"
+      }
+    ]
+  },
+  {
+    "label": "Language",
+    "items": [
+      {
+        "label": "None (Normal Text)",
+        "id": "LANG_TEXT"
+      },
+      {},
+      {
+        "label": "A",
+        "items": [
+          {
+            "label": "ActionScript",
+            "id": "LANG_FLASH"
+          },
+          {
+            "label": "Ada",
+            "id": "LANG_ADA"
+          },
+          {
+            "label": "ASN.1",
+            "id": "LANG_ASN1"
+          },
+          {
+            "label": "ASP",
+            "id": "LANG_ASP"
+          },
+          {
+            "label": "Assembly",
+            "id": "LANG_ASM"
+          },
+          {
+            "label": "AutoIt",
+            "id": "LANG_AU3"
+          },
+          {
+            "label": "AviSynth",
+            "id": "LANG_AVS"
+          }
+        ]
+      },
+      {
+        "label": "B",
+        "items": [
+          {
+            "label": "BaanC",
+            "id": "LANG_BAANC"
+          },
+          {
+            "label": "Batch",
+            "id": "LANG_BATCH"
+          },
+          {
+            "label": "Blitzbasic",
+            "id": "LANG_BLITZBASIC"
+          }
+        ]
+      },
+      {
+        "label": "C",
+        "items": [
+          {
+            "label": "C",
+            "id": "LANG_C"
+          },
+          {
+            "label": "C#",
+            "id": "LANG_CS"
+          },
+          {
+            "label": "C++",
+            "id": "LANG_CPP"
+          },
+          {
+            "label": "Caml",
+            "id": "LANG_CAML"
+          },
+          {
+            "label": "CMake",
+            "id": "LANG_CMAKE"
+          },
+          {
+            "label": "COBOL",
+            "id": "LANG_COBOL"
+          },
+          {
+            "label": "CSound",
+            "id": "LANG_CSOUND"
+          },
+          {
+            "label": "CoffeeScript",
+            "id": "LANG_COFFEESCRIPT"
+          },
+          {
+            "label": "CSS",
+            "id": "LANG_CSS"
+          }
+        ]
+      },
+      {
+        "label": "D",
+        "items": [
+          {
+            "label": "D",
+            "id": "LANG_D"
+          },
+          {
+            "label": "Diff",
+            "id": "LANG_DIFF"
+          }
+        ]
+      },
+      {
+        "label": "E",
+        "items": [
+          {
+            "label": "Erlang",
+            "id": "LANG_ERLANG"
+          },
+          {
+            "label": "ErrorList",
+            "id": "LANG_ERRORLIST"
+          },
+          {
+            "label": "Escape Sequence (ANSI)",
+            "id": "LANG_ESCSEQ"
+          },
+          {
+            "label": "ESCRIPT",
+            "id": "LANG_ESCRIPT"
+          }
+        ]
+      },
+      {
+        "label": "F",
+        "items": [
+          {
+            "label": "Forth",
+            "id": "LANG_FORTH"
+          },
+          {
+            "label": "Fortran (free form)",
+            "id": "LANG_FORTRAN"
+          },
+          {
+            "label": "Fortran (fixed form)",
+            "id": "LANG_FORTRAN_77"
+          },
+          {
+            "label": "Freebasic",
+            "id": "LANG_FREEBASIC"
+          }
+        ]
+      },
+      {
+        "label": "G",
+        "items": [
+          {
+            "label": "GDScript",
+            "id": "LANG_GDSCRIPT"
+          },
+          {
+            "label": "Go",
+            "id": "LANG_GOLANG"
+          },
+          {
+            "label": "Gui4Cli",
+            "id": "LANG_GUI4CLI"
+          }
+        ]
+      },
+      {
+        "label": "H",
+        "items": [
+          {
+            "label": "Haskell",
+            "id": "LANG_HASKELL"
+          },
+          {
+            "label": "Hollywood",
+            "id": "LANG_HOLLYWOOD"
+          },
+          {
+            "label": "HTML",
+            "id": "LANG_HTML"
+          }
+        ]
+      },
+      {
+        "label": "I",
+        "items": [
+          {
+            "label": "INI file",
+            "id": "LANG_INI"
+          },
+          {
+            "label": "Inno Setup",
+            "id": "LANG_INNO"
+          },
+          {
+            "label": "Intel HEX",
+            "id": "LANG_IHEX"
+          }
+        ]
+      },
+      {
+        "label": "J",
+        "items": [
+          {
+            "label": "Java",
+            "id": "LANG_JAVA"
+          },
+          {
+            "label": "JavaScript",
+            "id": "LANG_JS"
+          },
+          {
+            "label": "JSON",
+            "id": "LANG_JSON"
+          },
+          {
+            "label": "JSON5",
+            "id": "LANG_JSON5"
+          },
+          {
+            "label": "JSP",
+            "id": "LANG_JSP"
+          }
+        ]
+      },
+      {
+        "label": "KIXtart",
+        "id": "LANG_KIX"
+      },
+      {
+        "label": "L",
+        "items": [
+          {
+            "label": "LaTeX",
+            "id": "LANG_LATEX"
+          },
+          {
+            "label": "LISP",
+            "id": "LANG_LISP"
+          },
+          {
+            "label": "Lua",
+            "id": "LANG_LUA"
+          }
+        ]
+      },
+      {
+        "label": "M",
+        "items": [
+          {
+            "label": "Makefile",
+            "id": "LANG_MAKEFILE"
+          },
+          {
+            "label": "Matlab",
+            "id": "LANG_MATLAB"
+          },
+          {
+            "label": "Microsoft Transact-SQL",
+            "id": "LANG_MSSQL"
+          },
+          {
+            "label": "MMIXAL",
+            "id": "LANG_MMIXAL"
+          },
+          {
+            "label": "MS-DOS Style",
+            "id": "LANG_ASCII"
+          }
+        ]
+      },
+      {
+        "label": "N",
+        "items": [
+          {
+            "label": "Nim",
+            "id": "LANG_NIM"
+          },
+          {
+            "label": "Nncrontab",
+            "id": "LANG_NNCRONTAB"
+          },
+          {
+            "label": "NSIS",
+            "id": "LANG_NSIS"
+          }
+        ]
+      },
+      {
+        "label": "O",
+        "items": [
+          {
+            "label": "Objective-C",
+            "id": "LANG_OBJC"
+          },
+          {
+            "label": "OScript",
+            "id": "LANG_OSCRIPT"
+          }
+        ]
+      },
+      {
+        "label": "P",
+        "items": [
+          {
+            "label": "Pascal",
+            "id": "LANG_PASCAL"
+          },
+          {
+            "label": "Perl",
+            "id": "LANG_PERL"
+          },
+          {
+            "label": "PHP",
+            "id": "LANG_PHP"
+          },
+          {
+            "label": "PostScript",
+            "id": "LANG_PS"
+          },
+          {
+            "label": "PowerShell",
+            "id": "LANG_POWERSHELL"
+          },
+          {
+            "label": "Properties",
+            "id": "LANG_PROPS"
+          },
+          {
+            "label": "Purebasic",
+            "id": "LANG_PUREBASIC"
+          },
+          {
+            "label": "Python",
+            "id": "LANG_PYTHON"
+          }
+        ]
+      },
+      {
+        "label": "R",
+        "items": [
+          {
+            "label": "R",
+            "id": "LANG_R"
+          },
+          {
+            "label": "Raku",
+            "id": "LANG_RAKU"
+          },
+          {
+            "label": "REBOL",
+            "id": "LANG_REBOL"
+          },
+          {
+            "label": "Registry",
+            "id": "LANG_REGISTRY"
+          },
+          {
+            "label": "Resource file",
+            "id": "LANG_RC"
+          },
+          {
+            "label": "Ruby",
+            "id": "LANG_RUBY"
+          },
+          {
+            "label": "Rust",
+            "id": "LANG_RUST"
+          }
+        ]
+      },
+      {
+        "label": "S",
+        "items": [
+          {
+            "label": "SAS",
+            "id": "LANG_SAS"
+          },
+          {
+            "label": "Shell",
+            "id": "LANG_BASH"
+          },
+          {
+            "label": "Scheme",
+            "id": "LANG_SCHEME"
+          },
+          {
+            "label": "Smalltalk",
+            "id": "LANG_SMALLTALK"
+          },
+          {
+            "label": "Spice",
+            "id": "LANG_SPICE"
+          },
+          {
+            "label": "SQL",
+            "id": "LANG_SQL"
+          },
+          {
+            "label": "Structured Text",
+            "id": "LANG_STTXT"
+          },
+          {
+            "label": "Swift",
+            "id": "LANG_SWIFT"
+          },
+          {
+            "label": "S-Record",
+            "id": "LANG_SREC"
+          }
+        ]
+      },
+      {
+        "label": "T",
+        "items": [
+          {
+            "label": "TCL",
+            "id": "LANG_TCL"
+          },
+          {
+            "label": "Tektronix extended HEX",
+            "id": "LANG_TEHEX"
+          },
+          {
+            "label": "TeX",
+            "id": "LANG_TEX"
+          },
+          {
+            "label": "TOML",
+            "id": "LANG_TOML"
+          },
+          {
+            "label": "txt2tags",
+            "id": "LANG_TXT2TAGS"
+          },
+          {
+            "label": "TypeScript",
+            "id": "LANG_TYPESCRIPT"
+          }
+        ]
+      },
+      {
+        "label": "V",
+        "items": [
+          {
+            "label": "Visual Basic",
+            "id": "LANG_VB"
+          },
+          {
+            "label": "Visual Prolog",
+            "id": "LANG_VISUALPROLOG"
+          },
+          {
+            "label": "VHDL",
+            "id": "LANG_VHDL"
+          },
+          {
+            "label": "Verilog",
+            "id": "LANG_VERILOG"
+          }
+        ]
+      },
+      {
+        "label": "XML",
+        "id": "LANG_XML"
+      },
+      {
+        "label": "YAML",
+        "id": "LANG_YAML"
+      },
+      {},
+      {
+        "label": "User Defined Language",
+        "items": [
+          {
+            "label": "Define your language...",
+            "id": "LANG_USER_DLG"
+          },
+          {
+            "label": "Open User Defined Language folder...",
+            "id": "LANG_OPENUDLDIR"
+          },
+          {
+            "label": "Rustpad++ User Defined Languages Collection",
+            "id": "LANG_UDLCOLLECTION_PROJECT_SITE"
+          }
+        ]
+      },
+      {
+        "label": "User-Defined",
+        "id": "LANG_USER"
+      }
+    ]
+  },
+  {
+    "label": "Settings",
+    "items": [
+      {
+        "label": "Preferences...",
+        "id": "SETTING_PREFERENCE"
+      },
+      {
+        "label": "Style Configurator...",
+        "id": "LANGSTYLE_CONFIG_DLG"
+      },
+      {
+        "label": "Shortcut Mapper...",
+        "id": "SETTING_SHORTCUT_MAPPER"
+      },
+      {},
+      {
+        "label": "Import",
+        "items": [
+          {
+            "label": "Import plugin(s)...",
+            "id": "SETTING_IMPORTPLUGIN"
+          },
+          {
+            "label": "Import style theme(s)...",
+            "id": "SETTING_IMPORTSTYLETHEMES"
+          }
+        ]
+      },
+      {},
+      {
+        "label": "Edit Popup ContextMenu",
+        "id": "SETTING_EDITCONTEXTMENU"
+      }
+    ]
+  },
+  {
+    "label": "Tools",
+    "items": [
+      {
+        "label": "MD5",
+        "items": [
+          {
+            "label": "Generate...",
+            "id": "TOOL_MD5_GENERATE"
+          },
+          {
+            "label": "Generate from files...",
+            "id": "TOOL_MD5_GENERATEFROMFILE"
+          },
+          {
+            "label": "Generate from selection into clipboard",
+            "id": "TOOL_MD5_GENERATEINTOCLIPBOARD"
+          }
+        ]
+      },
+      {
+        "label": "SHA-1",
+        "items": [
+          {
+            "label": "Generate...",
+            "id": "TOOL_SHA1_GENERATE"
+          },
+          {
+            "label": "Generate from files...",
+            "id": "TOOL_SHA1_GENERATEFROMFILE"
+          },
+          {
+            "label": "Generate from selection into clipboard",
+            "id": "TOOL_SHA1_GENERATEINTOCLIPBOARD"
+          }
+        ]
+      },
+      {
+        "label": "SHA-256",
+        "items": [
+          {
+            "label": "Generate...",
+            "id": "TOOL_SHA256_GENERATE"
+          },
+          {
+            "label": "Generate from files...",
+            "id": "TOOL_SHA256_GENERATEFROMFILE"
+          },
+          {
+            "label": "Generate from selection into clipboard",
+            "id": "TOOL_SHA256_GENERATEINTOCLIPBOARD"
+          }
+        ]
+      },
+      {
+        "label": "SHA-512",
+        "items": [
+          {
+            "label": "Generate...",
+            "id": "TOOL_SHA512_GENERATE"
+          },
+          {
+            "label": "Generate from files...",
+            "id": "TOOL_SHA512_GENERATEFROMFILE"
+          },
+          {
+            "label": "Generate from selection into clipboard",
+            "id": "TOOL_SHA512_GENERATEINTOCLIPBOARD"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "Macro",
+    "items": [
+      {
+        "label": "Start Recording",
+        "id": "MACRO_STARTRECORDINGMACRO"
+      },
+      {
+        "label": "Stop Recording",
+        "id": "MACRO_STOPRECORDINGMACRO"
+      },
+      {
+        "label": "Playback",
+        "id": "MACRO_PLAYBACKRECORDEDMACRO",
+        "keys": [
+          "Ctrl+Shift+P"
+        ]
+      },
+      {
+        "label": "Save Current Recorded Macro...",
+        "id": "MACRO_SAVECURRENTMACRO"
+      },
+      {
+        "label": "Run a Macro Multiple Times...",
+        "id": "MACRO_RUNMULTIMACRODLG"
+      }
+    ]
+  },
+  {
+    "label": "Run",
+    "items": [
+      {
+        "label": "Run...",
+        "id": "EXECUTE",
+        "keys": [
+          "F5"
+        ]
+      },
+      {},
+      {
+        "label": "Validate shortcuts.xml",
+        "id": "EXECUTE_VALIDATE_SHORTCUTSXML"
+      }
+    ]
+  },
+  {
+    "label": "Plugins",
+    "items": [
+      {
+        "label": "Open Plugins Folder...",
+        "id": "SETTING_OPENPLUGINSDIR"
+      }
+    ]
+  },
+  {
+    "label": "Window",
+    "items": [
+      {
+        "label": "Sort By",
+        "items": [
+          {
+            "label": "Name A to Z",
+            "id": "WINDOW_SORT_FN_ASC"
+          },
+          {
+            "label": "Name Z to A",
+            "id": "WINDOW_SORT_FN_DSC"
+          },
+          {
+            "label": "Path A to Z",
+            "id": "WINDOW_SORT_FP_ASC"
+          },
+          {
+            "label": "Path Z to A",
+            "id": "WINDOW_SORT_FP_DSC"
+          },
+          {
+            "label": "Type A to Z",
+            "id": "WINDOW_SORT_FT_ASC"
+          },
+          {
+            "label": "Type Z to A",
+            "id": "WINDOW_SORT_FT_DSC"
+          },
+          {
+            "label": "Content Length Ascending",
+            "id": "WINDOW_SORT_FS_ASC"
+          },
+          {
+            "label": "Content Length Descending",
+            "id": "WINDOW_SORT_FS_DSC"
+          },
+          {
+            "label": "Modified Time Ascending",
+            "id": "WINDOW_SORT_FD_ASC"
+          },
+          {
+            "label": "Modified Time Descending",
+            "id": "WINDOW_SORT_FD_DSC"
+          }
+        ]
+      },
+      {
+        "label": "Windows...",
+        "id": "WINDOW_WINDOWS"
+      },
+      {},
+      {
+        "label": "Recent Window",
+        "id": "WINDOW_MRU_FIRST"
+      }
+    ]
+  },
+  {
+    "label": "?",
+    "items": [
+      {
+        "label": "Command Line Arguments...",
+        "id": "CMDLINEARGUMENTS"
+      },
+      {},
+      {
+        "label": "Rustpad++ Home",
+        "id": "HOMESWEETHOME"
+      },
+      {
+        "label": "Rustpad++ Project Page",
+        "id": "PROJECTPAGE"
+      },
+      {
+        "label": "Rustpad++ Online User Manual",
+        "id": "ONLINEDOCUMENT"
+      },
+      {
+        "label": "Rustpad++ Community (Forum)",
+        "id": "FORUM"
+      },
+      {},
+      {
+        "label": "Update Rustpad++",
+        "id": "UPDATE_RUSTPAD"
+      },
+      {
+        "label": "Set Updater Proxy...",
+        "id": "CONFUPDATERPROXY"
+      },
+      {},
+      {
+        "label": "Debug Info...",
+        "id": "DEBUGINFO"
+      },
+      {
+        "label": "About Rustpad++",
+        "id": "ABOUT",
+        "keys": [
+          "F1"
+        ]
+      }
+    ]
+  }
+]

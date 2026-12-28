@@ -1,0 +1,13 @@
+[profile.default]
+slow-timeout = { period = "30s", terminate-after = 2 }
+retries = 0
+
+[profile.local]
+inherits = "default"
+
+[test-groups.gpui_ui_heavy]
+max-threads = 2
+
+[[profile.default.overrides]]
+filter = 'test(tests::app::)'
+test-group = 'gpui_ui_heavy'
