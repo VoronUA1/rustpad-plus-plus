@@ -6,16 +6,41 @@ use std::{
 
 #[derive(Default)]
 pub struct Arguments {
+    pub launch: Launch,
+    pub settings_dir: Option<PathBuf>,
+    pub help: bool,
+    pub export: bool,
+    pub print: bool,
     pub paths: Vec<PathBuf>,
     pub isolated: bool,
     pub hide_tabs: bool,
     pub docs: OpenOptions,
 }
 
+#[derive(Default, PartialEq, Eq)]
+pub struct Launch {
+    pub title: String,
+    pub no_plugins: bool,
+    pub full_readonly: bool,
+    pub forbid_save: bool,
+}
+
+impl Launch {
+    pub fn readonly(&self) -> bool {
+        self.full_readonly || self.forbid_save
+    }
+}
+
+fn unquote(value: &str) -> &str {
+    value.strip_prefix('"').and_then(|s| s.strip_suffix('"')).unwrap_or(value)
+}
+
 #[derive(Default, Clone, serde::Serialize, serde::Deserialize)]
+#[serde(default)]
 pub struct OpenOptions {
     pub readonly: bool,
     pub monitor: bool,
+    pub workspace: bool,
     pub language: Option<String>,
     pub line: Option<usize>,
     pub column: Option<usize>,
@@ -25,11 +50,17 @@ pub struct OpenOptions {
     pub session: Option<SessionFile>,
 }
 
+pub const HELP: &str = "rustpad-plus-plus [options] [file or directory] …\n-ro  -fullReadOnly  -fullReadOnlySavingForbidden\n-monitor  -monitoringMode  -nosession  -multiInst  -notabbar\n-n<line>  -c<column>  -p<position>  -l<language>  -udl=<name>\n-openSession <path>  -r  -openFoldersAsWorkspace\n-noPlugin  -settingsDir=<path>  -titleAdd=<text>\n-export=functionList  -quickPrint\n--write-config-schema <path>  --help";
+
 impl Arguments {
     pub fn parse(args: impl IntoIterator<Item = OsString>) -> anyhow::Result<Self> {
         let mut flags = Self::default();
         let mut documents = false;
         let mut session = false;
+        let mut recursive = false;
+        let mut custom = None;
+        let mut patterns = Vec::new();
+        let mut literal = Vec::<PathBuf>::new();
         for (index, arg) in args.into_iter().enumerate() {
             if index == 0 && arg == "dev" && !Path::new(&arg).exists() {
                 continue;
@@ -43,11 +74,11 @@ impl Arguments {
                 continue;
             }
             if documents {
-                flags.paths.push(arg.into());
+                literal.push(arg.into());
                 continue;
             }
             let Some(value) = arg.to_str() else {
-                flags.paths.push(arg.into());
+                patterns.push(arg.into());
                 continue;
             };
             match value {
@@ -57,6 +88,29 @@ impl Arguments {
                 "-ro" => flags.docs.readonly = true,
                 "-monitor" | "-monitoringMode" => flags.docs.monitor = true,
                 "-openSession" => session = true,
+                "-r" => recursive = true,
+                "--help" => flags.help = true,
+                "-export=functionList" => flags.export = true,
+                "-quickPrint" => flags.print = true,
+                "/p" | "/P" if index == 0 && cfg!(windows) => flags.print = true,
+                "-noPlugin" => flags.launch.no_plugins = true,
+                "-fullReadOnly" => flags.launch.full_readonly = true,
+                "-fullReadOnlySavingForbidden" => flags.launch.forbid_save = true,
+                "-openFoldersAsWorkspace" => flags.docs.workspace = true,
+                _ if let Some(name) = value.strip_prefix("-udl=") => {
+                    let name = unquote(name);
+                    if !name.is_empty() {
+                        custom = Some(format!("UDL:{name}"))
+                    }
+                }
+                _ if let Some(title) = value.strip_prefix("-titleAdd=") => {
+                    flags.launch.title = unquote(title).into()
+                }
+                _ if let Some(path) = value.strip_prefix("-settingsDir=") => {
+                    let path = unquote(path);
+                    anyhow::ensure!(!path.is_empty(), "Missing settings directory");
+                    flags.settings_dir = Some(std::path::absolute(path)?);
+                }
                 _ if let Some(line) = number(value, "-n") => flags.docs.line = Some(line),
                 _ if let Some(col) = number(value, "-c") => flags.docs.column = Some(col),
                 _ if let Some(pos) = number(value, "-p") => flags.docs.position = Some(pos),
@@ -66,10 +120,17 @@ impl Arguments {
                 {
                     flags.docs.language = Some(lang.to_ascii_uppercase())
                 }
-                _ => flags.paths.push(arg.into()),
+                _ => patterns.push(arg.into()),
             }
         }
         anyhow::ensure!(!session, "Missing session file after -openSession");
+        if custom.is_some() {
+            flags.docs.language = custom
+        }
+        for path in patterns {
+            super::paths::expand(path, recursive, &mut flags.paths)?
+        }
+        flags.paths.extend(literal);
         Ok(flags)
     }
 }

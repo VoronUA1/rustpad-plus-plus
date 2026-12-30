@@ -1,19 +1,28 @@
 mod files;
+mod finder;
+mod save;
+mod tabs;
+mod watch;
+pub use watch::Disk;
 mod panels;
 mod recovery;
+mod refine;
+pub use refine::ResultTabs;
+mod results;
 pub use recovery::Recovery;
+mod layout;
+mod save_all;
+pub use save_all::SaveAll;
+mod scroll;
+pub use scroll::ScrollSync;
 mod split;
+mod views;
 mod workspace;
 use super::*;
 use crate::foundation::catalog;
-use gpui_kit::component::input::{InputEvent, TabSize};
+use gpui_kit::component::input::InputEvent;
 
 impl Pad {
-    pub fn blank(&mut self, w: &mut Window, cx: &mut Context<Self>) {
-        self.untitled += 1;
-        self.add(None, String::new(), self.settings.new_format(), None, w, cx)
-    }
-
     pub fn add(
         &mut self,
         path: Option<PathBuf>,
@@ -23,77 +32,56 @@ impl Pad {
         w: &mut Window,
         cx: &mut Context<Self>,
     ) {
+        if let Some(path) = &path {
+            self.settings.remove_recent(path);
+        }
         let name = path
             .as_ref()
             .and_then(|p| p.file_name())
             .map_or_else(|| format!("new {}", self.untitled), |s| s.to_string_lossy().into_owned());
-        let language = path.as_deref().map(catalog::detect).unwrap_or_else(|| self.settings.new_language());
+        let language = path
+            .as_deref()
+            .map(|p| self.settings.detect_language(&self.workspace.languages, p, self.dark))
+            .unwrap_or_else(|| self.settings.new_language());
         let saved: SharedString = text.into();
-        let s = &self.settings;
-        let large = s.large(saved.len());
-        let input = cx.new(|cx| {
-            EditorState::new(w, cx)
-                .language(if large { "plain".into() } else { catalog::syntax(&language) })
-                .line_number(s.numbers)
-                .show_whitespaces(self.workspace.symbols)
-                .folding(!large && !s.enabled("RADIO_FOLDMARGENONE"))
-                .indent_guides(s.indent)
-                .smart_indent(!s.enabled("RADIO_AUTOINDENT_NONE") && !s.enabled("RADIO_AUTOINDENT_BASIC"))
-                .auto_close(false)
-                .scroll_beyond_last_line(s.enabled("CHECK_SCROLLBEYONDLASTLINE").then_some(20))
-                .soft_wrap(s.wrap && !(large && s.enabled("CHECK_PERFORMANCE_DEACTIVATEWORDWRAP")))
-                .gutter_decorations_width(px(14.))
-                .tab_size(TabSize { tab_size: s.tabs, hard_tabs: s.hard_tabs })
-                .searchable(false)
-                .default_value(saved.clone())
-        });
-        let (bookmarks, marks) = input.update(cx, |input, cx| {
+        let input = self.make_editor(&language, saved.clone(), w, cx);
+        let large = self.settings.large(saved.len());
+        let (bookmarks, smart, decorations, incremental, marks) = input.update(cx, |input, cx| {
             if !large {
                 input.apply_highlighter_fold_candidates(crate::editor::lines::folds(&saved), cx)
             }
             input.set_selected_range(0..0, cx);
             (
                 input.create_gutter_decorations_collection(vec![], cx),
+                input.create_decorations_collection(vec![], cx),
+                links::Decorations::new(input, cx),
+                input.create_decorations_collection(vec![], cx),
                 (0..6).map(|_| input.create_decorations_collection(vec![], cx)).collect(),
             )
         });
         self.recovery.changed = true;
         self.serial += 1;
         let id = self.serial;
-        cx.subscribe_in(&input, w, move |this, editor, event: &InputEvent, w, cx| {
-            if let Some(idx) = this.docs.iter().position(|d| d.id == id) {
-                if matches!(event, InputEvent::Change) {
-                    this.recovery.changed = true;
-                    this.mirror_change(id, editor, w, cx);
-                    let doc = &mut this.docs[idx];
-                    let state = editor.read(cx);
-                    doc.dirty = state.value() != doc.saved;
-                    let row = state.cursor_position().line as usize;
-                    if doc.changes.last() != Some(&row) {
-                        doc.changes.push(row)
-                    }
-                    if this.active == idx {
-                        this.autocomplete(w, cx)
-                    }
-                }
-                if matches!(event, InputEvent::Focus) && this.active != idx {
-                    if this.workspace.second == Some(id) {
-                        this.workspace.right_active = !this.workspace.right_active;
-                        this.workspace.second = Some(this.doc().id)
-                    }
-                    this.active = idx;
-                    this.remember_tab();
+        self.attach_editor(id, &input, w, cx);
+        let changes = crate::editor::changes::History::new(input.read(cx).text());
+        cx.subscribe(&input, move |pad, editor, event: &gpui_kit::component::input::InputEditsEvent, cx| {
+            let enabled = pad.settings.tracks_changes();
+            if let Some(doc) = pad.docs.iter_mut().find(|d| d.id == id && d.input == editor) {
+                for (edit, after) in event.edits() {
+                    doc.changes.update(edit, after, enabled);
                 }
                 cx.notify();
             }
         })
         .detach();
-        cx.observe(&input, move |pad, editor, cx| {
-            pad.sync_scroll(&editor, cx);
-            cx.notify()
-        })
-        .detach();
+        let right = self.workspace.right_active;
+        if right {
+            self.workspace.right_tabs.push(id);
+        }
         self.docs.push(Document {
+            hidden: vec![],
+            right,
+            mirror: None,
             id,
             input,
             path,
@@ -101,26 +89,35 @@ impl Pad {
             saved,
             original: format.clone(),
             format,
+            external: None,
             dirty: false,
-            readonly: false,
+            readonly: self.workspace.launch.readonly(),
+            file_readonly: false,
             pinned: false,
+            renamed: false,
             color: 0,
             language,
             modified,
             bookmarks,
+            decorations,
+            smart,
+            incremental,
             marks,
             anchor: None,
+            selections: vec![],
+            selection_summary: String::new(),
+            selection_snapshot: None,
             monitoring: false,
-            changes: vec![],
+            changes,
             saving: false,
         });
         self.active = self.docs.len() - 1;
-        self.workspace.tab_scroll.scroll_to_item(self.active);
+        self.reveal_tab();
         self.remember_tab();
         self.focus(w, cx);
     }
     pub fn remember_tab(&mut self) {
-        let id = self.doc().id;
+        let id = self.doc().row_key(self.workspace.right_active);
         self.workspace.recent_tabs.retain(|&tab| tab != id);
         self.workspace.recent_tabs.insert(0, id);
     }
@@ -128,15 +125,12 @@ impl Pad {
         if idx >= self.docs.len() {
             return;
         }
-        if self.workspace.second == Some(self.docs[idx].id) {
-            self.workspace.right_active = !self.workspace.right_active;
-            self.workspace.second = Some(self.doc().id)
-        }
-        self.recovery.changed = true;
-        self.active = idx;
-        self.workspace.tab_scroll.scroll_to_item(idx);
-        self.remember_tab();
-        self.focus(w, cx)
+        let right = if self.docs[idx].in_view(self.workspace.right_active) {
+            self.workspace.right_active
+        } else {
+            !self.workspace.right_active
+        };
+        self.select_view(idx, right, w, cx)
     }
 
     pub fn close(&mut self, cmd: &str, w: &mut Window, cx: &mut Context<Self>) {
@@ -146,12 +140,17 @@ impl Pad {
         if !self.closing.is_empty() {
             return;
         }
+        if cmd == "FILE_CLOSE" && self.doc().mirror.is_some() {
+            return self.close_copy(w, cx);
+        }
         self.exiting = cmd == "FILE_EXIT";
         if self.exiting && self.snapshots_enabled() {
             self.finish_exit(w, cx);
             return;
         }
         self.pending_close.clear();
+        self.workspace.closing_copies.clear();
+        let right = self.workspace.right_active;
         self.closing = self
             .docs
             .iter()
@@ -160,13 +159,27 @@ impl Pad {
                 "FILE_CLOSE" => *idx == self.active,
                 "FILE_CLOSEALL_BUT_CURRENT" => *idx != self.active,
                 "FILE_CLOSEALL_BUT_PINNED" => !d.pinned,
-                "FILE_CLOSEALL_TOLEFT" => *idx < self.active,
-                "FILE_CLOSEALL_TORIGHT" => *idx > self.active,
-                "FILE_CLOSEALL_UNCHANGED" => !d.changed(),
+                "FILE_CLOSEALL_TOLEFT" => self.side_of_tab(*idx) == Some(std::cmp::Ordering::Less),
+                "FILE_CLOSEALL_TORIGHT" => self.side_of_tab(*idx) == Some(std::cmp::Ordering::Greater),
+                "FILE_CLOSEALL_UNCHANGED" => d.in_view(right) && !d.changed(),
                 _ => true,
             })
             .map(|(_, d)| d.id)
             .collect();
+        if matches!(cmd, "FILE_CLOSEALL_TOLEFT" | "FILE_CLOSEALL_TORIGHT" | "FILE_CLOSEALL_UNCHANGED") {
+            let copies: std::collections::HashSet<_> =
+                self.docs.iter().filter(|d| d.mirror.is_some()).map(|d| d.id).collect();
+            self.closing.retain(|id| {
+                if copies.contains(id) {
+                    self.workspace.closing_copies.push((*id, !right));
+                    false
+                } else {
+                    true
+                }
+            });
+        } else if cmd == "FILE_CLOSEALL_BUT_CURRENT" && self.doc().mirror.is_some() {
+            self.workspace.closing_copies.push((self.doc().id, right));
+        }
         self.advance(false, w, cx)
     }
 
@@ -174,7 +187,14 @@ impl Pad {
         while let Some(id) = self.closing.front().copied() {
             if let Some(idx) = self.docs.iter().position(|d| d.id == id) {
                 if !discard && self.docs[idx].changed() {
-                    self.active = idx;
+                    self.activate_view(
+                        idx,
+                        if self.docs[idx].in_view(self.workspace.right_active) {
+                            self.workspace.right_active
+                        } else {
+                            !self.workspace.right_active
+                        },
+                    );
                     self.dialog = "close".into();
                     cx.notify();
                     return;
@@ -189,21 +209,21 @@ impl Pad {
         } else {
             self.recovery.changed = true;
             let active = self.doc().id;
+            for (id, keep) in std::mem::take(&mut self.workspace.closing_copies) {
+                if let Some(idx) = self.docs.iter().position(|d| d.id == id) {
+                    self.remove_copy(idx, keep, cx);
+                }
+            }
             for id in std::mem::take(&mut self.pending_close) {
                 if let Some(idx) = self.docs.iter().position(|d| d.id == id) {
                     let d = self.docs.remove(idx);
-                    self.workspace.recent_tabs.retain(|&id| id != d.id);
+                    self.workspace.recent_tabs.retain(|&id| d.row_side(id).is_none());
                     if let Some(path) = d.path {
-                        self.closed.push(path)
-                    }
-                    if self.workspace.second == Some(id) {
-                        self.workspace.second = None;
-                    }
-                    if self.workspace.mirror.as_ref().is_some_and(|(source, _)| *source == id) {
-                        self.workspace.mirror = None
+                        self.settings.remember_closed(path)
                     }
                 }
             }
+            self.after_close(active);
             if self.docs.is_empty() {
                 self.blank(w, cx);
                 if self.settings.enabled("CHECK_TAB_LAST_EXIT") {
@@ -211,16 +231,43 @@ impl Pad {
                     return;
                 }
             }
-            self.active =
-                self.docs.iter().position(|d| d.id == active).unwrap_or(self.active.min(self.docs.len() - 1));
-            if self.workspace.second == Some(self.doc().id) {
-                self.workspace.second = None
-            }
             self.focus(w, cx);
-            self.checkpoint(w, cx)
+            self.checkpoint(w, cx);
+            self.resume_windows(w, cx);
         }
     }
     pub fn cancel(&mut self, w: &mut Window, cx: &mut Context<Self>) {
+        if self.dialog.starts_with("project_") {
+            return self.project_cancel(w, cx);
+        }
+        self.workspace.link_target = None;
+        if self.dialog == "column" {
+            self.workspace.column.reset();
+        }
+        if self.dialog == "range" {
+            self.character_range.cancel();
+        }
+        if self.dialog == "refine" {
+            self.folder_job.cancel();
+            self.search_generation += 1;
+            self.dialog.clear();
+            self.message.clear();
+            self.result_focus.focus(w, cx);
+            cx.notify();
+            return;
+        }
+        if matches!(self.dialog.as_str(), "FINDINFILES" | "confirm_folder") {
+            self.folder_job.cancel();
+        }
+        if self.dialog == "confirm_folder" {
+            if !self.waiting {
+                self.return_to_folder(w, cx);
+            }
+            return;
+        }
+        if self.dialog == "FINDINFILES" {
+            self.search_generation += 1;
+        }
         if matches!(self.dialog.as_str(), "settings" | "style")
             && let Some(previous) = self.workspace.before_settings.take()
         {
@@ -230,11 +277,14 @@ impl Pad {
         }
         self.dialog.clear();
         self.pending_close.clear();
+        self.workspace.closing_copies.clear();
         self.message.clear();
         self.save_queue.clear();
+        self.finish_save_all(w, cx);
         self.closing.clear();
         self.exiting = false;
         self.menu = Popup::default();
-        self.focus(w, cx)
+        self.focus(w, cx);
+        self.resume_windows(w, cx);
     }
 }

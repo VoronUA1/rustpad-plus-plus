@@ -3,6 +3,14 @@ use crate::editor::{lines, search};
 use anyhow::ensure;
 
 impl Pad {
+    pub fn regex_backward(&self) -> bool {
+        self.settings.enabled("regexBackward4PowerUser")
+    }
+
+    pub(super) fn backward_warning(&self) -> &'static str {
+        self.settings.tr("Backward search is disabled for regular expressions.")
+    }
+
     fn replace_open_files(&mut self, w: &mut Window, cx: &mut Context<Self>) -> anyhow::Result<()> {
         let selected = self.active;
         let re = self.query.compile()?;
@@ -11,22 +19,21 @@ impl Pad {
         let mut locked = 0;
         for i in 0..self.docs.len() {
             let doc = &self.docs[i];
-            if doc.readonly || doc.monitoring || doc.saving {
+            if doc.locked() || doc.saving {
                 locked += 1;
                 continue;
             }
             let text = doc.input.read(cx).value();
-            let found = re.find_iter(&text).count();
+            let (found, next) = self.query.replace_matches(&re, &text)?;
             if found == 0 {
                 continue;
             }
-            let next = self.query.replaced(&text)?;
             self.active = i;
             self.replace(0..text.len(), next, false, w, cx);
+            self.active = selected;
             count += found;
             files += 1;
         }
-        self.active = selected;
         self.message = format!("{count} occurrences replaced in {files} documents.");
         if locked > 0 {
             self.message.push_str(&format!(" {locked} documents skipped."))
@@ -61,6 +68,7 @@ impl Pad {
     }
 
     pub fn find_action(&mut self, choice: &str, w: &mut Window, cx: &mut Context<Self>) -> anyhow::Result<()> {
+        self.folder_job.cancel();
         self.query.find = self.field(0, cx);
         self.query.replace = self.field(1, cx);
         self.query.directory = self.field(2, cx);
@@ -68,8 +76,15 @@ impl Pad {
         self.message.clear();
         cx.notify();
         match choice {
-            "FIND" | "FINDINFILES" | "REPLACE" | "MARK" => {
-                self.dialog = choice.into();
+            "FIND" | "FINDINFILES" | "FINDINPROJECTS" | "REPLACE" | "MARK" => {
+                self.search_generation += 1;
+                self.projects.searching = choice == "FINDINPROJECTS";
+                self.dialog = if self.projects.searching { "FINDINFILES" } else { choice }.into();
+                if self.projects.searching && !self.projects.search.contains(&true) {
+                    let index = self.project_index().unwrap_or_default();
+                    self.projects.search[index] = true;
+                }
+                self.fields[0].update(cx, |input, cx| input.focus(w, cx));
                 return Ok(());
             }
             "clear" => {
@@ -81,14 +96,7 @@ impl Pad {
             }
             "copy_marks" => {
                 let text = self.input().read(cx).value();
-                let marked = self.doc().marks[0]
-                    .get_ranges(cx)
-                    .into_iter()
-                    .filter_map(|range| text.get(range))
-                    .collect::<Vec<_>>();
-                if !marked.is_empty() {
-                    self.copy(marked.join("\n"), cx)
-                }
+                self.copy_styles(&text, 0..1, cx);
                 return Ok(());
             }
             "directory" | "parent" => {
@@ -123,11 +131,15 @@ impl Pad {
         let backward = (choice == "prev") ^ self.query.backward;
         match choice {
             "next" | "prev" | "replace" => {
+                ensure!(!backward || !self.query.regex || self.regex_backward(), self.backward_warning());
                 let local = sel.start.saturating_sub(range.start).min(source.len())
                     ..sel.end.saturating_sub(range.start).min(source.len());
-                if choice == "replace" && re.find_at(source, local.start).is_some_and(|m| m.range() == local) {
-                    ensure!(!self.doc().readonly && !self.doc().monitoring, "Read-only document");
-                    let value = self.query.replaced(&source[local.clone()])?;
+                if choice == "replace"
+                    && sel.start >= range.start
+                    && sel.end <= range.end
+                    && let Some(value) = self.query.replacement_at(&re, source, &local)?
+                {
+                    ensure!(!self.doc().locked(), "Read-only document");
                     let length = value.len();
                     self.replace(sel, value, false, w, cx);
                     if limited {
@@ -136,20 +148,21 @@ impl Pad {
                     let new_text = self.input().read(cx).value();
                     let end = if limited { self.query.scope.end } else { new_text.len() };
                     let at = if backward { local.start } else { local.start + length };
-                    if let Some(found) = self.query.next(&new_text[range.start..end], at..at, backward)? {
+                    if let Some(found) =
+                        self.query.next_match(&re, &new_text[range.start..end], at..at, backward)?
+                    {
                         self.highlight(found.start + range.start..found.end + range.start, cx)
                     }
-                } else if let Some(found) = self.query.next(source, local, backward)? {
+                } else if let Some(found) = self.query.next_match(&re, source, local, backward)? {
                     self.highlight(found.start + range.start..found.end + range.start, cx)
                 } else {
                     self.message = "No matches found".into()
                 }
             }
             "replace_all" => {
-                ensure!(!self.doc().readonly && !self.doc().monitoring, "Read-only document");
-                let count = re.find_iter(source).count();
+                ensure!(!self.doc().locked(), "Read-only document");
+                let (count, next) = self.query.replace_matches(&re, source)?;
                 if count > 0 {
-                    let next = self.query.replaced(source)?;
                     if limited {
                         self.query.scope = range.start..range.start + next.len()
                     }
@@ -157,10 +170,9 @@ impl Pad {
                 }
                 self.message = format!("{count} occurrences replaced.")
             }
-            "count" => self.message = format!("{} matches", re.find_iter(source).count()),
+            "count" => self.message = format!("{} matches", re.count(source)?),
             "mark" | "bookmark" => {
-                let mut matches: Vec<_> =
-                    re.find_iter(source).map(|m| m.start() + range.start..m.end() + range.start).collect();
+                let mut matches = re.ranges(source, range.start)?;
                 self.message = format!("{} matches", matches.len());
                 if !self.query.purge {
                     matches.extend(self.doc().marks[0].get_ranges(cx));
@@ -179,20 +191,40 @@ impl Pad {
                 }
                 self.mark(0, matches, cx)
             }
+            "replace_files" => self.confirm_folder(cx),
             "files" => {
+                self.folder_job = Default::default();
+                let stop = self.folder_job.clone();
+                let open = if self.settings.enabled("CHECK_FIF_IGNOREOPENEDFILES") {
+                    Default::default()
+                } else {
+                    self.open_search_files(cx)
+                };
                 let query = self.query.clone();
+                let projects = self.project_sources();
                 self.search_generation += 1;
                 let serial = self.search_generation;
-                self.cancel(w, cx);
+                self.message = self.settings.tr("Searching...").into();
                 self.work(
                     w,
                     cx,
-                    move || query.files(),
-                    move |pad, hits, _, _| {
-                        if serial == pad.search_generation {
-                            pad.workspace.results = hits;
-                            pad.workspace.results_visible = true;
-                            pad.workspace.hit = 0
+                    move || Ok((query.files_with(&open, &stop, projects), query)),
+                    move |pad, (result, query), w, cx| {
+                        if serial == pad.search_generation && pad.dialog == "FINDINFILES" {
+                            if pad.folder_job.cancelled()
+                                || query != pad.query
+                                || [query.find, query.replace, query.directory, query.filter]
+                                    .iter()
+                                    .enumerate()
+                                    .any(|(i, v)| pad.field(i, cx) != *v)
+                            {
+                                pad.message.clear();
+                                return;
+                            }
+                            match result {
+                                Ok((hits, searched)) => pad.show_hits(hits, searched, w, cx),
+                                Err(error) => pad.feedback(pad.settings.tr(&error.to_string()).to_owned(), cx),
+                            }
                         }
                     },
                 )
@@ -201,22 +233,14 @@ impl Pad {
                 let mut hits = vec![];
                 for d in &self.docs {
                     if choice == "all" || d.id == self.doc().id {
-                        let path = PathBuf::from(d.title());
-                        if limited && choice != "all" {
-                            search::collect(source, &re, &path, &mut hits);
-                            let skip = lines::number(&text, range.start);
-                            for hit in &mut hits {
-                                hit.row += skip
-                            }
-                        } else {
-                            search::collect(&d.input.read(cx).value(), &re, &path, &mut hits)
-                        }
+                        let path = d.path.clone().unwrap_or_else(|| PathBuf::from(d.title()));
+                        let value = d.input.read(cx).value();
+                        let scope = if limited && choice != "all" { range.clone() } else { 0..value.len() };
+                        search::collect(&value, &re, &path, Some(d.id), scope, &mut hits)?;
                     }
                 }
-                self.workspace.results = hits;
-                self.workspace.results_visible = true;
-                self.workspace.hit = 0;
-                self.cancel(w, cx)
+                let searched = if choice == "all" { self.docs.len() } else { 1 };
+                self.show_hits(hits, searched, w, cx);
             }
         }
         Ok(())

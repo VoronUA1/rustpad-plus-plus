@@ -1,6 +1,17 @@
 use super::*;
 impl Pad {
+    pub(crate) fn caret_blink(&self) -> gpui_kit::component::input::CursorBlink {
+        use gpui_kit::component::input::CursorBlink;
+        let step = self.settings.number("CARETBLINKRATE_SLIDER", 12).clamp(1, 50);
+        if step == 50 {
+            CursorBlink::steady()
+        } else {
+            CursorBlink::blinking(std::time::Duration::from_millis(step as u64 * 50))
+        }
+    }
+
     pub fn theme(&mut self, w: &mut Window, cx: &mut Context<Self>) {
+        self.workspace.matching.reset(cx);
         self.dark = match self.settings.theme {
             Appearance::Dark => true,
             Appearance::Light => false,
@@ -9,6 +20,7 @@ impl Pad {
         Theme::change(if self.dark { ThemeMode::Dark } else { ThemeMode::Light }, Some(w), cx);
         let theme = Theme::global_mut(cx);
         let s = &self.settings;
+        theme.cursor_blink = self.caret_blink();
         theme.mono_font_family = s.font_family().to_owned().into();
         theme.mono_font_size = px(f32::from(s.font_size()));
         let color = |key| s.color(key).map(|v| rgb(v).into());
@@ -19,7 +31,8 @@ impl Pad {
         style.editor_line_number = color("numbers");
         style.editor_active_line_number = color("numbers");
         style.editor_invisible = color("invisible");
-        style.editor_active_line = color(if s.enabled("RADIO_CLM_NONE") { "background" } else { "line" });
+        style.editor_active_line =
+            color(if s.enabled("RADIO_CLM_NONE") || s.enabled("RADIO_CLM_FRAME") { "background" } else { "line" });
         if let Some(c) = color("selection") {
             theme.colors.selection = c
         }

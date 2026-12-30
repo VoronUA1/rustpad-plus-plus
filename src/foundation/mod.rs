@@ -1,10 +1,18 @@
 pub mod appearance;
+pub mod associations;
 pub mod catalog;
+pub mod cloud;
+pub mod history;
+pub mod large_file;
+pub mod lexer;
 pub mod library;
 pub mod locale;
 pub mod platform;
+pub mod projects;
 pub mod session;
 pub mod session_file;
+pub mod session_layout;
+pub mod udl;
 pub mod xml;
 
 use schemars::JsonSchema;
@@ -137,12 +145,16 @@ impl Settings {
         {
             s.context = items
         }
-        if s.colors.is_empty() {
-            s.choose_preset(appearance::DEFAULT)
-        }
-        s.backup_seconds = s.backup_seconds.clamp(1, 86400);
-        s.size = s.size.clamp(8, 72);
-        s.tabs = s.tabs.clamp(1, 16);
+        s.normalize();
         Ok(s)
+    }
+
+    fn normalize(&mut self) {
+        if self.colors.is_empty() {
+            self.choose_preset(appearance::DEFAULT)
+        }
+        self.backup_seconds = self.backup_seconds.clamp(1, 86400);
+        self.size = self.size.clamp(8, 72);
+        self.tabs = self.tabs.clamp(1, 16);
     }
 }

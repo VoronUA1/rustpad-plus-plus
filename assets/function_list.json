@@ -1,0 +1,672 @@
+{
+  "ADA": {
+    "comment": "(?m-s:-{2}.*?$)",
+    "function": {
+      "pattern": "^\\h*(?:(?i:function)\\s+(?'VALID_ID'\\b(?!(?i:a(?:b(?:ort|s(?:tract)?)|cce(?:pt|ss)|l(?:iased|l)|nd|rray|t)|b(?:egin|ody)|c(?:ase|onstant)|d(?:eclare|el(?:ay|ta)|igits|o)|e(?:ls(?:e|if)|n(?:d|try)|x(?:ception|it))|f(?:or|unction)|g(?:eneric|oto)|i(?:[fs]|n(?:terface)?)|l(?:imited|oop)|mod|n(?:ew|ot|ull)|o(?:[fr]|thers|ut|verriding)|p(?:a(?:ckage|rallel)|r(?:agma|ivate|o(?:cedure|tected)))|r(?:a(?:is|ng)e|e(?:cord|m|names|queue|turn|verse))|s(?:e(?:lect|parate)|ome|ubtype|ynchronized)|t(?:a(?:gged|sk)|erminate|hen|ype)|u(?:ntil|se)|w(?:h(?:en|ile)|ith)|xor)\\b)[[:alpha:]](?:[\\w.]*[[:alnum:]])?)(?'PARAMETERS'\\s*\\([^()]*\\))?\\s*(?:return\\s+(?&VALID_ID))?|(?i:procedure)\\s+(?&VALID_ID)(?&PARAMETERS)?)\\s*(?i:\\bis\\b|;)",
+      "names": [
+        "(?:function|procedure)\\s+\\K[[:alpha:]](?:[\\w.]*[[:alnum:]])?(?:\\s*\\([^()]*\\))?(?=\\s*(?:\\breturn|\\bis|;))"
+      ]
+    }
+  },
+  "ASM": {
+    "comment": "(?m-s:;.*$)",
+    "function": {
+      "pattern": "(?m)^\\h*\\K[A-Za-z_$][\\w$]*(?=:)"
+    }
+  },
+  "AU3": {
+    "comment": "(?is:\\x23cs.*?\\x23ce)|(?m-s:^\\h*;.*?$)",
+    "function": {
+      "pattern": "(?m)^\\h*(?i:FUNC\\s+)\\K[A-Za-z_]\\w*\\s*\\([^()]*?\\)",
+      "names": [
+        "[A-Za-z_]\\w*"
+      ]
+    }
+  },
+  "BAANC": {
+    "function": {
+      "pattern": "(?im)(?(DEFINE)(?'COMMENT'\\s*\\x7C[^\\r\\n]*(?:(?:\\r?\\n|\\n?\\r)\\s*\\x7C[^\\r\\n]*)*))^\\h*(?:\\K(?:after\\.(?:form\\.read|program|receive\\.data|update\\.db\\.commit)|before\\.(?:display\\.object|new\\.object|program)|declaration|on\\.(?:display\\.total\\.line|error)):|function(?:(?&COMMENT))?(?:\\s+extern(?:(?&COMMENT))?)?(?:\\s+(?:boolean|double|long|string|void|domain(?:(?&COMMENT))?\\s+\\w+(?:\\.\\w+)*)(?:(?&COMMENT))?)?\\s+\\K\\w+(?:\\.\\w+)*(?:(?&COMMENT)(?:\\r?\\n|\\n?\\r))?\\s*\\()",
+      "names": [
+        "\\w+(?:\\.\\w+)*(?:\\h*:)?"
+      ]
+    },
+    "group": {
+      "pattern": "(?im)(?(DEFINE)(?'SECTION'^\\h*(?:(?:after|before)\\.(?:report\\.\\d+|\\w+(?:\\.\\w+)*\\.\\d+)|(?:field|zoom\\.from)\\.(?:all|other|\\w+(?:\\.\\w+)*)|(?:footer|group|header)\\.\\d+|choice\\.\\w+(?:\\.\\w+)*|detail\\.\\d+|form\\.(?:all|other|\\d+)|functions|main\\.table\\.io):)(?'SECTION_EMPTY'^\\h*(?:after\\.(?:form\\.read|program|receive\\.data|update\\.db\\.commit)|before\\.(?:(?:display|new)\\.object|program)|declaration|on\\.(?:display\\.total\\.line|error)):))(?&SECTION)(?s:.*?)(?=\\s*(?:(?&SECTION)|(?&SECTION_EMPTY)|\\Z))",
+      "groups": [
+        "^\\h*\\K\\w+(?:\\.\\w+)*:"
+      ]
+    },
+    "method": {
+      "pattern": "(?im)(?(DEFINE)(?'COMMENT'\\s*\\x7C[^\\r\\n]*(?:(?:\\r?\\n|\\n?\\r)\\s*\\x7C[^\\r\\n]*)*))^\\h*(?:\\K(?:after\\.(?:choice|d(?:elete|isplay)|f(?:ield|orm)|group|input|layout|re(?:ad|write)|skip\\.(?:delete|(?:re)?write)|write|zoom)|before\\.(?:ch(?:ecks|oice)|d(?:elete|isplay)|f(?:ield|orm)|group|input|layout|print|re(?:ad|write)|write|zoom)|check\\.input|domain\\.error|init\\.(?:f(?:ield|orm)|group)|on\\.(?:choice|e(?:ntry|xit)|input)|read\\.view|ref\\.(?:display|input)|selection\\.filter|when\\.field\\.changes):|function(?:(?&COMMENT))?(?:\\s+extern(?:(?&COMMENT))?)?(?:\\s+(?:boolean|double|long|string|void|domain(?:(?&COMMENT))?\\s+\\w+(?:\\.\\w+)*)(?:(?&COMMENT))?)?\\s+\\K\\w+(?:\\.\\w+)*(?:(?&COMMENT)(?:\\r?\\n|\\n?\\r))?\\s*\\()",
+      "names": [
+        "\\w+(?:\\.\\w+)*(?:\\h*:)?"
+      ]
+    }
+  },
+  "BASH": {
+    "comment": "(?-s:(?:^\\x23(?!!)|^\\h*\\x23|\\h+\\x23).*$)|(?s:\\x22(?:[^\\x22\\x5C]|\\x5C.)*\\x22)|(?s:\\x27[^\\x27]*\\x27)|(?s:\\x3C{2,3}\\h*[\\x22\\x27\\x5C]?(?'HD1ID'[A-Za-z_\\x7F-\\xFF][\\w\\x7F-\\xFF]*\\b)[^\\r\\n]*\\R(?s:.*?)\\R\\k'HD1ID')|(?s:\\x3C{2}-\\h*[\\x22\\x27\\x5C]?(?'HD2ID'[A-Za-z_\\x7F-\\xFF][\\w\\x7F-\\xFF]*\\b)[^\\r\\n]*\\R(?s:.*?)\\R\\h*\\k'HD2ID')",
+    "function": {
+      "pattern": "(?m)^\\h*(?:(?-i:function\\s+)(?'VALID_ID'\\b(?!(?-i:do(?:ne)?|el(?:if|se)|esac|f(?:i|or|unction)|i[fn]|select|t(?:hen|ime)|until|while)\\b)[A-Za-z_\\x7F-\\xFF][\\w\\x7F-\\xFF]*)(?:\\s*\\([^)]*?\\))?|(?&VALID_ID)\\s*\\([^)]*?\\))[^{;]*?\\{",
+      "names": [
+        "\\b(?!function\\b)\\w+(?:\\s*\\([^)]*\\))?",
+        "\\w+(?=\\b)"
+      ]
+    }
+  },
+  "BATCH": {
+    "comment": "(?m-s:(?i:REM)(?:\\h.+)?$)|(?m-s::{2}.*$)",
+    "function": {
+      "pattern": "(?m-s)^\\h*:\\K\\w[\\w.\\-]+\\b"
+    }
+  },
+  "C": {
+    "comment": "(?s:\\x2F\\x2A.*?\\x2A\\x2F)|(?m-s:\\x2F{2}.*$)|(?s:\\x22(?:[^\\x22\\x5C]|\\x5C.)*\\x22)|(?s:\\x27(?:[^\\x27\\x5C]|\\x5C.)*\\x27)",
+    "function": {
+      "pattern": "(?:\\b(?:(?-i:auto|register|static|extern|typedef)|(?:(?-i:void|char|short|int|long|float|double|(?:un)?signed)|(?-i:struct|union|enum)\\s+(?&VALID_ID)|(?&VALID_ID))|(?'TYPE_QUALIFIER'(?-i:const|volatile)))\\b\\s*)*(?'DECLARATOR'(?'POINTER'\\*\\s*(?:\\b(?&TYPE_QUALIFIER)\\b\\s*)*(?:(?&POINTER))?)?(?:\\s*(?'VALID_ID'\\b(?!(?-i:auto|break|c(?:ase|har|on(?:st|ntinue))|d(?:efault|o(?:uble)?)|e(?:lse|num|xtern)|f(?:loat|or)|goto|i(?:f|n(?:t|line))|long|while|re(?:gister|strict|turn)|s(?:hort|i(?:gned|zeof)|t(?:atic|ruct)|witch)|typedef|un(?:ion|signed)|vo(?:id|latile)|_(?:A(?:lignas|lignof|tomic)|Bool|Complex|Generic|Imaginary|Noreturn|Static_assert|Thread_local))\\b)[A-Za-z_\\x7F-\\xFF][\\w\\x7F-\\xFF]*)|\\s*\\((?&DECLARATOR)(?<!\\))\\)|\\s*(?&VALID_ID)\\s*\\[[^[\\];{]*?\\]|\\s*(?&VALID_ID)\\s*\\([^();{]*?\\))\\s*)(?=\\{)",
+      "names": [
+        "[A-Za-z_\\x7F-\\xFF][\\w\\x7F-\\xFF]*\\s*\\((?s:.*?)\\)"
+      ]
+    }
+  },
+  "COBOL-FREE": {
+    "function": {
+      "pattern": "[\\s\\.](?!exit\\s)[\\w_-]+\\s+section(\\s*|(\\s+[\\w_-]+)?)(?=\\.)",
+      "names": [
+        "[\\w_-]+\\s*section"
+      ]
+    }
+  },
+  "COBOL": {
+    "function": {
+      "pattern": "(?m-s)(^.{6}[D])([\\t]{0,3})(?!exit\\s)[\\w_-]+(\\.|((?'seps'([\\t]|\\*>.*|([\\n\\r]+(.{6}([D]|\\*.*)|.{0,6}$)))+)section(\\.|((?&seps)(\\.|[\\w_-]+\\.)))))",
+      "names": [
+        "[\\w_-]+((?=\\.)|((?'seps'([\\t ]|\\*>.*|([\\n\\r]+(.{6}([ D]|\\*.*)|.{0,6}$)))+)section((?=\\.)|(?&seps)((?=\\.)|[\\w_-]+(?=\\.)))))"
+      ]
+    }
+  },
+  "CPP": {
+    "comment": "(?s:/\\*.*?\\*/)|(?m-s://.*?$)",
+    "function": {
+      "pattern": "^[\\t\\x20]*(template\\s*<\\s*[\\w\\t\\x20\\(\\)\\=\\.:,<>]*\\s*>\\s*)?((consteval|constexpr|explicit|friend|inline|static|virtual)\\s+)*(((\\w+(\\s*<\\s*[\\w\\t\\x20\\(\\)\\=\\.:,<>]*\\s*>\\s*)?\\s*::\\s*)*operator\\s+((const|long|signed|unsigned|volatile)\\s+)*((\\w+(\\s*<\\s*[\\w\\t\\x20\\(\\)\\=\\.:,<>]*\\s*>\\s*)?\\s*::\\s*)*\\w+(\\s*<\\s*[\\w\\t\\x20\\(\\)\\=\\.:,<>]*\\s*>\\s*)?)*(\\s*(\\*|\\*\\*|&)\\s*)?)|(((const|long|signed|unsigned|volatile)\\s+)*((\\w+(\\s*<\\s*[\\w\\t\\x20\\(\\)\\=\\.:,<>]*\\s*>\\s*)?\\s*::\\s*)*\\w+(\\s*<\\s*[\\w\\t\\x20\\(\\)\\=\\.:,<>]*\\s*>\\s*)?)(\\s+|(\\*|\\*\\*|&)\\s+|\\s+(\\*|\\*\\*|&)|\\s+(\\*|\\*\\*|&)\\s+)(\\w+(\\s*<\\s*[\\w\\t\\x20\\(\\)\\=\\.:,<>]*\\s*>\\s*)?\\s*::\\s*)*(((?!(if|while|for|switch)\\s*\\()\\w+)|(operator\\(\\)|operator[\\[\\]\\*\\=\\+\\-\\~\\|\\^%!,&<>]+))))\\s*\\([^\\)\\(]*(\\([^\\)\\(]*\\)[^\\)\\(]*)*\\)(\\s*(const|final|noexcept|override|volatile)\\s*)*\\s*\\{",
+      "names": [
+        "(operator\\(\\)|operator[\\w\\t\\x20\\[\\]\\*\\=\\+\\-\\~\\|\\^%!,&<>]+|(?!(if|while|for|switch)\\s*\\()\\w+)\\s*\\(",
+        "(operator\\(\\)|operator[\\w\\t\\x20\\[\\]\\*\\=\\+\\-\\~\\|\\^%!,&<>]+|(?!(if|while|for|switch)\\s*\\()\\w+)"
+      ],
+      "groups": [
+        "\\w+(?=(\\s*<\\s*[\\w\\t\\x20\\(\\)\\=\\.:,]*\\s*>\\s*)?\\s*::\\s*(operator\\(\\)|operator[\\w\\t\\x20\\[\\]\\*\\=\\+\\-\\~\\|\\^%!,&<>]+|\\w+)\\()"
+      ]
+    },
+    "group": {
+      "pattern": "^[\\t\\x20]*(template\\s*<\\s*[\\w\\t\\x20\\(\\)\\=\\.:,<>]*\\s*>\\s*)?(class|struct)[\\t\\x20]+((\\w+|\\[\\[[^\\r\\n]*\\]\\])[\\t\\x20]+)*(\\w+(\\s*<\\s*[\\w\\t\\x20\\(\\)\\=\\.:,<>]*\\s*>\\s*)?\\s*::\\s*)*\\w+(\\s*<\\s*[\\w\\t\\x20\\(\\)\\=\\.:,<>]*\\s*>\\s*)?(\\s*final\\s*)?(\\s*:\\s*((private|protected|public|virtual)\\s+)*(\\w+(\\s*<\\s*[\\w\\t\\x20\\(\\)\\=\\.:,<>]*\\s*>\\s*)?\\s*::\\s*)*\\w+(\\s*<\\s*[\\w\\t\\x20\\(\\)\\=\\.:,<>]*\\s*>\\s*)?(\\s*,\\s*((private|protected|public|virtual)\\s+)*(\\w+(\\s*<\\s*[\\w\\t\\x20\\(\\)\\=\\.:,<>]*\\s*>\\s*)?\\s*::\\s*)*\\w+(\\s*<\\s*[\\w\\t\\x20\\(\\)\\=\\.:,<>]*\\s*>\\s*)?)*)?\\s*\\{",
+      "groups": [
+        "(class|struct)[\\t\\x20]+((\\w+|\\[\\[[^\\r\\n]*\\]\\])[\\t\\x20]+)*(\\w+\\s*::\\s*)*\\w+(\\s*<\\s*[\\w\\t\\x20\\(\\)\\=\\.:,<>]*\\s*>\\s*)?(\\s*final\\s*)?\\s*(:\\s*\\w+|\\{)",
+        "(\\w+\\s*::\\s*)*\\w+(\\s*<\\s*[\\w\\t\\x20\\(\\)\\=\\.:,<>]*\\s*>\\s*)?(\\s*final\\s*)?\\s*(:\\s*\\w+|\\{)",
+        "(\\w+\\s*::\\s*)*\\w+"
+      ]
+    },
+    "open": "\\{",
+    "close": "\\}",
+    "method": {
+      "pattern": "^[\\t\\x20]*(template\\s*<\\s*[\\w\\t\\x20\\(\\)\\=\\.:,<>]*\\s*>\\s*)?((consteval|constexpr|explicit|friend|inline|static|virtual)\\s+)*(((\\w+(\\s*<\\s*[\\w\\t\\x20\\(\\)\\=\\.:,<>]*\\s*>\\s*)?\\s*::\\s*)*operator\\s+((const|long|signed|unsigned|volatile)\\s+)*((\\w+(\\s*<\\s*[\\w\\t\\x20\\(\\)\\=\\.:,<>]*\\s*>\\s*)?\\s*::\\s*)*\\w+(\\s*<\\s*[\\w\\t\\x20\\(\\)\\=\\.:,<>]*\\s*>\\s*)?)*(\\s*(\\*|\\*\\*|&)\\s*)?)|(((const|long|signed|unsigned|volatile)\\s+)*((\\w+(\\s*<\\s*[\\w\\t\\x20\\(\\)\\=\\.:,<>]*\\s*>\\s*)?\\s*::\\s*)*\\w+(\\s*<\\s*[\\w\\t\\x20\\(\\)\\=\\.:,<>]*\\s*>\\s*)?)(\\s+|(\\*|\\*\\*|&)\\s+|\\s+(\\*|\\*\\*|&)|\\s+(\\*|\\*\\*|&)\\s+)(\\w+(\\s*<\\s*[\\w\\t\\x20\\(\\)\\=\\.:,<>]*\\s*>\\s*)?\\s*::\\s*)*(((?!(if|while|for|switch)\\s*\\()\\w+)|(operator\\(\\)|operator[\\[\\]\\*\\=\\+\\-\\~\\|\\^%!,&<>]+))))\\s*\\([^\\)\\(]*(\\([^\\)\\(]*\\)[^\\)\\(]*)*\\)(\\s*(const|final|noexcept|override|volatile)\\s*)*\\s*\\{",
+      "names": [
+        "(operator\\(\\)|operator[\\w\\t\\x20\\[\\]\\*\\=\\+\\-\\~\\|\\^%!,&<>]+|(?!(if|while|for|switch)\\s*\\()\\w+)\\s*\\(",
+        "(operator\\(\\)|operator[\\w\\t\\x20\\[\\]\\*\\=\\+\\-\\~\\|\\^%!,&<>]+|(?!(if|while|for|switch)\\s*\\()\\w+)"
+      ]
+    }
+  },
+  "CS": {
+    "comment": "(?s:/\\*.*?\\*/)|(?m-s://.*?$)",
+    "function": {
+      "pattern": "^[\\t\\x20]*((static|const|virtual)\\s+)?\\w+(\\s+\\w+)?(\\s+|(\\*|\\*\\*|&)\\s+|\\s+(\\*|\\*\\*|&)|\\s+(\\*|\\*\\*|&)\\s+)(\\w+\\s*::)?(?!(if|while|for))\\w+\\s*\\([^\\)\\(]*\\)(\\s*const\\s*)?[\\n\\s]*\\{",
+      "names": [
+        "(?!(if|while|for))\\w+\\s*\\(",
+        "(?!(if|while|for))\\w+"
+      ],
+      "groups": [
+        "\\w+(?=\\s*::)"
+      ]
+    },
+    "group": {
+      "pattern": "^[\\t\\x20]*((public|protected|private|internal)\\s+)?(\\w+\\s*)?(class|struct|interface)[\\t\\x20]+[^\\{]+\\{",
+      "groups": [
+        "(class|struct|interface)[\\t\\x20]+\\w+",
+        "[\\t\\x20]+\\w+",
+        "\\w+"
+      ]
+    },
+    "open": "\\{",
+    "close": "\\}",
+    "method": {
+      "pattern": "^[^\\S\\r\\n]*(?<modifier1>(?:public|protected|internal|private)\\s*)?(?<modifier2>(?:new|static|virtual|sealed|override|abstract|extern)\\s*)?(partial\\s*)?(?<type>(?!(return|if|else))\\w+(?<genericType><[\\w,\\s<>]+>)?\\s+)(?<name>\\w+(?<genericNameType><[\\w,\\s<>]+>)?\\s?)\\((?<params>[\\w\\s,<>\\[\\]\\:=\\.]*)\\)(?<ctorChain>\\s*\\:\\s*(?:base|this)\\s*\\((?<ctorParams>[\\w\\s,<>\\[\\]\\:=\\.]*)\\))?[\\w\\s<>\\:,\\(\\)\\[\\]]*(?:\\{|;)",
+      "names": [
+        "(\\w+(<[\\w,\\s<>]+>)?\\s?)\\(",
+        "(\\w+(<[\\w,\\s<>]+>)?\\s?)"
+      ]
+    }
+  },
+  "CSS": {
+    "function": {
+      "pattern": "^([^\\n\\{]+)\\s*\\{",
+      "names": [
+        "[^\\n\\{]+"
+      ]
+    }
+  },
+  "D": {
+    "comment": "(?s:/\\*.*?\\*/)|(?m-s://.*?$)",
+    "function": {
+      "pattern": "^[\\t\\x20]*(template\\s*<\\s*[\\w\\t\\x20\\(\\)\\=\\.:,<>]*\\s*>\\s*)?((consteval|constexpr|explicit|friend|inline|static|virtual)\\s+)*(((\\w+(\\s*<\\s*[\\w\\t\\x20\\(\\)\\=\\.:,<>]*\\s*>\\s*)?\\s*::\\s*)*operator\\s+((const|long|signed|unsigned|volatile)\\s+)*((\\w+(\\s*<\\s*[\\w\\t\\x20\\(\\)\\=\\.:,<>]*\\s*>\\s*)?\\s*::\\s*)*\\w+(\\s*<\\s*[\\w\\t\\x20\\(\\)\\=\\.:,<>]*\\s*>\\s*)?)*(\\s*(\\*|\\*\\*|&)\\s*)?)|(((const|long|signed|unsigned|volatile)\\s+)*((\\w+(\\s*<\\s*[\\w\\t\\x20\\(\\)\\=\\.:,<>]*\\s*>\\s*)?\\s*::\\s*)*\\w+(\\s*<\\s*[\\w\\t\\x20\\(\\)\\=\\.:,<>]*\\s*>\\s*)?)(\\s+|(\\*|\\*\\*|&)\\s+|\\s+(\\*|\\*\\*|&)|\\s+(\\*|\\*\\*|&)\\s+)(\\w+(\\s*<\\s*[\\w\\t\\x20\\(\\)\\=\\.:,<>]*\\s*>\\s*)?\\s*::\\s*)*(((?!(if|while|for|switch)\\s*\\()\\w+)|(operator\\(\\)|operator[\\[\\]\\*\\=\\+\\-\\~\\|\\^%!,&<>]+))))\\s*\\([^\\)\\(]*(\\([^\\)\\(]*\\)[^\\)\\(]*)*\\)(\\s*(const|final|noexcept|override|volatile)\\s*)*\\s*\\{",
+      "names": [
+        "(operator\\(\\)|operator[\\w\\t\\x20\\[\\]\\*\\=\\+\\-\\~\\|\\^%!,&<>]+|(?!(if|while|for|switch)\\s*\\()\\w+)\\s*\\(",
+        "(operator\\(\\)|operator[\\w\\t\\x20\\[\\]\\*\\=\\+\\-\\~\\|\\^%!,&<>]+|(?!(if|while|for|switch)\\s*\\()\\w+)"
+      ],
+      "groups": [
+        "\\w+(?=(\\s*<\\s*[\\w\\t\\x20\\(\\)\\=\\.:,]*\\s*>\\s*)?\\s*::\\s*(operator\\(\\)|operator[\\w\\t\\x20\\[\\]\\*\\=\\+\\-\\~\\|\\^%!,&<>]+|\\w+)\\()"
+      ]
+    },
+    "group": {
+      "pattern": "^[\\t\\x20]*(template\\s*<\\s*[\\w\\t\\x20\\(\\)\\=\\.:,<>]*\\s*>\\s*)?(class|struct)[\\t\\x20]+((\\w+|\\[\\[[^\\r\\n]*\\]\\])[\\t\\x20]+)*(\\w+(\\s*<\\s*[\\w\\t\\x20\\(\\)\\=\\.:,<>]*\\s*>\\s*)?\\s*::\\s*)*\\w+(\\s*<\\s*[\\w\\t\\x20\\(\\)\\=\\.:,<>]*\\s*>\\s*)?(\\s*final\\s*)?(\\s*:\\s*((private|protected|public|virtual)\\s+)*(\\w+(\\s*<\\s*[\\w\\t\\x20\\(\\)\\=\\.:,<>]*\\s*>\\s*)?\\s*::\\s*)*\\w+(\\s*<\\s*[\\w\\t\\x20\\(\\)\\=\\.:,<>]*\\s*>\\s*)?(\\s*,\\s*((private|protected|public|virtual)\\s+)*(\\w+(\\s*<\\s*[\\w\\t\\x20\\(\\)\\=\\.:,<>]*\\s*>\\s*)?\\s*::\\s*)*\\w+(\\s*<\\s*[\\w\\t\\x20\\(\\)\\=\\.:,<>]*\\s*>\\s*)?)*)?\\s*\\{",
+      "groups": [
+        "(class|struct)[\\t\\x20]+((\\w+|\\[\\[[^\\r\\n]*\\]\\])[\\t\\x20]+)*(\\w+\\s*::\\s*)*\\w+(\\s*<\\s*[\\w\\t\\x20\\(\\)\\=\\.:,<>]*\\s*>\\s*)?(\\s*final\\s*)?\\s*(:\\s*\\w+|\\{)",
+        "(\\w+\\s*::\\s*)*\\w+(\\s*<\\s*[\\w\\t\\x20\\(\\)\\=\\.:,<>]*\\s*>\\s*)?(\\s*final\\s*)?\\s*(:\\s*\\w+|\\{)",
+        "(\\w+\\s*::\\s*)*\\w+"
+      ]
+    },
+    "open": "\\{",
+    "close": "\\}",
+    "method": {
+      "pattern": "^[\\t\\x20]*(template\\s*<\\s*[\\w\\t\\x20\\(\\)\\=\\.:,<>]*\\s*>\\s*)?((consteval|constexpr|explicit|friend|inline|static|virtual)\\s+)*(((\\w+(\\s*<\\s*[\\w\\t\\x20\\(\\)\\=\\.:,<>]*\\s*>\\s*)?\\s*::\\s*)*operator\\s+((const|long|signed|unsigned|volatile)\\s+)*((\\w+(\\s*<\\s*[\\w\\t\\x20\\(\\)\\=\\.:,<>]*\\s*>\\s*)?\\s*::\\s*)*\\w+(\\s*<\\s*[\\w\\t\\x20\\(\\)\\=\\.:,<>]*\\s*>\\s*)?)*(\\s*(\\*|\\*\\*|&)\\s*)?)|(((const|long|signed|unsigned|volatile)\\s+)*((\\w+(\\s*<\\s*[\\w\\t\\x20\\(\\)\\=\\.:,<>]*\\s*>\\s*)?\\s*::\\s*)*\\w+(\\s*<\\s*[\\w\\t\\x20\\(\\)\\=\\.:,<>]*\\s*>\\s*)?)(\\s+|(\\*|\\*\\*|&)\\s+|\\s+(\\*|\\*\\*|&)|\\s+(\\*|\\*\\*|&)\\s+)(\\w+(\\s*<\\s*[\\w\\t\\x20\\(\\)\\=\\.:,<>]*\\s*>\\s*)?\\s*::\\s*)*(((?!(if|while|for|switch)\\s*\\()\\w+)|(operator\\(\\)|operator[\\[\\]\\*\\=\\+\\-\\~\\|\\^%!,&<>]+))))\\s*\\([^\\)\\(]*(\\([^\\)\\(]*\\)[^\\)\\(]*)*\\)(\\s*(const|final|noexcept|override|volatile)\\s*)*\\s*\\{",
+      "names": [
+        "(operator\\(\\)|operator[\\w\\t\\x20\\[\\]\\*\\=\\+\\-\\~\\|\\^%!,&<>]+|(?!(if|while|for|switch)\\s*\\()\\w+)\\s*\\(",
+        "(operator\\(\\)|operator[\\w\\t\\x20\\[\\]\\*\\=\\+\\-\\~\\|\\^%!,&<>]+|(?!(if|while|for|switch)\\s*\\()\\w+)"
+      ]
+    }
+  },
+  "FORTRAN": {
+    "comment": "(?m-s:!.*$)",
+    "function": {
+      "pattern": "(?im-s)^\\h*(?:(?:ELEMENTAL|(?:IM)?PURE|MODULE|(?:NON_)?RECURSIVE)\\s+)*(?:FUNCTION|SUBROUTINE)\\s+\\K[A-Z]\\w{0,62}(?:\\s*\\([^()]*\\))?",
+      "names": [
+        "\\w+"
+      ]
+    }
+  },
+  "FORTRAN_77": {
+    "comment": "(?m-s:(?:!|^[Cc*]).*$)",
+    "function": {
+      "pattern": "(?im-s)^\\h*(?:FUNCTION|SUBROUTINE)\\s+\\K[A-Z]\\w{0,62}(?:\\s*\\([^()]*\\))?",
+      "names": [
+        "\\w+"
+      ]
+    }
+  },
+  "GDSCRIPT": {
+    "comment": "(?s:'''.*?''')|(?s:\\x22\\x22\\x22.*?\\x22\\x22\\x22)|(?m-s:#.*?$)",
+    "function": {
+      "pattern": "^func\\x20\\K.+?(?=:\\s*?$|:\\s*?#)",
+      "names": [
+        ".*"
+      ]
+    },
+    "group": {
+      "pattern": "^class\\x20\\K.*?(?=\\n\\S|\\Z)",
+      "groups": [
+        "\\w+(?=[\\s:])"
+      ]
+    },
+    "method": {
+      "pattern": "\\s+?func\\x20\\K.+?(?=:\\s*?$|:\\s*?#)",
+      "names": [
+        ".*"
+      ]
+    }
+  },
+  "HASKELL": {
+    "comment": "(?s:\\{-(?>[^{-]|\\{(?!-)|-(?!\\})|(?R))*-\\})|(?m-s:-{2}.*?$)",
+    "function": {
+      "pattern": "(?m-s)^[A-Za-z][\\w\\x27]*\\x20+::\\x20.*?$",
+      "names": [
+        "[A-Za-z][\\w\\x27]*"
+      ]
+    }
+  },
+  "HOLLYWOOD": {
+    "function": {
+      "pattern": "((^|\\s+|[{,])([A-Za-z_$][\\w$]*\\.)*[A-Za-z_$][\\w$]*\\s*[=:]|^|[\\s;\\}]+)\\s*function(\\s+[A-Za-z_][\\w$:.]*)?\\s*\\([^\\)\\(]*\\)[\\n\\s]",
+      "names": [
+        "[A-Za-z_$][\\w$:.]*\\s*[=]|[A-Za-z_$][\\w$:.]*\\s*\\(",
+        "([A-Za-z_$][\\w$:.]*\\.)*[A-Za-z_$][\\w$:.]*"
+      ]
+    }
+  },
+  "INI": {
+    "comment": "(?m-s:[;\\#].*$)",
+    "function": {
+      "pattern": "^\\h*[\\[\"][\\w*.;\\x20()+\\-]+[\"\\]]",
+      "names": [
+        "[^[\\]\"]*"
+      ]
+    }
+  },
+  "INNO": {
+    "function": {
+      "pattern": "(?ms)(?'SECTION_HEADER'^\\[(?-i:Components|(?:Custom)?Messages|Dirs|Files|I(?:cons|nstallDelete)|Languages|R(?:egistry|un)|Setup|T(?:asks|ypes)|Uninstall(?:Delete|Run))]).*?(?=(?&SECTION_HEADER)|^\\[(?-i:Code)]|\\Z)",
+      "names": [
+        "^\\[\\K[^\\]]+(?=])"
+      ]
+    },
+    "group": {
+      "pattern": "(?ms)(?'SECTION_HEADER'^\\[(?-i:Code)]).*?(?=^\\[(?-i:Components|(?:Custom)?Messages|Dirs|Files|I(?:cons|nstallDelete)|Languages|R(?:egistry|un)|Setup|T(?:asks|ypes)|Uninstall(?:Delete|Run))]|\\Z)",
+      "groups": [
+        "^\\[\\K[^\\h\\]]+(?=])"
+      ]
+    },
+    "method": {
+      "pattern": "(?m-s)^\\h*(?i:FUNCTION\\h+)(?'VALID_ID'[A-Za-z_]\\w*)\\s*\\([^()]*\\s*\\)\\s*:\\s*[A-Za-z_]\\w*\\s*;",
+      "names": [
+        "(?i:FUNCTION\\h+)\\K[A-Za-z_]\\w*\\s*\\([^()]*\\)",
+        "[A-Za-z_]\\w*"
+      ]
+    }
+  },
+  "JAVA": {
+    "group": {
+      "pattern": "(?m)^[\\t\\x20]*(?:(?-i:abstract|final|native|p(?:rivate|rotected|ublic)|s(?:tatic|trictfp|ynchronized)|transient|volatile|@[A-Za-z_]\\w*(?:\\.[A-Za-z_]\\w*)*)\\s+)*(?-i:class|enum|@?interface)\\s+(?'DECLARATOR'(?'VALID_ID'\\b(?!(?-i:a(?:bstract|ssert)|b(?:oolean|reak|yte)|c(?:ase|atch|har|lass|on(?:st|tinue))|d(?:efault|o(?:uble)?)|e(?:lse|num|xtends)|f(?:inal(?:ly)?|loat|or)|goto|i(?:f|mp(?:lements|ort)|nstanceof|nt(?:erface)?)|long|n(?:ative|ew)|p(?:ackage|rivate|rotected|ublic)|return|s(?:hort|tatic|trictfp|uper|witch|ynchronized)|th(?:is|rows?)|tr(?:ansient|y)|vo(?:id|latile)|while)\\b)[A-Za-z_]\\w*)(?:\\s*\\x3C(?'GENERIC'\\s*(?:(?&DECLARATOR)|\\?)(?:\\s+(?-i:extends|super)\\s+(?&DECLARATOR)(?:\\s+\\x26\\s+(?&DECLARATOR))*)?(?:\\s*,(?&GENERIC))?)\\s*\\x3E)?(?:\\.(?&DECLARATOR))?)(?:\\s+(?-i:extends)\\s+(?&DECLARATOR)(?:\\s*,\\s*(?&DECLARATOR))*)?(?:\\s+(?-i:implements)\\s+(?&DECLARATOR)(?:\\s*,\\s*(?&DECLARATOR))*)?\\s*\\{",
+      "groups": [
+        "(?-i:class|enum|@?interface)\\s+\\K\\w+(?:\\s*\\x3C.*?\\x3E)?"
+      ]
+    },
+    "open": "\\{",
+    "close": "\\}",
+    "method": {
+      "pattern": "^[\\t\\x20]*(?:(?-i:abstract|final|native|p(?:rivate|rotected|ublic)|s(?:tatic|trictfp|ynchronized)|transient|volatile|@[A-Za-z_]\\w*(?:\\.[A-Za-z_]\\w*)*)\\s+)*(?:\\s*\\x3C(?&GENERIC)\\s*\\x3E)?\\s*(?'DECLARATOR'[A-Za-z_]\\w*(?:\\.[A-Za-z_]\\w*)*(?:\\s*\\x3C(?'GENERIC'\\s*(?:(?&DECLARATOR)|\\?)(?:\\s+(?-i:extends|super)\\s+(?&DECLARATOR)(?:\\s+\\x26\\s+(?&DECLARATOR))*)?(?:\\s*,(?&GENERIC))?)\\s*\\x3E)?(?:\\.(?&DECLARATOR))?(?:\\s*\\[\\s*\\])*)\\s+(?'VALID_ID'\\b(?!(?-i:a(?:bstract|ssert)|b(?:oolean|reak|yte)|c(?:ase|atch|har|lass|on(?:st|tinue))|d(?:efault|o(?:uble)?)|e(?:lse|num|xtends)|f(?:inal(?:ly)?|loat|or)|goto|i(?:f|mp(?:lements|ort)|nstanceof|nt(?:erface)?)|long|n(?:ative|ew)|p(?:ackage|rivate|rotected|ublic)|return|s(?:hort|tatic|trictfp|uper|witch|ynchronized)|th(?:is|rows?)|tr(?:ansient|y)|vo(?:id|latile)|while)\\b)[A-Za-z_]\\w*)\\s*\\((?'PARAMETER'\\s*(?-i:final\\s+)?(?&DECLARATOR)\\s+(?&VALID_ID)(?:\\s*,(?&PARAMETER))?)?\\)(?:\\s*(?-i:throws)\\s+(?&VALID_ID)(?:\\s*,\\s*(?&VALID_ID))*)?[^{;]*\\{",
+      "names": [
+        "\\w+(?=\\s*\\()"
+      ]
+    }
+  },
+  "JS": {
+    "comment": "(?s:/\\*.*?\\*/)|(?m-s://.*?$)",
+    "function": {
+      "pattern": "((^|\\s+|[;\\}\\.])([A-Za-z_$][\\w$]*\\.)*[A-Za-z_$][\\w$]*\\s*[=:]|^|[\\s;\\}]+)\\s*function(\\s+[A-Za-z_$][\\w$]*)?\\s*\\([^\\)\\(]*\\)[\\n\\s]*\\{|^\\h*(?:export\\h+)?(?:const|let|var)\\h+\\K[A-Za-z_$][\\w$]*\\h*=\\h*(?:async\\h*)?(?:\\([^()]*\\)|\\w+)\\h*=>",
+      "names": [
+        "[A-Za-z_$][\\w$]*\\s*[=:]|[A-Za-z_$][\\w$]*\\s*\\(",
+        "[A-Za-z_$][\\w$]*"
+      ],
+      "groups": [
+        "([A-Za-z_$][\\w$]*\\.)*[A-Za-z_$][\\w$]*\\.",
+        "([A-Za-z_$][\\w$]*\\.)*[A-Za-z_$][\\w$]*"
+      ]
+    },
+    "group": {
+      "pattern": "\\bclass\\s+[A-Za-z_$][\\w$]*[^{]*{",
+      "groups": [
+        "class\\s+[A-Za-z_$][\\w$]*",
+        "\\s+[A-Za-z_$][\\w$]*",
+        "[A-Za-z_$][\\w$]*"
+      ]
+    },
+    "open": "\\{",
+    "close": "\\}",
+    "method": {
+      "pattern": "\\b(?:(?:static|async)\\s+)?\\b(?!if|while|for|switch)\\b[A-Za-z_$][\\w$]*\\s*\\([^\\)]*\\)\\s*{",
+      "names": [
+        "[A-Za-z_$][\\w$]*\\s*\\(",
+        "[A-Za-z_$][\\w$]*"
+      ]
+    }
+  },
+  "UDL:KRL": {
+    "comment": "(?m-s:;.*$)",
+    "function": {
+      "pattern": "(?i:(?:GLOBAL\\h+)?DEF(?:FCT\\h+(?:BOOL|CHAR|INT|REAL|(?&VALID_ID))(?:\\h*\\[\\h*(?:\\d+|\\x27(?:H[0-9A-Fa-f]+|B[01]+)\\x27)?\\h*\\])?)?)\\h+\\K(?'VALID_ID'\\b(?!(?i:AN(?:D|IN|OUT)|B(?:OOL|RAKE|_(?:AND|EXOR|NOT|OR))|C(?:ASE|AST_(?:FROM|TO)|HAR|IRC(?:_REL)?|ON(?:ST|TINUE)|_(?:DIS|ORI|PTP|VEL))|D(?:ECL|EF(?:AULT|DAT|FCT)|ELAY|O)|E(?:LSE|ND(?:DAT|FCT|FOR|IF|LOOP|SWITCH|WHILE)?|NUM|X(?:IT|OR|T(?:FCT)?))|F(?:ALSE|OR)|G(?:LOBAL|OTO)|HALT|I(?:[FS]|MPORT|NT(?:ERRUPT)?)|L(?:IN(?:_REL)?|OOP)|M(?:AXI|INI)MUM|NOT|OR|P(?:RIO|TP(?:_REL)?|UBLIC)|RE(?:AL|PEAT|SUME|TURN)|S(?:EC|IGNAL|TRUC|WITCH)|T(?:HEN|O|RIGGER|RUE)|UNTIL|W(?:AIT|HEN|HILE))\\b)[$A-Za-z_\\x7F-\\xFF][$\\w\\x7F-\\xFF]{0,23})\\h*\\([^)]*\\)",
+      "names": [
+        "[$A-Za-z_\\x7F-\\xFF][$\\w\\x7F-\\xFF]{0,23}"
+      ]
+    }
+  },
+  "LATEX": {
+    "comment": "(%.*?$)",
+    "function": {
+      "pattern": "(?im-s)\\\\(begin|part\\*?|chapter\\*?|section\\*?|subsection\\*?|subsubsection\\*?|paragraph\\*?|subparagraph\\*?){.*}"
+    }
+  },
+  "LUA": {
+    "comment": "(?s:(?<!-)-{2}\\x5B(?'MLCLvl'=*)\\x5B.*?\\x5D\\k'MLCLvl'\\x5D)|(?m-s:-{2}(?!\\x5B=*\\x5B).*$)|(?s:\\x22(?:[^\\x22\\x5C]|\\x5C.)*\\x22)|(?s:(?<!-{2})\\x5B(?'SLMLLvl'=*)\\x5B(?:[^\\x5C\\x5D]|\\x5C.)*\\x5D\\k'SLMLLvl'\\x5D)|(?s:\\x27(?:[^\\x27\\x5C]|\\x5C.)*\\x27)",
+    "function": {
+      "pattern": "(?m-i)(?(DEFINE)(?'VALID_ID'\\b(?!(?-i:and|break|do|e(?:lse(?:if)?|nd)|f(?:alse|or|unction)|goto|i[fn]|local|n(?:il|ot)|or|re(?:peat|turn)|t(?:hen|rue)|until|while)\\b)[A-Za-z_\\x7F-\\xFF][\\w\\x7F-\\xFF]*))(?m)(?:^\\h*(?:local\\s+)?function\\s+\\K(?&VALID_ID)(?:\\s*\\.\\s*(?&VALID_ID))*(?:\\s*:\\s*(?&VALID_ID))?|(?&VALID_ID)(?:\\s*\\.\\s*(?&VALID_ID))*\\s*=\\s*function)\\s*\\([^)]*\\)",
+      "names": [
+        "[A-Za-z_\\x7F-\\xFF][\\w\\x7F-\\xFF]*(?=\\s*[(=])"
+      ],
+      "groups": [
+        "[A-Za-z_\\x7F-\\xFF][\\w\\x7F-\\xFF]*(?:\\s*\\.\\s*[A-Za-z_\\x7F-\\xFF][\\w\\x7F-\\xFF]*)*(?=\\s*[.:])"
+      ]
+    },
+    "group": {
+      "pattern": "[.\\w]+\\s*=\\s*\\{",
+      "groups": [
+        "[.\\w]+"
+      ]
+    },
+    "open": "\\{",
+    "close": "\\}",
+    "method": {
+      "pattern": "[.\\w]+\\s*=\\s*(?'QT'[\\x22\\x27]?)\\w+\\k'QT'",
+      "names": [
+        ".*"
+      ]
+    }
+  },
+  "MAKEFILE": {
+    "comment": "(?m-s:[#].*$)",
+    "function": {
+      "pattern": "^[\\w\\$\\(\\)\\-\\/\\.]+:",
+      "names": [
+        "[\\w\\$\\(\\)\\-\\/\\.]+"
+      ]
+    }
+  },
+  "NIM": {
+    "comment": "(?m-s:#.*?$)",
+    "function": {
+      "pattern": "^\\h*(?:proc|func|method|iterator|macro|template|converter)\\s+\\K(?:`.*?`)?[^={(]*(\\((?:[^()]++|(?1))*\\))?[^={]*",
+      "names": [
+        "(?-m).*?\\S(?=\\s*$)"
+      ]
+    }
+  },
+  "UDL:NppExec": {
+    "group": {
+      "pattern": "(?ims)^\\h*::.*?(?=::|\\Z)",
+      "groups": [
+        "(?im-s)^\\h*::\\K(?:(.+?)(?=\\h*\\/{2}|$))"
+      ]
+    },
+    "method": {
+      "pattern": "(?im-s)^\\h*:{1,2}.+?\\h*(?=\\/{2}|$|\\Z)",
+      "names": [
+        "(?im-s)\\h*(?(?=::)(.+)|(?::\\K(.+)))"
+      ]
+    }
+  },
+  "NSIS": {
+    "function": {
+      "pattern": "(?m)^(?'INDENT'\\h*)(?:(?-i:!macro)\\h+\\K[^\\r\\n]*$|(?'TAG'(?-i:Function|PageEx|Section))\\h+(?-i:/o\\h+)?\\K(?s:.*?(?=^\\k'INDENT'\\k'TAG'End\\b))|\\x24\\x7B(?'ID'[A-Za-z_\\x7F-\\xFF][\\w\\x7F-\\xFF]*)\\x7D\\h+(?-i:/o\\h+)?\\K(?s:.*?(?=^\\k'INDENT'\\x24\\x7B\\k'ID'End\\x7D)))",
+      "names": [
+        "(?m)[^\\r\\n]+?(?=\\h*(?:\\x2F\\x2A|[\\x23;]|$))"
+      ]
+    },
+    "group": {
+      "pattern": "\\b(?-i:SectionGroup)\\b(?s:.*?)\\b(?-i:SectionGroupEnd)\\b",
+      "groups": [
+        "(?m-s)SectionGroup\\h+(?-i:/e\\h+)?\\K.+$",
+        "[^\\r\\n\\x22]*"
+      ]
+    },
+    "method": {
+      "pattern": "(?m)^(?'INDENT'\\h*)(?:(?-i:!macro)\\h+\\K[^\\r\\n]*$|(?'TAG'(?-i:Function|PageEx|Section))\\h+(?-i:/o\\h+)?\\K(?s:.*?(?=^\\k'INDENT'\\k'TAG'End\\b))|\\x24\\x7B(?'ID'[A-Za-z_\\x7F-\\xFF][\\w\\x7F-\\xFF]*)\\x7D\\h+(?-i:/o\\h+)?\\K(?s:.*?(?=^\\k'INDENT'\\x24\\x7B\\k'ID'End\\x7D)))",
+      "names": [
+        "(?m)[^\\r\\n]+?(?=\\h*(?:\\x2F\\x2A|[\\x23;]|$))"
+      ]
+    }
+  },
+  "PASCAL": {
+    "comment": "(?m-s:\\x2F{2}.*$)|(?s:\\x7B.*?\\x7D)|(?s:\\x28\\x2A.*?\\x2A\\x29)|(?is:^\\h*INTERFACE\\h*$.*?^\\h*IMPLEMENTATION\\h*$)",
+    "function": {
+      "pattern": "(?im-s)^\\h*(?:(?:PROCEDURE\\s+([A-Z_]\\w*)\\s*(?:\\([^()]*\\))?\\s*;)|(?:FUNCTION\\s+([A-Z_]\\w*)\\s*(?:\\([^()]*\\))?\\s*:\\s*[^;]+;))(?:\\s*OVERLOAD\\s*;)?(?:\\s*INLINE\\s*;)?(?:\\s*(?:REGISTER|PASCAL|CDECL|STDCALL|SAFECALL|WINAPI)\\s*;)?(?:(?:\\s*(?:VARARGS)\\s*;)|(?:\\s*(?:EXTERNAL)\\s+[^;]+;))?(?!(?:\\s*FORWARD\\s*;))(?=(?:\\s*(?:(?s:\\x7B.*?\\x7D)|(?s:\\x28\\x2A.*?\\x2A\\x29)|(?-s:\\x2F{2}.*$)))*\\s*(?:CONST|TYPE|VAR|LABEL|BEGIN|(?R))\\s*)",
+      "names": [
+        "(?i)(?:(PROCEDURE|FUNCTION)\\s+)\\K(?:[A-Z_]\\w*)(?:\\s*\\([^()]*\\))*",
+        "(?i)(?:[A-Z_]\\w*)(?=\\s*|\\(|$)"
+      ]
+    },
+    "group": {
+      "pattern": "(?im-s)^\\h*(?:CLASS\\s+)?(?:(?'CONSTRUCTOR_HEADER'CONSTRUCTOR)|(?'DESTRUCTOR_HEADER'DESTRUCTOR)|(?'PROCEDURE_HEADER'PROCEDURE)|(?'FUNCTION_HEADER'FUNCTION)|(?'OPERATOR_HEADER'OPERATOR))\\s+(?'CLASS_NAME'(?:[A-Z_]\\w*(?:\\s*<[^>]+>)?\\s*\\.\\s*)+)(?'METHOD_NAME'[A-Z_]\\w*(?:\\s*<[^>]+>)?)(?'PARAM_LIST'\\s*\\([^()]*\\))?(?('CONSTRUCTOR_HEADER')\\s*;)(?('DESTRUCTOR_HEADER')\\s*;)(?('PROCEDURE_HEADER')\\s*;)(?('FUNCTION_HEADER')\\s*:\\s*[^;]+;)(?('OPERATOR_HEADER')\\s*:\\s*[^;]+;)",
+      "groups": [
+        "(?i)(?:(CONSTRUCTOR|DESTRUCTOR|PROCEDURE|FUNCTION|OPERATOR)\\s+)\\K(?:(?:[A-Z_]\\w*(?:\\s*<[^>]+>)?\\s*\\.\\s*)+)(?:[A-Z_]\\w*)",
+        "(?i)(?:(?:[A-Z_]\\w*(?:\\s*<[^>]+>)?\\s*\\.\\s*)+)(?=[A-Z_])",
+        "(?i)(?:(?:\\s*\\.\\s*)?[A-Z_]\\w*(?:\\s*<[^>]+>)?)+(?!\\Z)"
+      ]
+    },
+    "method": {
+      "pattern": "(?im-s)\\s+((?:[A-Z_]\\w*(?:\\s*<[^>]+>)?\\s*\\.\\s*)+)([A-Z_]\\w*(?:\\s*<[^>]+>)?)(\\s*\\([^()]*\\))?",
+      "names": [
+        "(?i)(?:(?:[A-Z_]\\w*(?:\\s*<[^>]+>)?\\s*\\.\\s*)+)\\K(?:[A-Z_]\\w*(?:\\s*<[^>]+>)?)(?:\\s*\\([^()]*\\))*",
+        "(?i)(?:[A-Z_]\\w*(?:\\s*<[^>]+>)?)(?=\\s*|\\(|\\Z)"
+      ]
+    }
+  },
+  "PERL": {
+    "comment": "(?m-s:\\x23.*$)|(?s:__(?:END|DATA)__.*\\Z)",
+    "function": {
+      "pattern": "(?m)^\\h*(?:sub|method)\\s+(?:\\w++\\:\\:)*\\w+\\s*+(?:\\([^()]*+\\)\\s*+)?+(?:\\:[^{]+)?+\\{",
+      "names": [
+        "(?:(?:sub|method)\\s+)?\\K(?:\\w++\\:\\:)*\\w+"
+      ],
+      "groups": [
+        "(?:sub|method)\\s+\\K\\w+(::\\w+)*(?=::\\w)"
+      ]
+    },
+    "group": {
+      "pattern": "(?m)(?'PACKAGE_HEADER'^(?-i:(?:package|class)\\b))(?s:.*?)(?=\\s*(?:(?&PACKAGE_HEADER)|\\Z))",
+      "groups": [
+        "\\s\\K[^;{]+"
+      ]
+    },
+    "method": {
+      "pattern": "(?m)^\\h*(?:sub|method)\\s+(?:\\w++\\:\\:)*\\w+\\s*+(?:\\([^()]*+\\)\\s*+)?+(?:\\:[^{]+)?+\\{",
+      "names": [
+        "((?:sub|method)\\s+)?\\K(?:\\w++\\:\\:)*\\w+"
+      ]
+    }
+  },
+  "PHP": {
+    "comment": "(?s:\\x2F\\x2A.*?\\x2A\\x2F)|(?m-s:(?:\\x23|\\x2F{2}).*$)|(?s:\\x22(?:[^\\x22\\x5C]|\\x5C.)*\\x22)|(?s:\\x27(?:[^\\x27\\x5C]|\\x5C.)*\\x27)|(?:\\x3C{3}(?'HDID'[A-Za-z_\\x7F-\\xFF][\\w\\x7F-\\xFF]*)[^\\r\\n]*(?:\\r?\\n|\\n?\\r)(?s:.*?)(?:\\r?\\n|\\n?\\r)\\k'HDID')|(?:\\x3C{3}\\x27(?'NDID'[A-Za-z_\\x7F-\\xFF][\\w\\x7F-\\xFF]*)\\x27[^\\r\\n]*(?:\\r?\\n|\\n?\\r)(?s:.*?)(?:\\r?\\n|\\n?\\r)\\k'NDID')",
+    "function": {
+      "pattern": "(?m-i)^\\h*(?-i:function)\\s+\\K(?:\\x26\\s*)?(?'VALID_ID'\\b(?!(?-i:a(?:bstract|nd|rray|s)|b(?:ool|reak)|c(?:a(?:llable|se|tch)|l(?:ass|one)|on(?:st|tinue))|d(?:e(?:clare|fault)|ie|o)|e(?:cho|lse(?:if)?|mpty|nd(?:declare|for(?:each)?|if|switch|while)|val|x(?:it|tends))|f(?:alse|loat|inal|or(?:each)?|unction)|g(?:lobal|oto)|i(?:f|mplements|n(?:clude(?:_once)?|st(?:anceof|eadof)|t(?:erface)?)|sset)|list|mixed|n(?:amespace|ew|u(?:ll|meric))|o(?:r|bject)|p(?:r(?:i(?:nt|vate)|otected)|ublic)|re(?:quire(?:_once)?|turn)|s(?:t(?:atic|ring)|witch)|t(?:hrow|r(?:ait|ue|y))|u(?:nset|se)|var|while|xor|__(?:halt_compiler|(?:CLASS|DIR|F(?:ILE|UNCTION)|LINE|METHOD|NAMESPACE|TRAIT)__))\\b)[A-Za-z_\\x7F-\\xFF][\\w\\x7F-\\xFF]*)\\s*\\([^{]*\\{",
+      "names": [
+        "(?:\\x26\\s*)?[A-Za-z_\\x7F-\\xFF][\\w\\x7F-\\xFF]*\\s*\\((?:[^/{]|/(?![*/]))*"
+      ]
+    },
+    "group": {
+      "pattern": "(?(DEFINE)(?'VALID_ID'\\b(?!(?-i:a(?:bstract|nd|rray|s)|b(?:ool|reak)|c(?:a(?:llable|se|tch)|l(?:ass|one)|on(?:st|tinue))|d(?:e(?:clare|fault)|ie|o)|e(?:cho|lse(?:if)?|mpty|nd(?:declare|for(?:each)?|if|switch|while)|val|x(?:it|tends))|f(?:alse|loat|inal|or(?:each)?|unction)|g(?:lobal|oto)|i(?:f|mplements|n(?:clude(?:_once)?|st(?:anceof|eadof)|t(?:erface)?)|sset)|list|mixed|n(?:amespace|ew|u(?:ll|meric))|o(?:r|bject)|p(?:r(?:i(?:nt|vate)|otected)|ublic)|re(?:quire(?:_once)?|turn)|s(?:t(?:atic|ring)|witch)|t(?:hrow|r(?:ait|ue|y))|u(?:nset|se)|var|while|xor|__(?:halt_compiler|(?:CLASS|DIR|F(?:ILE|UNCTION)|LINE|METHOD|NAMESPACE|TRAIT)__))\\b)[A-Za-z_\\x7F-\\xFF][\\w\\x7F-\\xFF]*)(?'INTERFACE_LIST'\\s+(?:\\x5C|(?&VALID_ID))+(?:\\s*,\\s*(?:\\x5C|(?&VALID_ID))+)*))(?m-i)^\\h*(?:(?:(?-i:abstract|final)\\s+)?(?:(?-i:readonly)\\s+)?(?-i:class)\\s+\\K(?&VALID_ID)(?:\\s+(?-i:extends)\\s+(?:\\x5C|(?&VALID_ID))+)?(?:\\s+(?-i:implements)(?&INTERFACE_LIST))?|(?-i:interface)\\s+\\K(?&VALID_ID)(?:\\s+(?-i:extends)(?&INTERFACE_LIST))?|(?-i:trait)\\s+\\K(?&VALID_ID))\\s*\\{",
+      "groups": [
+        "[A-Za-z_\\x7F-\\xFF][\\w\\x7F-\\xFF]*"
+      ]
+    },
+    "open": "\\{",
+    "close": "\\}",
+    "method": {
+      "pattern": "(?m-i)^\\h*(?:(?-i:p(?:r(?:ivate|otected)|ublic)|abstract|final|static)\\s+)*(?-i:function)\\s+\\K(?:\\x26\\s*)?(?'VALID_ID'\\b(?!(?-i:a(?:bstract|nd|rray|s)|b(?:ool|reak)|c(?:a(?:llable|se|tch)|l(?:ass|one)|on(?:st|tinue))|d(?:e(?:clare|fault)|ie|o)|e(?:cho|lse(?:if)?|mpty|nd(?:declare|for(?:each)?|if|switch|while)|val|x(?:it|tends))|f(?:alse|loat|inal|or(?:each)?|unction)|g(?:lobal|oto)|i(?:f|mplements|n(?:clude(?:_once)?|st(?:anceof|eadof)|t(?:erface)?)|sset)|list|mixed|n(?:amespace|ew|u(?:ll|meric))|o(?:r|bject)|p(?:r(?:i(?:nt|vate)|otected)|ublic)|re(?:quire(?:_once)?|turn)|s(?:t(?:atic|ring)|witch)|t(?:hrow|r(?:ait|ue|y))|u(?:nset|se)|var|while|xor|__(?:halt_compiler|(?:CLASS|DIR|F(?:ILE|UNCTION)|LINE|METHOD|NAMESPACE|TRAIT)__))\\b)[A-Za-z_\\x7F-\\xFF][\\w\\x7F-\\xFF]*)\\s*\\((?:[^{;]*(?:\\{|;))",
+      "names": [
+        "(?:\\x26\\s*)?[A-Za-z_\\x7F-\\xFF][\\w\\x7F-\\xFF]*\\s*\\((?:[^/{]|/(?![*/]))*",
+        "(?:\\x26\\s*)?[A-Za-z_\\x7F-\\xFF][\\w\\x7F-\\xFF]*"
+      ]
+    }
+  },
+  "POWERSHELL": {
+    "comment": "(?s:\\x3C\\x23(?:[^\\x23]|\\x23[^\\x3E])*\\x23\\x3E)|(?m-s:\\x23.*$)",
+    "function": {
+      "pattern": "\\b(?:function|filter)\\s+(?:[A-Za-z_]\\w*:)?[A-Za-z_][\\w\\-\\+]*\\s*[({]",
+      "names": [
+        "[A-Za-z_][\\w\\-\\+]*(?=\\s*[({])"
+      ],
+      "groups": [
+        "[A-Za-z_]\\w*(?=:)"
+      ]
+    }
+  },
+  "PYTHON": {
+    "comment": "(?s:'''.*?''')|(?m-s:#.*?$)",
+    "function": {
+      "pattern": "^(async )?def\\x20\\K.+?(?=(:\\h*$|,\\h*$|:\\s*#))",
+      "names": [
+        ".*"
+      ]
+    },
+    "group": {
+      "pattern": "^class\\x20\\K.*?(?=\\n\\S|\\Z)",
+      "groups": [
+        "\\w+(?=\\s*[\\(|:])"
+      ]
+    },
+    "method": {
+      "pattern": "\\s(async )?def\\x20\\K.+?(?=(:\\h*$|,\\h*$|:\\s*#))",
+      "names": [
+        ".*"
+      ]
+    }
+  },
+  "RAKU": {
+    "comment": "(?m-s:\\x23.*$)",
+    "function": {
+      "pattern": "(?m)^\\h*sub\\s+[A-Za-z_]\\w*(\\s*\\([^()]*\\))?(\\s*\\:\\s*[^{]+)?\\s*\\{",
+      "names": [
+        "(?:sub\\s+)?\\K[A-Za-z_]\\w*"
+      ],
+      "groups": [
+        "[A-Za-z_]\\w*(?=\\s*:{2})"
+      ]
+    }
+  },
+  "RUBY": {
+    "function": {
+      "pattern": "^\\s*def\\s+\\w+",
+      "names": [
+        "def\\s\\K\\w+"
+      ]
+    },
+    "group": {
+      "pattern": "^class\\x20\\K.*?(?=\\n\\S|\\Z)",
+      "groups": [
+        "\\w+"
+      ]
+    },
+    "method": {
+      "pattern": "^\\s*def\\s+\\w+",
+      "names": [
+        "def\\s\\K\\w+"
+      ]
+    }
+  },
+  "RUST": {
+    "comment": "(?s:\\x2F\\x2A.*?\\x2A\\x2F)|(?m-s:\\x2F{2}.*$)",
+    "function": {
+      "pattern": "^\\h*(?:(?-i:pub)(?:\\([^)]*\\))?\\s+)?(?:(?-i:async|const|(?-i:extern\\s+(?s:\\x22(?:[^\\x22\\x5C]|\\x5C.)*\\x22))|unsafe)\\s+)*(?-i:fn)\\s+\\K(?:[a-zA-Z][a-zA-Z0-9_]*|_[a-zA-Z0-9_]+)(?:<[^>]*>)?(?:\\s*\\([^()]*\\))?",
+      "names": [
+        "\\w+"
+      ]
+    }
+  },
+  "SAS": {
+    "comment": "(?s:\\x2F\\x2A.*?\\x2A\\x2F)|(?m-s:\\x2F{2}.*$)",
+    "function": {
+      "pattern": "(?x-s)                                            # free-spacing (see `RegEx - Pattern Modifiers`)\n      ^\\h*\\K                                              # optional leading whitespace at start-of-line\n      (?:                                                 # pick either %macro or function defintions\n       %macro\n       |\n       function\n      )\n      \\h+                                                 # need a space between\n                        #\\K                                                 # uncomment this line to strip out the leading %macro or function prefix\n      \\w+                                                 # the macro or function name\n      #.*$                                                # uncomment this line to include optional parameters\n     "
+    }
+  },
+  "UDL:Sinumerik": {
+    "comment": "(?m-s:;(?!\\$PATH).*?$)",
+    "function": {
+      "pattern": "(?m)^%_N_\\K[A-Za-z_]\\w*"
+    }
+  },
+  "SQL": {
+    "comment": "((?s)(\\/\\*.*?\\*\\/)|(?-s)(--.*?$))",
+    "function": {
+      "pattern": "(?isx)^\\h*CREATE(\\s+OR\\s+REPLACE)?\\s+                # Declaration beginning\n                  ((NON)?EDITIONABLE\\s+)?                                  # Optional editionable clause\n                  ((PROCEDURE)|(FUNCTION)|PACKAGE([\\s]+BODY)?)             # Object type\n                  ((((\\s*\\x22[^\\x22]*?\\x22)|(\\s+[A-Z]\\w*))\\.)|\\s*)         # Object owner (not mandatory)\n                  (?'STORED_NAME'(([A-Z]\\w*)|(\\x22[^\\x22]*?\\x22)))(?!\\.)   # Object name\n                  .*?\\s+(IS|AS)\\s                                          # It ends CREATE declaration\n                  (?s:.*?)                                                 # source code\n                  [^\\w]END(?(?=\\x22)|\\s+)(?:\\k'STORED_NAME')\\s*;           # Named END (best practice)\n                  ",
+      "names": [
+        "(?isx)(PROCEDURE|(?'FUNCTION_TYPE'FUNCTION)|PACKAGE([\\s]+BODY)?)(?(?=\\s*\\x22)\\s*|\\s+)   # Object type\n                  ((((\\x22[^\\x22]*?\\x22)|([A-Z]\\w*))\\.)|\\s*)                        # Object owner (not mandatory)\n                  (?'STORED_NAME'(([A-Z]\\w*)|(\\x22[^\\x22]*?\\x22)))(?!\\.)            # Object name\n                  (\\s*\\([^\\)]*?\\))?                                                 # Parameters\n                  (?('FUNCTION_TYPE')(.*?RETURN\\s+[A-Z][\\w\\.%]*)|)                  # Return type for functions\n                  "
+      ]
+    },
+    "group": {
+      "pattern": "(?isx)^\\h*CREATE(\\s+OR\\s+REPLACE)?\\s+                   # Declaration beginning\n                     ((NON)?EDITIONABLE\\s+)?                                  # Optional editionable clause\n                     (PROCEDURE|FUNCTION|PACKAGE([\\s]+BODY)?)                 # Object type\n                     ((((\\s*\\x22[^\\x22]*?\\x22)|(\\s+[A-Z]\\w*))\\.)|\\s*)         # Object owner (not mandatory)\n                     (?'PACKAGE_NAME'(([A-Z]\\w*)|(\\x22[^\\x22]*?\\x22)))(?!\\.)  # Object name\n                     .*?\\s+(IS|AS)\\s                                          # It ends CREATE declaration\n                     .*?[\\s\\x22]((PROCEDURE)|(FUNCTION))[\\s\\x22]              # At least one containing procedure or function\n                     (?s:.*?)                                                 # source code\n                     [^\\w]END (?(?=\\x22)|\\s+)(?:\\k'PACKAGE_NAME')\\s*;         # Named END (best practice)\n                     ",
+      "groups": [
+        "(?isx)(PROCEDURE|(?'FUNCTION_TYPE'FUNCTION)|PACKAGE)(?(?=\\s+BODY)\\s+|\\s*?)?(BODY)?(?(?=\\s*\\x22)\\s*|\\s+)  # Object type\n                     ((((\\x22[^\\x22]*?\\x22)|([A-Z]\\w*))\\.)|\\s*)                                    # Object owner (not mandatory)\n                     (?'PACKAGE_NAME'(([A-Z]\\w*)|(\\x22[^\\x22]*?\\x22)))(?!\\.)                       # Object name\n                     (\\s*\\([^\\)]*?\\))?                                                             # Parameters\n                     (?('FUNCTION_TYPE')(.*?RETURN\\s+[A-Z][\\w\\.%]*)|)                              # Return type for functions\n                     "
+      ]
+    },
+    "method": {
+      "pattern": "(?isx)^\\h*((PROCEDURE)|(?'FUNCTION_TYPE'FUNCTION))(?(?=\\s*\\x22)\\s*|\\s+) # Object type\n                        (([A-Z]\\w*)|(\\x22[^\\x22]*?\\x22))                            # Object name\n                        .*?                                                         # Everything between function name and AS|IS|;\n                        (?('FUNCTION_TYPE')(.*?RETURN\\s+[A-Z][\\w\\.%]*)|)            # Return type for functions\n                        (?=(\\s+IS\\s|\\s+AS\\s|;))                                     # It ends CREATE declaration\n                        ",
+      "names": [
+        "(?isx)((PROCEDURE)|(?'FUNCTION_TYPE'FUNCTION))(?(?=\\s*\\x22)\\s*|\\s+) # Object type\n                                 \\K(([A-Z]\\w*)|(\\x22[^\\x22]*?\\x22))                                       # Object name\n                                 (\\s*\\([^\\)]*?\\))?                                                        # Parameters\n                                 (?('FUNCTION_TYPE')(.*?RETURN\\s+[A-Z][\\w\\.%]*)|)                         # Return type for functions\n                                 "
+      ]
+    }
+  },
+  "TEX": {
+    "comment": "(%.*?$)",
+    "function": {
+      "pattern": "(?im-s)\\\\(begin|part\\*?|chapter\\*?|section\\*?|subsection\\*?|subsubsection\\*?|paragraph\\*?|subparagraph\\*?){.*}"
+    }
+  },
+  "TOML": {
+    "comment": "(?m-s:[#].*$)",
+    "function": {
+      "pattern": "^\\h*[\\[[\\w\\.\"\\-']+\\]",
+      "names": [
+        "[\\w\\.\"\\-']+"
+      ]
+    }
+  },
+  "TYPESCRIPT": {
+    "comment": "(?s:/\\*.*?\\*/)|(?m-s://.*?$)",
+    "function": {
+      "pattern": "((^|\\s+|[;\\}\\.])([A-Za-z_$][\\w$]*\\.)*[A-Za-z_$][\\w$]*\\s*[=:]|^|[\\s;\\}]+)\\s*function(\\s+[A-Za-z_$][\\w$]*)?\\s*\\([^\\)\\(]*\\)(\\s*:\\s*[^{()]+)?[\\n\\s]*\\{",
+      "names": [
+        "[A-Za-z_$][\\w$]*\\s*[=:]|[A-Za-z_$][\\w$]*\\s*\\(",
+        "[A-Za-z_$][\\w$]*"
+      ],
+      "groups": [
+        "([A-Za-z_$][\\w$]*\\.)*[A-Za-z_$][\\w$]*\\.",
+        "([A-Za-z_$][\\w$]*\\.)*[A-Za-z_$][\\w$]*"
+      ]
+    }
+  },
+  "UDL:UniVerse BASIC": {
+    "comment": "(?m-s:(?:^|;)\\h*(?-i:REM\\b|\\x24\\x2A|[\\x21\\x2A]).*$)|(?:\\x22[^\\x22\\r\\n]*\\x22)|(?:\\x27[^\\x27\\r\\n]*\\x27)|(?:\\x5C[^\\x5C\\r\\n]*\\x5C)",
+    "function": {
+      "pattern": "(?m-i)^(?:\\d+\\b(?=:?)|[A-Za-z_][\\w.$%]*(?=:))"
+    }
+  },
+  "VB": {
+    "comment": "(?m:((?<=').*?$)|((?i:REM)([\\t ].*?)?$))",
+    "function": {
+      "pattern": "^[\\t ]*(?i:(?:(?:PUBLIC|PRIVATE|PROTECTED|FRIEND|PROTECTED FRIEND)[\\t ]+)?(?:(?:STATIC|(?:DECLARE(?:[\\t ]+(ANSI|UNICODE|AUTO))?))[\\t ]+)?(?:SUB|FUNCTION|PROPERTY)).*?(?:\\(|$)",
+      "names": [
+        "(?i:(?:(?:PUBLIC|PRIVATE|PROTECTED|FRIEND|PROTECTED FRIEND)[\\t ]+)?(?:(?:STATIC|(?:DECLARE(?:[\\t ]+(?:ANSI|UNICODE|AUTO))?))[\\t ]+)?(?:SUB|FUNCTION|PROPERTY)).*?(?:\\(|$)",
+        "(?i:(?:SUB|FUNCTION|PROPERTY)).*?(?:\\(|$)",
+        "(?i:(?:GET|LET|SET)[\\t ]+)?[A-Za-z_][\\w]*(?i:[\\t ]+(LIB|ALIAS)[\\t ]+[\\w\"\\.]+)*(?=[\\t ]*\\()"
+      ]
+    },
+    "group": {
+      "pattern": "(?s:(?<SCOPE>(?i:CLASS|TYPE)).*?(?i:END[\\t ]\\k<SCOPE>))",
+      "groups": [
+        "(?i:CLASS|TYPE)[\\t ]+(?:[A-Za-z_][\\w]*\\b)(?:.*?[\\r\\n])",
+        "[\\t ]+(?:[A-Za-z_][\\w]*\\b)",
+        "[A-Za-z_][\\w]*"
+      ]
+    },
+    "method": {
+      "pattern": "(?m:^[\\t ]*(?i:(?:(?:PUBLIC|PRIVATE|PROTECTED|FRIEND|PROTECTED FRIEND)[\\t ]+)?(?:(?:STATIC|SHARED|SHADOWS|OVERRIDABLE|OVERRIDES|READONLY|WRITEONLY)[\\t ]+)?(?:SUB|FUNCTION|PROPERTY)).*?(?:\\(|$))",
+      "names": [
+        "(?i:(?:(?:PUBLIC|PRIVATE|PROTECTED|FRIEND|PROTECTED FRIEND)[\\t ]+)?(?:STATIC[\\t ]+)?(?:SUB|FUNCTION|PROPERTY)).*?(?:\\(|$)",
+        "(?i:(?:SUB|FUNCTION|PROPERTY)).*?(?:\\(|$)",
+        "(?i:(?:GET|LET|SET)[\\t ]+)?[A-Za-z_][\\w]*(?=[\\t ]*\\()"
+      ]
+    }
+  },
+  "VHDL": {
+    "function": {
+      "pattern": "^\\h*(\\w+\\h*:)?(?:\\h(?!END)\\w+\\h)*\\h*(?(1)(?:ENTITY|BLOCK|PROCESS)|(?:ENTITY|COMPONENT|ARCHITECTURE))[\\h\\(]+[A-Za-z0-9_\\(\\)., ]+(?!\\;)",
+      "names": [
+        ".*"
+      ]
+    }
+  },
+  "XML": {
+    "comment": "(?:\\x3C!--(?:[^\\-]|-(?!-\\x3E))*--\\x3E)",
+    "function": {
+      "pattern": "\\x3C(?:(?-i:\\?XML)|\\w+(?::\\w+)?)(?:\\s+\\w+(?::\\w+)?\\h*=\\h*(?:\\x22(?:[^\\x22\\x5C]|\\x5C.)*?\\x22|\\x27(?:[^\\x27\\x5C]|\\x5C.)*?\\x27))+",
+      "names": [
+        "[^\\x3C]*"
+      ]
+    }
+  }
+}

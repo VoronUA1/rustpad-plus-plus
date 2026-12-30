@@ -1,11 +1,28 @@
 use gpui_kit::{AssetSource, SharedString, assets::AllAssets};
 use std::borrow::Cow;
 
+pub mod fluent;
 pub struct Assets;
 
 impl AssetSource for Assets {
     fn load(&self, path: &str) -> gpui_kit::Result<Option<Cow<'static, [u8]>>> {
+        if let Some(key) = path.strip_prefix("fluent/") {
+            return fluent::load(key);
+        }
         let data: &'static [u8] = match path {
+            "tabs/unsaved_alt.ico" => include_bytes!("../assets/tabs/unsaved_alt.ico"),
+            "tabs/saved_alt.ico" => include_bytes!("../assets/tabs/saved_alt.ico"),
+            "tabs/readonly_alt.ico" => include_bytes!("../assets/tabs/readonly_alt.ico"),
+            "tabs/empty.ico" => include_bytes!("../assets/tabs/empty.ico"),
+            "tabs/unsaved.ico" => include_bytes!("../assets/tabs/unsaved.ico"),
+            "tabs/readonly.ico" => include_bytes!("../assets/tabs/readonly.ico"),
+            "tabs/monitoring.ico" => include_bytes!("../assets/tabs/monitoring.ico"),
+            "tabs/readonly_sys.ico" => include_bytes!("../assets/tabs/readonly_sys.ico"),
+            "tabs/readonly_sys_light.ico" => include_bytes!("../assets/tabs/readonly_sys_light.ico"),
+            "tabs/readonly_sys_alt.ico" => include_bytes!("../assets/tabs/readonly_sys_alt.ico"),
+            "tabs/pinTabButton_pinned.ico" => include_bytes!("../assets/tabs/pinTabButton_pinned.ico"),
+            "tabs/pinTabButton.ico" => include_bytes!("../assets/tabs/pinTabButton.ico"),
+            "tabs/closeTabButton.ico" => include_bytes!("../assets/tabs/closeTabButton.ico"),
             "closeTabButton.png" => include_bytes!("../assets/closeTabButton.png"),
             "monitoring.png" => include_bytes!("../assets/monitoring.png"),
             "pinTabButton.png" => include_bytes!("../assets/pinTabButton.png"),
@@ -84,6 +101,28 @@ impl AssetSource for Assets {
             "light/VIEW_WRAP.png" => include_bytes!("../assets/light/VIEW_WRAP.png"),
             "light/VIEW_ZOOMIN.png" => include_bytes!("../assets/light/VIEW_ZOOMIN.png"),
             "light/VIEW_ZOOMOUT.png" => include_bytes!("../assets/light/VIEW_ZOOMOUT.png"),
+            "dark/fb_root_open.ico" => include_bytes!("../assets/dark/fb_root_open.ico"),
+            "dark/fb_root_close.ico" => include_bytes!("../assets/dark/fb_root_close.ico"),
+            "dark/outline_leaf.ico" => include_bytes!("../assets/dark/outline_leaf.ico"),
+            "dark/outline_node.ico" => include_bytes!("../assets/dark/outline_node.ico"),
+            "dark/project_file.ico" => include_bytes!("../assets/dark/project_file.ico"),
+            "dark/project_file_invalid.ico" => include_bytes!("../assets/dark/project_file_invalid.ico"),
+            "dark/project_folder_close.ico" => include_bytes!("../assets/dark/project_folder_close.ico"),
+            "dark/project_folder_open.ico" => include_bytes!("../assets/dark/project_folder_open.ico"),
+            "dark/project_root.ico" => include_bytes!("../assets/dark/project_root.ico"),
+            "dark/project_work_space.ico" => include_bytes!("../assets/dark/project_work_space.ico"),
+            "dark/project_work_space_dirty.ico" => include_bytes!("../assets/dark/project_work_space_dirty.ico"),
+            "light/fb_root_open.ico" => include_bytes!("../assets/light/fb_root_open.ico"),
+            "light/fb_root_close.ico" => include_bytes!("../assets/light/fb_root_close.ico"),
+            "light/outline_leaf.ico" => include_bytes!("../assets/light/outline_leaf.ico"),
+            "light/outline_node.ico" => include_bytes!("../assets/light/outline_node.ico"),
+            "light/project_file.ico" => include_bytes!("../assets/light/project_file.ico"),
+            "light/project_file_invalid.ico" => include_bytes!("../assets/light/project_file_invalid.ico"),
+            "light/project_folder_close.ico" => include_bytes!("../assets/light/project_folder_close.ico"),
+            "light/project_folder_open.ico" => include_bytes!("../assets/light/project_folder_open.ico"),
+            "light/project_root.ico" => include_bytes!("../assets/light/project_root.ico"),
+            "light/project_work_space.ico" => include_bytes!("../assets/light/project_work_space.ico"),
+            "light/project_work_space_dirty.ico" => include_bytes!("../assets/light/project_work_space_dirty.ico"),
             _ => return AllAssets.load(path),
         };
         Ok(Some(Cow::Borrowed(data)))

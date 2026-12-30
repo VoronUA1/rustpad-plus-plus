@@ -25,7 +25,7 @@ pub struct Control {
     pub rect: [f32; 4],
 }
 pub static FORMS: LazyLock<Vec<Page>> =
-    LazyLock::new(|| serde_json::from_str(include_str!("../../locales/preferences.json")).unwrap_or_default());
+    LazyLock::new(|| serde_json::from_str(include_str!("../../assets/preferences.json")).unwrap_or_default());
 use super::library::{Entry, Library};
 pub static PRESETS: LazyLock<Library<Preset>> = include!(concat!(env!("OUT_DIR"), "/themes.rs"));
 pub const DEFAULT: &str = "Default (stylers.xml)";
@@ -49,7 +49,65 @@ pub const STYLES: [(&str, &str, &str); 16] = [
     ("Smart HighLighting", "", "highlight"),
 ];
 
+pub static CODE_PAGES: LazyLock<Vec<(&str, &str)>> = LazyLock::new(|| {
+    [
+        "WIN_1250",
+        "WIN_1251",
+        "WIN_1252",
+        "WIN_1253",
+        "WIN_1254",
+        "WIN_1255",
+        "WIN_1256",
+        "WIN_1257",
+        "WIN_1258",
+        "ISO_8859_1",
+        "ISO_8859_2",
+        "ISO_8859_3",
+        "ISO_8859_4",
+        "ISO_8859_5",
+        "ISO_8859_6",
+        "ISO_8859_7",
+        "ISO_8859_8",
+        "ISO_8859_9",
+        "ISO_8859_13",
+        "ISO_8859_14",
+        "ISO_8859_15",
+        "DOS_437",
+        "DOS_720",
+        "DOS_737",
+        "DOS_775",
+        "DOS_850",
+        "DOS_852",
+        "DOS_855",
+        "DOS_857",
+        "DOS_858",
+        "DOS_860",
+        "DOS_861",
+        "DOS_862",
+        "DOS_863",
+        "DOS_865",
+        "DOS_866",
+        "DOS_869",
+        "BIG5",
+        "GB2312",
+        "SHIFT_JIS",
+        "KOREAN_WIN",
+        "EUC_KR",
+        "TIS_620",
+        "MAC_CYRILLIC",
+        "KOI8U_CYRILLIC",
+        "KOI8R_CYRILLIC",
+    ]
+    .into_iter()
+    .filter_map(|key| super::catalog::command(&format!("FORMAT_{key}")).map(|item| (key, item.label.as_str())))
+    .collect()
+});
+
 impl Settings {
+    pub fn new_code_page(&self) -> (&'static str, &'static str) {
+        let key = self.values.get("COMBO_OTHERCP").map(String::as_str);
+        CODE_PAGES.iter().copied().find(|(id, _)| Some(*id) == key).unwrap_or(("WIN_1250", "Windows-1250"))
+    }
     pub fn number(&self, key: &str, default: usize) -> usize {
         self.values.get(key).and_then(|v| v.parse().ok()).unwrap_or(default)
     }
@@ -57,16 +115,35 @@ impl Settings {
         self.enabled("CHECK_PERFORMANCE_ENABLE")
             && bytes >= self.number("EDIT_PERFORMANCE_FILESIZE", 200).clamp(1, 2046) * 1024 * 1024
     }
+    pub fn fluent(&self) -> bool {
+        ["RADIO_SMALLICON", "RADIO_BIGICON", "RADIO_SMALLICON2", "RADIO_BIGICON2"]
+            .iter()
+            .any(|key| self.enabled(key))
+    }
+    pub fn allows_brace_match(&self, bytes: usize) -> bool {
+        !self.large(bytes) || self.enabled("CHECK_PERFORMANCE_ALLOWBRACEMATCH")
+    }
+    pub fn open_format(&self) -> crate::editor::encoding::Format {
+        let mut format = self.new_format();
+        if format.encoding != "AS_UTF_8" || !self.enabled("CHECK_OPENANSIASUTF8") {
+            format.encoding = "ANSI".into();
+        }
+        format
+    }
     pub fn new_format(&self) -> crate::editor::encoding::Format {
-        let encoding = [
-            ("RADIO_ANSI", "ANSI"),
-            ("RADIO_UTF8", "UTF_8"),
-            ("RADIO_UTF16BIG", "UTF_16BE"),
-            ("RADIO_UTF16SMALL", "UTF_16LE"),
-        ]
-        .into_iter()
-        .find_map(|(key, value)| self.enabled(key).then_some(value))
-        .unwrap_or("AS_UTF_8");
+        let encoding = if self.enabled("RADIO_OTHERCP") {
+            self.new_code_page().0
+        } else {
+            [
+                ("RADIO_ANSI", "ANSI"),
+                ("RADIO_UTF8", "UTF_8"),
+                ("RADIO_UTF16BIG", "UTF_16BE"),
+                ("RADIO_UTF16SMALL", "UTF_16LE"),
+            ]
+            .into_iter()
+            .find_map(|(key, value)| self.enabled(key).then_some(value))
+            .unwrap_or("AS_UTF_8")
+        };
         let eol = if self.enabled("RADIO_F_UNIX") {
             "\n"
         } else if self.enabled("RADIO_F_MAC") {
@@ -115,11 +192,26 @@ impl Settings {
     pub fn enabled(&self, id: &str) -> bool {
         self.options.get(id).copied().unwrap_or(matches!(
             id,
-            "CHECK_PRINTLINENUM"
+            "CHECK_NPC_NOINPUTC0"
+                | "VIEW_NPC_CCUNIEOL"
+                | "CHECK_ENABLTAGSMATCHHILITE"
+                | "CHECK_ENABLTAGATTRHILITE"
+                | "CHECK_OPENANSIASUTF8"
+                | "CHECK_SAVEALLCONFIRM"
+                | "CHECK_DONTCHECKHISTORY"
+                | "CHECK_CLICKABLELINK_ENABLE"
+                | "INC_COUNT"
+                | "CHECK_PRINTLINENUM"
                 | "CHECK_FILL_FIND_FIELD_SELECT_CARET"
                 | "CHECK_SHOWONCEPERFOUNDLINE"
+                | "CHECK_ENABLSMARTHILITE"
+                | "CHECK_SMARTHILITEWHOLEWORDONLY"
+                | "CHECK_MARKALLWHOLEWORDONLY"
+                | "DOCLIST_EXTENSION"
+                | "DOCLIST_GROUP"
                 | "CHECK_ENABLEDOCSWITCHER"
                 | "CHECK_STYLEMRU"
+                | "FUNC_CHECK"
                 | "AUTOC_IGNORENUMBERS"
                 | "CHECK_REDUCE"
                 | "CHECK_DRAWINACTIVE"

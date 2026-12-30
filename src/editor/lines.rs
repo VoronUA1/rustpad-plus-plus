@@ -107,7 +107,6 @@ pub fn transform(id: &str, text: &str, lang: &Language, width: usize) -> Option<
         "REMOVEEMPTYLINESWITHBLANK" => lines.retain(|s| !s.trim().is_empty()),
         "JOIN_LINES" | "EOL2WS" => return Some(lines.join(" ")),
         "TRIMALL" => return Some(lines.iter().map(|s| s.trim()).collect::<Vec<_>>().join(" ")),
-        "SPLIT_LINES" => return Some(lines.iter().flat_map(|s| wrap(s, 80)).collect::<Vec<_>>().join("\n")),
         _ if id.starts_with("SORTLINES_") => sort(id, &mut lines),
         _ => {
             let token = if lang.comment_line.is_empty() { "//" } else { &lang.comment_line };
@@ -150,17 +149,6 @@ pub fn transform(id: &str, text: &str, lang: &Language, width: usize) -> Option<
         output.push('\n')
     }
     Some(output)
-}
-
-fn wrap(mut line: &str, width: usize) -> Vec<&str> {
-    let mut lines = vec![];
-    while let Some((limit, _)) = line.char_indices().nth(width) {
-        let index = line[..limit].rfind(' ').filter(|&i| i > 0).unwrap_or(limit);
-        lines.push(&line[..index]);
-        line = line[index..].trim_start();
-    }
-    lines.push(line);
-    lines
 }
 
 pub fn move_block(text: &str, range: Range<usize>, down: bool) -> Option<(Range<usize>, String, Range<usize>)> {
@@ -206,4 +194,14 @@ pub fn folds(text: &str) -> Vec<gpui_kit::component::input::FoldRange> {
     }
     ranges.sort_by_key(|r| r.start_line);
     ranges
+}
+
+pub fn grouped(value: usize) -> String {
+    let mut digits = value.to_string();
+    let mut end = digits.len();
+    while end > 3 {
+        end -= 3;
+        digits.insert(end, ',');
+    }
+    digits
 }

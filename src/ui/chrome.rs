@@ -2,37 +2,73 @@ use crate::{foundation::catalog, state::Pad};
 use gpui_kit::component::tooltip::Tooltip;
 use gpui_kit::{prelude::FluentBuilder, *};
 
+use crate::editor::lines::grouped;
+
 impl Pad {
     pub fn checked(&self, id: &str) -> bool {
         match id {
             "" => false,
+            id if id.starts_with("tab:") => id[4..].parse::<usize>() == Ok(self.active),
+            "DOCLIST_EXTENSION" | "DOCLIST_PATH" | "DOCLIST_GROUP" | "OUTLINE_DEFAULT" | "FINDER_WRAP"
+            | "FINDER_PURGE" => self.settings.enabled(id),
             "VIEW_WRAP" => self.settings.wrap,
             "VIEW_INDENT_GUIDE" => self.settings.indent,
             "VIEW_MONITORING" => self.doc().monitoring,
-            "VIEW_ALL_CHARACTERS" => self.workspace.symbols,
+            "VIEW_ALL_CHARACTERS" => self.settings.all_symbols(),
+            "VIEW_TAB_SPACE" | "VIEW_EOL" | "VIEW_NPC" | "VIEW_NPC_CCUNIEOL" | "VIEW_WRAP_SYMBOL" => {
+                self.settings.enabled(id)
+            }
             "VIEW_ZOOM_SYNC" => self.settings.enabled(id),
             "VIEW_SYNSCROLLV" => self.workspace.sync_v,
             "VIEW_SYNSCROLLH" => self.workspace.sync_h,
             "EDIT_TOGGLEREADONLY" => self.doc().readonly,
+            "EDIT_TOGGLESYSTEMREADONLY" => self.doc().file_readonly,
             "MACRO_STARTRECORDINGMACRO" => self.recording,
-            "PIN" => self.doc().pinned,
             "FORMAT_TODOS" => self.doc().format.eol == "\r\n",
             "FORMAT_TOUNIX" => self.doc().format.eol == "\n",
             "FORMAT_TOMAC" => self.doc().format.eol == "\r",
             _ => {
-                id == self.workspace.panel
+                self.workspace.dock.tabs.contains(&id)
+                    || id == self.workspace.panel
                     || id.strip_prefix("LANG_") == Some(&self.doc().language)
                     || id.strip_prefix("FORMAT_") == Some(&self.doc().format.encoding)
             }
         }
     }
     pub fn enabled(&self, id: &str, cx: &App) -> bool {
+        if self.forbidden(id) {
+            return false;
+        }
         let doc = self.doc();
         match id {
-            "FILE_SAVE" => !doc.saving && !doc.readonly && doc.changed(),
+            _ if id.starts_with("PROJECT_") => self.project_enabled(id),
+            "SEARCH_CHANGED_NEXT" | "SEARCH_CHANGED_PREV" | "SEARCH_CLEAR_CHANGE_HISTORY" => {
+                self.settings.tracks_changes()
+            }
+            "SEARCH_GOTOMATCHINGBRACE" | "SEARCH_SELECTMATCHINGBRACES" => self.has_brace_match(cx),
+            "FINDER_PURGE" => self.workspace.result_tabs.current == 0,
+            "FINDER_REFINE" => !self.workspace.history.entries.is_empty(),
+            "FOCUS_ON_FOUND_RESULTS" => {
+                self.workspace.results_visible || !self.workspace.history.entries.is_empty()
+            }
+            "PIN" => self.settings.enabled("CHECK_ENABLETABPIN"),
+            "VIEW_TAB_MOVEFORWARD" | "VIEW_TAB_MOVEBACKWARD" | "VIEW_GOTO_START" | "VIEW_GOTO_END" => {
+                self.tab_target(id).is_some()
+            }
+            "VIEW_GOTO_NEW_INSTANCE" | "VIEW_LOAD_IN_NEW_INSTANCE" => doc.path.is_some() && !doc.changed(),
+            "FILE_CLOSEALL_BUT_CURRENT" => self.docs.len() > 1 || doc.mirror.is_some(),
+            "FILE_CLOSEALL_BUT_PINNED" => {
+                self.docs.iter().any(|d| d.pinned) && self.docs.iter().any(|d| !d.pinned)
+            }
+            "FILE_CLOSEALL_TOLEFT" => self.view_tabs(self.workspace.right_active).first() != Some(&self.active),
+            "FILE_CLOSEALL_TORIGHT" => self.view_tabs(self.workspace.right_active).last() != Some(&self.active),
+            "FILE_CLOSEALL_UNCHANGED" => {
+                self.docs.iter().any(|d| d.in_view(self.workspace.right_active) && !d.changed())
+            }
+            "EDIT_TOGGLEREADONLY" => !doc.monitoring,
+            "FILE_SAVE" => !doc.saving && !doc.locked() && doc.changed(),
             "FILE_SAVEALL" => self.docs.iter().any(super::super::state::Document::changed),
             "FILE_RELOAD"
-            | "FILE_RENAME"
             | "FILE_DELETE"
             | "FILE_OPEN_DEFAULT_VIEWER"
             | "VIEW_MONITORING"
@@ -41,10 +77,12 @@ impl Pad {
             | "FILE_OPEN_POWERSHELL"
             | "FILE_CONTAININGFOLDERASWORKSPACE"
             | "EDIT_TOGGLESYSTEMREADONLY" => doc.path.is_some(),
-            "EDIT_CUT" | "EDIT_COPY" => !doc.input.read(cx).selected_range().is_empty(),
-            "EDIT_PASTE" => !doc.readonly,
-            "VIEW_SYNSCROLLV" | "VIEW_SYNSCROLLH" | "VIEW_SWITCHTO_OTHER_VIEW" => {
-                self.workspace.second.is_some() || self.workspace.mirror.is_some()
+            "EDIT_CUT" | "EDIT_COPY" => !self.input().read(cx).selected_range().is_empty(),
+            "EDIT_COLUMNMODE" => !doc.locked(),
+            "EDIT_PASTE" => !doc.locked(),
+            "VIEW_SYNSCROLLV" | "VIEW_SYNSCROLLH" | "VIEW_SWITCHTO_OTHER_VIEW" => self.workspace.second.is_some(),
+            "MACRO_RUNMULTIMACRODLG" => {
+                !self.recording && (!self.recorded.is_empty() || !self.settings.macros.is_empty())
             }
             "MACRO_STARTRECORDINGMACRO" => !self.recording,
             "MACRO_STOPRECORDINGMACRO" => self.recording,
@@ -53,18 +91,24 @@ impl Pad {
         }
     }
 
-    pub fn icon(&self, id: &str) -> impl IntoElement {
-        let theme = if self.dark { "dark" } else { "light" };
-        img(SharedString::from(format!("{theme}/{id}.png")))
-            .size(px(if self.settings.enabled("RADIO_BIGICON") || self.settings.enabled("RADIO_BIGICON2") {
-                24.
-            } else {
-                19.
-            }))
+    pub fn icon(&self, id: &str, enabled: bool, toolbar: bool, w: &Window) -> impl IntoElement {
+        let large = toolbar && (self.settings.enabled("RADIO_BIGICON") || self.settings.enabled("RADIO_BIGICON2"));
+        let size = if large {
+            24.
+        } else if self.settings.fluent() {
+            16.
+        } else {
+            19.
+        };
+        let (path, dimmed) =
+            crate::assets::fluent::path(&self.settings, self.dark, id, !enabled, size * w.scale_factor());
+        img(SharedString::from(path))
+            .size(px(size))
             .flex_shrink_0()
+            .when(toolbar && !enabled && !dimmed, |d| d.opacity(0.34))
     }
 
-    pub fn toolbar(&self, cx: &mut Context<Self>) -> impl IntoElement {
+    pub fn toolbar(&self, w: &Window, cx: &mut Context<Self>) -> impl IntoElement {
         let large = self.settings.enabled("RADIO_BIGICON") || self.settings.enabled("RADIO_BIGICON2");
         let mut row = div()
             .id("toolbar")
@@ -98,39 +142,50 @@ impl Pad {
                         d.hover(move |s| s.bg(hover))
                             .on_click(cx.listener(move |pad, _, w, cx| pad.dispatch(id, w, cx)))
                     })
-                    .when(!enabled, |d| d.opacity(0.34))
                     .tooltip(move |w, cx| Tooltip::new(label.clone()).build(w, cx))
-                    .child(self.icon(id)),
+                    .child(self.icon(id, enabled, true, w)),
             )
         }
         row
     }
 
+    pub fn status_metrics(&self, cx: &App) -> (String, String) {
+        use gpui_kit::component::input::RopeExt;
+        let doc = self.doc();
+        let state = doc.editor_in(self.workspace.right_active).read(cx);
+        let text = state.text();
+        let lines = text.lines_len();
+        let extra = doc.format.eol.len().saturating_sub(1);
+        let length = text.len() + lines.saturating_sub(1) * extra;
+        let size = format!("length: {}    lines: {}", grouped(length), grouped(lines));
+        let cursor = state.cursor();
+        let (row, column) = self.caret_coordinates(cx);
+        let range = state.selected_range();
+        let detail = if !doc.selection_summary.is_empty() && doc.selections.first() == Some(&range) {
+            doc.selection_summary.clone()
+        } else if range.is_empty() {
+            format!("Pos: {}", grouped(cursor + row * extra + 1))
+        } else {
+            let first = text.offset_to_point(range.start).row;
+            let last = text.offset_to_point(range.end).row;
+            let touched = last - first + usize::from(text.line_start_offset(last) != range.end);
+            let chars = text.slice(range).chars().count() + (last - first) * extra;
+            format!("Sel: {} | {}", grouped(chars), grouped(touched))
+        };
+        (size, format!("Ln: {}    Col: {}    {detail}", grouped(row + 1), grouped(column + 1)))
+    }
+
     pub fn status(&self, cx: &mut Context<Self>) -> impl IntoElement {
         let doc = self.doc();
-        let state = doc.input.read(cx);
-        let pos = state.cursor_position();
-        let text = state.text();
-        let count = gpui_kit::component::input::RopeExt::lines_len(text).saturating_sub(1);
-        let len = text.len() + count * (doc.format.eol.len() - 1);
-        let selection = state.selected_text().to_string();
+        let (size, position) = self.status_metrics(cx);
         let lang = if doc.language == "TEXT" {
             "Normal text file".into()
+        } else if let Some(name) = doc.language.strip_prefix("UDL:") {
+            format!("{name} file")
         } else {
             format!(
                 "{} file",
                 catalog::command(&format!("LANG_{}", doc.language)).map_or(&doc.language, |m| &m.label)
-            )
-        };
-        let position = if selection.is_empty() {
-            format!("Ln : {}    Col : {}    Pos : {}", pos.line + 1, pos.character + 1, state.cursor() + 1)
-        } else {
-            format!(
-                "Ln : {}    Col : {}    Sel : {} | {}",
-                pos.line + 1,
-                pos.character + 1,
-                selection.chars().count(),
-                selection.split('\n').count()
             )
         };
         let mut row = div()
@@ -143,16 +198,17 @@ impl Pad {
             .border_t_1()
             .border_color(self.edge());
         for (i, (label, width, cmd)) in [
-            (lang, 0., "LANGSTYLE_CONFIG_DLG"),
-            (format!("length : {len}    lines : {}", count + 1), 262., "VIEW_SUMMARY"),
-            (position, 305., "SEARCH_GOTOLINE"),
-            (doc.format.ending().into(), 132., ""),
-            (doc.format.label(), 142., ""),
-            (if self.workspace.overtype { "OVR" } else { "INS" }.into(), 65., "EDIT_OVERTYPE"),
+            (lang, 0., "Language"),
+            (size, 220., "VIEW_SUMMARY"),
+            (position, 260., "SEARCH_GOTOLINE"),
+            (doc.format.ending().into(), 128., "EOL Conversion"),
+            (doc.format.label(), 120., "Encoding"),
+            (if self.workspace.overtype { "OVR" } else { "INS" }.into(), 45., "EDIT_OVERTYPE"),
         ]
         .into_iter()
         .enumerate()
         {
+            let menu = matches!(cmd, "Language" | "EOL Conversion" | "Encoding");
             row = row.child(
                 div()
                     .id(("status", i))
@@ -165,11 +221,21 @@ impl Pad {
                     .on_mouse_down(
                         MouseButton::Left,
                         cx.listener(move |pad, e: &MouseDownEvent, w, cx| {
-                            if !cmd.is_empty() && e.click_count == if cmd == "EDIT_OVERTYPE" { 1 } else { 2 } {
+                            if menu && e.click_count == 2 {
+                                pad.status_menu(cmd, e.position, cx)
+                            } else if !menu && e.click_count == if cmd == "EDIT_OVERTYPE" { 1 } else { 2 } {
                                 pad.dispatch(cmd, w, cx)
                             }
                         }),
                     )
+                    .when(menu, |item| {
+                        item.on_mouse_down(
+                            MouseButton::Right,
+                            cx.listener(move |pad, e: &MouseDownEvent, _, cx| {
+                                pad.status_menu(cmd, e.position, cx)
+                            }),
+                        )
+                    })
                     .child(label),
             )
         }

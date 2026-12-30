@@ -1,5 +1,5 @@
 use crate::{
-    foundation::{catalog::Menu, platform},
+    foundation::{catalog::Menu, history::COMMANDS},
     state::Pad,
 };
 impl Pad {
@@ -8,27 +8,33 @@ impl Pad {
         let mut paths: Vec<_> = s
             .recent
             .iter()
-            .take(s.number("EDIT_MAXNBFILEVAL", 10).min(30))
+            .take(s.history_limit())
             .enumerate()
             .map(|(i, path)| {
-                let mut label = platform::display(path);
-                if s.enabled("RADIO_ONLYFILENAME") {
-                    label = path.file_name().unwrap_or_default().to_string_lossy().into_owned()
-                } else if s.enabled("RADIO_CUSTOMIZELENTH") {
-                    let limit = s.number("EDIT_CUSTOMIZELENGTHVAL", 80).clamp(1, 259);
-                    if label.chars().count() > limit {
-                        label =
-                            format!("…{}", label.chars().skip(label.chars().count() - limit).collect::<String>())
-                    }
-                }
-                Menu::command(format!("{}  {label}", i + 1), format!("recent:{i}"))
+                let label = s.recent_label(path);
+                let mut item = Menu::command(format!("{}: {label}", i + 1), format!("recent:{i}"));
+                item.mnemonic = char::from_digit(((i + 1) % 10) as u32, 10);
+                item
             })
             .collect();
         if paths.is_empty() {
             return;
         }
+        paths.push(Menu::default());
+        for (id, label) in COMMANDS {
+            let mut item = Menu::command(s.tr(label), id);
+            if id == "FILE_RESTORELASTCLOSEDFILE" {
+                item.keys.push("Ctrl+Shift+T".into());
+            }
+            paths.push(item);
+        }
         if s.enabled("CHECK_INSUBMENU") {
-            paths = vec![Menu { label: "Recent Files".into(), items: paths, ..Default::default() }]
+            paths = vec![Menu {
+                label: s.tr("Recent Files").into(),
+                mnemonic: Some('r'),
+                items: paths,
+                ..Default::default()
+            }]
         }
         paths.push(Menu::default());
         let at = items.len().saturating_sub(1);
@@ -49,6 +55,13 @@ impl Pad {
             }
             list.push(item)
         }
+        list.extend(
+            self.workspace
+                .languages
+                .languages
+                .iter()
+                .map(|lang| Menu::command(lang.name.clone(), format!("LANG_UDL:{}", lang.name))),
+        );
         *items = list;
     }
 }

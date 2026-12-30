@@ -1,4 +1,5 @@
 mod adjustments;
+mod button;
 mod controls;
 mod lists;
 use super::*;
@@ -73,11 +74,21 @@ impl Pad {
         for (index, c) in page.items.iter().enumerate() {
             if self.visible_control(&c.id) {
                 panel = panel.child(self.control(index, c, cx));
+                if c.id == "RADIO_CUSTOMCOLOR" {
+                    panel = panel.child(place(369., 105., 17., 16.).child(self.tone_picker("toolbar", cx)));
+                }
                 if c.id.starts_with("CUSTOMIZED_COLOR") {
                     let [x, y, _, _] = c.rect;
                     panel = panel.child(place(x - 21., y - 4., 17., 16.).child(self.tone_picker(&c.id, cx)))
                 }
             }
+        }
+        if f.page == 10 && !f.associations.error.is_empty() {
+            panel = panel.child(
+                place(70., 164., 310., 38.)
+                    .text_color(self.color(0xad2516, 0xffaa88))
+                    .child(f.associations.error.clone()),
+            );
         }
         if style {
             panel = panel.child(self.swatches(cx));
@@ -176,15 +187,26 @@ impl Pad {
             .child(frame)
     }
     fn visible_control(&self, id: &str) -> bool {
+        if matches!(id, "CHECK_DEFAULTTABVALUE" | "GR_TABVALUE_STATIC") {
+            return self.workspace.form.indent_index > 0;
+        }
         if id == "STATIC_BLABLA2NDLINE" {
             return self.settings.enabled("SEVERALLINEMODEON_CHECK");
         }
         let form = &self.workspace.form;
         if self.dialog != "style" {
-            return !matches!(id, "CUSTOMEXT_EDIT" | "CHECK_WORDWRAPBYDEFAULT");
+            return match id {
+                "CUSTOMEXT_EDIT" => form.associations.custom(),
+                "REGEXT_LANGEXT_LIST" => !form.associations.custom(),
+                "CHECK_WORDWRAPBYDEFAULT" => false,
+                _ => true,
+            };
         }
         let global = form.language == GLOBAL;
-        if id.contains("KEYWORDS") || id == "PLUSSYMBOL_STATIC" || id == "GLOBAL_GOTOSETTINGS_LINK" {
+        if id.contains("KEYWORDS") || id == "PLUSSYMBOL_STATIC" {
+            return self.keyword_class().is_some();
+        }
+        if id == "GLOBAL_GOTOSETTINGS_LINK" {
             return false;
         }
         if id.starts_with("GLOBAL_") {

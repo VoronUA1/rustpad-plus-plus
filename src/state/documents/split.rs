@@ -1,49 +1,123 @@
 use super::*;
 impl Pad {
-    pub fn clone_view(&mut self, w: &mut Window, cx: &mut Context<Self>) {
-        self.workspace.second = None;
-        if self.workspace.mirror.take().is_some() {
-            return;
+    pub fn resize_split(&mut self, value: usize, cx: &mut Context<Self>) {
+        let percent = value.clamp(1, 99);
+        if self.settings.number("split_percent", 50) != percent {
+            self.settings.values.insert("split_percent".into(), percent.to_string());
+            cx.notify();
         }
-        let doc = self.doc();
-        let id = doc.id;
-        let s = &self.settings;
-        let value = doc.input.read(cx).value();
-        let mirror = cx.new(|cx| {
-            EditorState::new(w, cx)
-                .language(catalog::syntax(&doc.language))
-                .auto_close(false)
-                .scroll_beyond_last_line(s.enabled("CHECK_SCROLLBEYONDLASTLINE").then_some(20))
-                .line_number(s.numbers)
-                .folding(true)
-                .indent_guides(s.indent)
-                .soft_wrap(s.wrap)
-                .show_whitespaces(self.workspace.symbols)
-                .tab_size(TabSize { tab_size: s.tabs, hard_tabs: s.hard_tabs })
-                .searchable(false)
-                .default_value(value)
-        });
-        cx.subscribe_in(&mirror, w, move |pad, source, event: &InputEvent, w, cx| {
-            if matches!(event, InputEvent::Change) {
-                pad.mirror_change(id, source, w, cx)
-            }
-            if matches!(event, InputEvent::Focus)
-                && let Some(idx) = pad.docs.iter().position(|d| d.id == id)
-            {
-                pad.active = idx;
-                pad.remember_tab()
-            }
-            cx.notify()
-        })
-        .detach();
-        cx.observe(&mirror, |pad, source, cx| {
-            pad.sync_scroll(&source, cx);
-            cx.notify()
-        })
-        .detach();
-        self.workspace.mirror = Some((id, mirror));
+    }
+    pub fn rotate_split(&mut self, clockwise: bool, cx: &mut Context<Self>) {
+        let rotation = (self.settings.number("split_rotation", 0) % 4 + if clockwise { 1 } else { 3 }) % 4;
+        self.settings.values.insert("split_rotation".into(), rotation.to_string());
+        cx.notify();
     }
 
+    pub(super) fn make_editor(
+        &self,
+        language: &str,
+        saved: SharedString,
+        w: &mut Window,
+        cx: &mut Context<Self>,
+    ) -> Entity<EditorState> {
+        let s = &self.settings;
+        let large = s.large(saved.len());
+        cx.new(|cx| {
+            EditorState::new(w, cx)
+                .language(if large { "plain".into() } else { catalog::syntax(language) })
+                .line_number(false)
+                .show_whitespaces(s.enabled("VIEW_TAB_SPACE"))
+                .folding(!large && !s.enabled("RADIO_FOLDMARGENONE"))
+                .indent_guides(s.indent)
+                .smart_indent(!s.enabled("RADIO_AUTOINDENT_NONE") && !s.enabled("RADIO_AUTOINDENT_BASIC"))
+                .auto_close(false)
+                .scroll_beyond_last_line(s.enabled("CHECK_SCROLLBEYONDLASTLINE").then_some(20))
+                .soft_wrap(s.wrap && !(large && s.enabled("CHECK_PERFORMANCE_DEACTIVATEWORDWRAP")))
+                .gutter_decorations_width(px(0.))
+                .tab_size(s.tab_size(language))
+                .searchable(false)
+                .default_value(saved)
+        })
+    }
+    pub(super) fn attach_editor(
+        &self,
+        id: usize,
+        input: &Entity<EditorState>,
+        w: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        cx.subscribe_in(input, w, move |this, editor, event: &InputEvent, w, cx| {
+            if let Some(idx) = this.docs.iter().position(|d| d.id == id) {
+                if matches!(event, InputEvent::Change) {
+                    this.mirror_change(id, editor, w, cx);
+                    this.update_draft_name(idx, cx);
+                    this.smart.revision += 1;
+                    this.recovery.changed = true;
+                    let doc = &mut this.docs[idx];
+                    let state = editor.read(cx);
+                    if doc.selection_snapshot.as_ref().is_some_and(|snapshot| snapshot != state.text()) {
+                        doc.forget_selections();
+                    }
+                    doc.dirty = state.value() != doc.saved;
+                    if this.active == idx && this.input() == *editor {
+                        this.autocomplete(w, cx)
+                    }
+                }
+                if matches!(event, InputEvent::Focus) && editor.read(cx).focus_handle(cx).is_focused(w) {
+                    let d = &this.docs[idx];
+                    let right = if d.input == *editor { d.right } else { !d.right };
+                    if this.active != idx || this.workspace.right_active != right {
+                        this.activate_view(idx, right)
+                    }
+                }
+                cx.notify();
+            }
+        })
+        .detach();
+        cx.observe(input, move |pad, editor, cx| {
+            if let Some(doc) = pad.docs.iter_mut().find(|d| d.id == id)
+                && doc.selections.first().is_some_and(|r| *r != editor.read(cx).selected_range())
+            {
+                doc.forget_selections();
+            }
+            cx.notify()
+        })
+        .detach();
+    }
+    pub(super) fn create_mirror(&mut self, idx: usize, w: &mut Window, cx: &mut Context<Self>) {
+        let d = &self.docs[idx];
+        let source = d.input.read(cx);
+        let selection = source.selected_range();
+        let offset = source.scroll_offset();
+        let input = self.make_editor(&d.language, source.value(), w, cx);
+        self.attach_editor(d.id, &input, w, cx);
+        let (smart, decorations, incremental, marks, bookmarks) = input.update(cx, |i, cx| {
+            i.set_selected_range(selection, cx);
+            i.set_scroll_offset(offset, cx);
+            (
+                i.create_decorations_collection(vec![], cx),
+                links::Decorations::new(i, cx),
+                i.create_decorations_collection(vec![], cx),
+                (0..6).map(|_| i.create_decorations_collection(vec![], cx)).collect(),
+                i.create_gutter_decorations_collection(vec![], cx),
+            )
+        });
+        self.serial += 1;
+        self.docs[idx].mirror =
+            Some(Mirror { id: self.serial, input, smart, decorations, incremental, marks, bookmarks });
+        for (index, collection) in self.docs[idx].marks.iter().enumerate() {
+            self.mark(index, collection.get_ranges(cx), cx);
+        }
+        let doc = &self.docs[idx];
+        let value = doc.input.read(cx).value();
+        let rows = doc
+            .bookmarks
+            .get_ranges(cx)
+            .into_iter()
+            .map(|r| crate::editor::lines::number(&value, r.start))
+            .collect();
+        self.set_bookmarks(rows, &value, cx);
+    }
     pub fn mirror_change(
         &mut self,
         id: usize,
@@ -51,58 +125,49 @@ impl Pad {
         w: &mut Window,
         cx: &mut Context<Self>,
     ) {
-        let Some((doc, mirror)) = &self.workspace.mirror else { return };
-        if *doc != id {
+        let Some(document) = self.docs.iter_mut().find(|d| d.id == id) else { return };
+        let Some(mirror) = document.mirror.as_ref().map(|m| &m.input) else { return };
+        if source != mirror && source != &document.input {
             return;
         }
-        let Some(document) = self.docs.iter_mut().find(|d| d.id == id) else { return };
         let target = if source == mirror { &document.input } else { mirror };
         let value = source.read(cx).value();
-        if value != target.read(cx).value() {
+        let old = target.read(cx).value();
+        if value != old {
             self.recovery.changed = true;
             document.dirty = document.saved != value;
             target.update(cx, |input, cx| {
-                let pos = input.cursor().min(value.len());
-                let at = value.floor_char_boundary(pos);
+                let prefix = old.bytes().zip(value.bytes()).take_while(|(a, b)| a == b).count();
+                let start = old.floor_char_boundary(prefix);
+                let suffix = old[start..]
+                    .bytes()
+                    .rev()
+                    .zip(value[start..].bytes().rev())
+                    .take_while(|(a, b)| a == b)
+                    .count();
+                let end = old.ceil_char_boundary(old.len() - suffix);
+                let next = value.len() - (old.len() - end);
+                let shift = |pos: usize| {
+                    if pos <= start {
+                        pos
+                    } else if pos >= end {
+                        next + (pos - end)
+                    } else {
+                        next
+                    }
+                };
+                let selection = input.selected_range();
+                let reversed = input.cursor() == selection.start;
                 let offset = input.scroll_offset();
-                input.set_value(value, w, cx);
-                input.set_selected_range(at..at, cx);
+                input.set_selected_range(start..end, cx);
+                input.replace(value[start..next].to_owned(), w, cx);
+                input.set_selected_range_with_direction(
+                    shift(selection.start)..shift(selection.end),
+                    reversed,
+                    cx,
+                );
                 input.set_scroll_offset(offset, cx)
             })
-        }
-    }
-    pub fn sync_scroll(&mut self, source: &Entity<EditorState>, cx: &mut Context<Self>) {
-        let ws = &self.workspace;
-        if !(ws.sync_h || ws.sync_v) {
-            return;
-        }
-        let Some(other) = ws
-            .mirror
-            .as_ref()
-            .map(|(_, e)| e.clone())
-            .or_else(|| self.docs.iter().find(|d| Some(d.id) == ws.second).map(|d| d.input.clone()))
-        else {
-            return;
-        };
-        let first = self.input();
-        if source != &first && source != &other {
-            return;
-        }
-        let offset = source.read(cx).scroll_offset();
-        if ws.last_scroll == offset {
-            return;
-        }
-        let target = if source == &first { other } else { first };
-        let mut point = target.read(cx).scroll_offset();
-        if ws.sync_h {
-            point.x = offset.x
-        }
-        if ws.sync_v {
-            point.y = offset.y
-        }
-        self.workspace.last_scroll = offset;
-        if point != target.read(cx).scroll_offset() {
-            target.update(cx, |input, cx| input.set_scroll_offset(point, cx))
         }
     }
 }

@@ -1,10 +1,16 @@
 use super::*;
+use crate::assets::fluent::{COLORS, MODES};
 
 const GROUPS: &[&[&str]] = &[
+    COLORS,
+    MODES,
+    &["RADIO_ROUNDCORNER_CRLF", "RADIO_PLAINTEXT_CRLF"],
+    &["RADIO_NPC_ABBREVIATION", "RADIO_NPC_CODEPOINT"],
+    &["NOCLOUD_RADIO", "WITHCLOUD_RADIO"],
     &["MONOINST_RADIO", "MULTIINST_RADIO", "SESSIONININST_RADIO"],
     &["RADIO_NOBG", "RADIO_WYSIWYG", "RADIO_INVERT", "RADIO_BW"],
     &["RADIO_STANDARD", "RADIO_SMALLICON", "RADIO_BIGICON", "RADIO_SMALLICON2", "RADIO_BIGICON2"],
-    &["RADIO_CLM_HILITE", "RADIO_CLM_NONE"],
+    &["RADIO_CLM_HILITE", "RADIO_CLM_NONE", "RADIO_CLM_FRAME"],
     &[
         "RADIO_DARKMODE_BLACK",
         "RADIO_DARKMODE_RED",
@@ -15,9 +21,10 @@ const GROUPS: &[&[&str]] = &[
         "RADIO_DARKMODE_OLIVE",
         "RADIO_DARKMODE_CUSTOMIZED",
     ],
-    &["RADIO_BOX", "RADIO_FOLDMARGENONE"],
+    &["RADIO_BOX", "RADIO_SIMPLE", "RADIO_ARROW", "RADIO_CIRCLE", "RADIO_FOLDMARGENONE"],
+    &["RADIO_DYNAMIC", "RADIO_CONSTANT"],
     &["RADIO_F_WIN", "RADIO_F_UNIX", "RADIO_F_MAC"],
-    &["RADIO_UTF8_NO_BOM", "RADIO_ANSI", "RADIO_UTF8", "RADIO_UTF16BIG", "RADIO_UTF16SMALL"],
+    &["RADIO_UTF8_NO_BOM", "RADIO_ANSI", "RADIO_UTF8", "RADIO_UTF16BIG", "RADIO_UTF16SMALL", "RADIO_OTHERCP"],
     &["RADIO_FULLFILENAMEPATH", "RADIO_ONLYFILENAME", "RADIO_CUSTOMIZELENTH"],
     &["RADIO_AUTOINDENT_ADVANCED", "RADIO_AUTOINDENT_NONE", "RADIO_AUTOINDENT_BASIC"],
     &["OPENSAVEDIR_FOLLOWCURRENT_RADIO", "OPENSAVEDIR_REMEMBERLAST_RADIO", "OPENSAVEDIR_ALWAYSON_RADIO"],
@@ -38,8 +45,12 @@ fn group(id: &str) -> Option<&'static [&'static str]> {
 
 impl Pad {
     pub fn option_checked(&self, id: &str) -> bool {
+        if let Some((_, font, bit)) = self.word_font(id) {
+            return font & bit != 0;
+        }
         let s = &self.settings;
         match id {
+            "CHECK_OPENANSIASUTF8" => self.option_checked("RADIO_UTF8_NO_BOM") && s.enabled(id),
             "CHECK_HIDE" => !s.toolbar,
             "CHECK_HIDESTATUSBAR" => !s.status,
             "CHECK_LINENUMBERMARGE" => s.numbers,
@@ -51,25 +62,15 @@ impl Pad {
             "RADIO_DARKMODE_LIGHTMODE" => s.theme == Appearance::Light,
             "RADIO_DARKMODE_DARKMODE" => s.theme == Appearance::Dark,
             "RADIO_DARKMODE_FOLLOWWINDOWS" => s.theme == Appearance::System,
-            "RADIO_USINGTAB" => s.hard_tabs,
-            "RADIO_REPLACEBYSPACE" => !s.hard_tabs,
+            "RADIO_USINGTAB" => self.chosen_indent().tabs.hard_tabs,
+            "RADIO_REPLACEBYSPACE" => !self.chosen_indent().tabs.hard_tabs,
+            "CHECK_DEFAULTTABVALUE" => self.chosen_indent().inherited,
+            "CHECK_BACKSPACEUNINDENT" => self.chosen_indent().unindent,
             "CHECK_WORDWRAPBYDEFAULT" => s.wrap,
-            "RADIO_PARTIAL"
-            | "RADIO_DEFAULTCOLOR"
-            | "RADIO_LWALIGN"
-            | "RADIO_ROUNDCORNER_CRLF"
-            | "RADIO_NPC_ABBREVIATION"
-            | "RADIO_DYNAMIC"
-            | "NOCLOUD_RADIO"
+            "RADIO_LWALIGN"
             | "CHECK_MULTISELECTION"
             | "CHECK_COLUMN2MULTIEDITING"
-            | "CHECK_NPC_NOINPUTC0"
-            | "CHECK_OPENANSIASUTF8"
             | "CHECK_BACKSLASHISESCAPECHARACTERFORSQL"
-            | "CHECK_ENABLTAGSMATCHHILITE"
-            | "CHECK_ENABLTAGATTRHILITE"
-            | "FUNC_CHECK"
-            | "CHECK_CLICKABLELINK_ENABLE"
             | "CHECK_DETECTENCODING" => true,
             _ if group(id).is_some_and(|g| g[0] == id) => {
                 !group(id).is_some_and(|g| g[1..].iter().any(|v| s.enabled(v)))
@@ -80,6 +81,46 @@ impl Pad {
     pub fn option_active(&self, id: &str) -> bool {
         let s = &self.settings;
         match id {
+            "CHECK_OPENANSIASUTF8" => self.option_checked("RADIO_UTF8_NO_BOM"),
+            "RADIO_DYNAMIC" | "RADIO_CONSTANT" => s.numbers,
+            "CHECK_BOOKMARKMARGE" => true,
+            "CHECK_EDGEBGMODE" => s.edge_columns().count() == 1,
+            "CHECK_DEFAULTTABVALUE" => self.workspace.form.indent_index > 0,
+            "EDIT_TABSIZEVAL" | "RADIO_USINGTAB" | "RADIO_REPLACEBYSPACE" | "CHECK_BACKSPACEUNINDENT" => {
+                !self.chosen_indent().inherited
+            }
+            "AUTOC_FUNCRADIO"
+            | "AUTOC_BOTHRADIO"
+            | "AUTOC_WORDRADIO"
+            | "AUTOC_BRIEF_CHECK"
+            | "AUTOC_USETAB"
+            | "AUTOC_USEENTER"
+            | "AUTOC_IGNORENUMBERS" => s.enabled("AUTOC_ENABLECHECK"),
+            "CHECK_UPDATESILENTLY" | "CHECK_UPDATEGOTOEOF" => {
+                self.control_value("COMBO_FILEUPDATECHOICE") != "Disable"
+            }
+            "CHECK_SMARTHILITECASESENSITIVE" | "CHECK_SMARTHILITEWHOLEWORDONLY" => {
+                s.enabled("CHECK_ENABLSMARTHILITE") && !s.enabled("CHECK_SMARTHILITEUSEFINDSETTINGS")
+            }
+            "CHECK_SMARTHILITEANOTHERRVIEW" | "CHECK_SMARTHILITEUSEFINDSETTINGS" => {
+                s.enabled("CHECK_ENABLSMARTHILITE")
+            }
+            "CLOUDPATH_EDIT" | "CLOUDPATH_BROWSE_BUTTON" => s.enabled("WITHCLOUD_RADIO"),
+            "CHECK_CLICKABLELINK_ENABLE" => true,
+            "CHECK_CLICKABLELINK_NOUNDERLINE" | "CHECK_CLICKABLELINK_FULLBOXMODE" | "URISCHEMES_EDIT" => {
+                s.enabled("CHECK_CLICKABLELINK_ENABLE")
+            }
+            _ if COLORS.contains(&id) || MODES.contains(&id) => s.fluent(),
+            "CHECK_WITHCUSTOMCOLOR_CRLF"
+            | "CHECK_NPC_COLOR"
+            | "CHECK_NPC_INCLUDECCUNIEOL"
+            | "CHECK_NPC_NOINPUTC0" => true,
+            "CHECK_ENABLTAGSMATCHHILITE" => true,
+            "CHECK_ENABLTAGATTRHILITE" | "CHECK_HIGHLITENONEHTMLZONE" => s.enabled("CHECK_ENABLTAGSMATCHHILITE"),
+            "CHECK_PERFORMANCE_ALLOWBRACEMATCH"
+            | "CHECK_PERFORMANCE_ALLOWCLICKABLELINK"
+            | "CHECK_PERFORMANCE_ALLOWSMARTHILITE" => s.enabled("CHECK_PERFORMANCE_ENABLE"),
+            "CHECK_ENABLSMARTHILITE" => true,
             "CHECK_STYLEMRU" => s.enabled("CHECK_ENABLEDOCSWITCHER"),
             "BACKUPDIR_RESTORESESSION_CHECK" | "CHECK_KEEPABSENTFILESINSESSION" => s.restore,
             "BACKUPDIR_RESTORESESSION_EDIT" => s.restore && s.snapshot,
@@ -114,6 +155,8 @@ impl Pad {
             | "CHECK_HIDERIGHTSHORTCUTSOFMENUBAR"
             | "CHECK_TAB_HIDE"
             | "CHECK_TAB_MULTILINE"
+            | "CHECK_TAB_VERTICAL"
+            | "CHECK_TAB_ALTICONS"
             | "CHECK_DBCLICK2CLOSE"
             | "CHECK_TAB_LAST_EXIT"
             | "CHECK_REDUCE"
@@ -132,28 +175,36 @@ impl Pad {
             | "RADIO_DARKMODE_LIGHTMODE"
             | "RADIO_DARKMODE_DARKMODE"
             | "RADIO_DARKMODE_FOLLOWWINDOWS"
-            | "RADIO_USINGTAB"
-            | "RADIO_REPLACEBYSPACE"
             | "CHECK_WORDWRAPBYDEFAULT"
             | "CHECK_ADDNEWDOCONSTARTUP"
             | "CHECK_USECONTENTASTABNAME"
             | "OPENSAVEDIR_CHECK_DROPFOLDEROPENFILES"
+            | "CHECK_DONTCHECKHISTORY"
             | "CHECK_INSUBMENU"
             | "CHECK_LANGMENUCOMPACT"
             | "CHECK_FILL_FIND_FIELD_WITH_SELECTED"
             | "CHECK_FILL_DIR_FIELD_FROM_ACTIVE_DOC"
             | "CHECK_FILL_FIND_FIELD_SELECT_CARET"
+            | "CHECK_MONOSPACEDFONT_FINDDLG"
+            | "CHECK_FIF_IGNOREOPENEDFILES"
+            | "CHECK_FINDDLG_ALWAYS_VISIBLE"
             | "CHECK_SHOWONCEPERFOUNDLINE"
+            | "CHECK_MARKALLCASESENSITIVE"
+            | "CHECK_MARKALLWHOLEWORDONLY"
+            | "CHECK_CHANGHISTORYMARGIN"
+            | "CHECK_CHANGHISTORYINDICATOR"
+            | "CHECK_FOLDINGTOGGLE"
+            | "CHECK_PERFORMANCE_SUPPRESS2GBWARNING"
             | "CHECK_PERFORMANCE_ENABLE"
             | "CHECK_PERFORMANCE_DEACTIVATEWORDWRAP"
             | "CHECK_PERFORMANCE_ALLOWAUTOCOMPLETION"
+            | "CHECK_SAVEALLCONFIRM"
             | "CHECK_SHORTTITLE"
             | "CHECK_ENABLEDOCSWITCHER"
             | "CHECK_LOCK"
+            | "FUNC_CHECK"
             | "AUTOC_ENABLECHECK"
-            | "AUTOC_USETAB"
-            | "AUTOC_USEENTER"
-            | "AUTOC_IGNORENUMBERS"
+            | "AUTOCTAG_CHECK"
             | "AUTOCPARENTHESES_CHECK"
             | "AUTOCBRACKET_CHECK"
             | "AUTOCCURLYBRACKET_CHECK"
@@ -175,6 +226,11 @@ impl Pad {
         }
     }
     pub fn toggle_option(&mut self, id: &str, w: &mut Window, cx: &mut Context<Self>) {
+        if let Some((key, font, bit)) = self.word_font(id) {
+            self.settings.values.insert(key, (font ^ bit).to_string());
+            cx.notify();
+            return;
+        }
         let on = !self.option_checked(id);
         let s = &mut self.settings;
         match id {
@@ -189,12 +245,16 @@ impl Pad {
             "RADIO_DARKMODE_LIGHTMODE" => s.theme = Appearance::Light,
             "RADIO_DARKMODE_DARKMODE" => s.theme = Appearance::Dark,
             "RADIO_DARKMODE_FOLLOWWINDOWS" => s.theme = Appearance::System,
-            "RADIO_USINGTAB" => s.hard_tabs = true,
-            "RADIO_REPLACEBYSPACE" => s.hard_tabs = false,
+            "CHECK_DEFAULTTABVALUE" | "RADIO_USINGTAB" | "RADIO_REPLACEBYSPACE" | "CHECK_BACKSPACEUNINDENT" => {
+                return self.toggle_indent(id, w, cx);
+            }
             "CHECK_WORDWRAPBYDEFAULT" => s.wrap = on,
             _ if let Some(g) = group(id) => {
                 for key in g {
                     s.options.insert((*key).into(), *key == id);
+                }
+                if g[0] == "RADIO_UTF8_NO_BOM" && id != g[0] {
+                    s.options.insert("CHECK_OPENANSIASUTF8".into(), false);
                 }
                 if id.starts_with("SEARCHENGINE_") {
                     s.search_url = match id {

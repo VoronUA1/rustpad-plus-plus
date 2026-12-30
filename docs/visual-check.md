@@ -1,6 +1,6 @@
 # Windows dialog comparison
 
-The 24 preference pages and three Style Configurator views have a mean structural similarity score of **0.9154**. 22 of the 27 scores reach 0.90. A score of 1 represents identical luminance after scaling. Text antialiasing, control state and the length of the backup path affect the result.
+The 24 preference pages and three Style Configurator views have a mean structural similarity score of **0.9163**. 22 of the 27 scores reach 0.90. A score of 1 represents identical luminance after scaling. Text antialiasing, control state and the length of the backup path affect the result.
 
 These measurements cover dialog interiors and their title bars. They exclude the desktop, the surrounding editor and all other windows. They do not measure feature coverage or color fidelity.
 
@@ -29,29 +29,29 @@ The script crops each pair to the dialog bounds and applies bicubic scaling to 1
 | Reference | Dialog | Capture | SSIM |
 | ---: | --- | --- | ---: |
 | 206 | General | `page-0.png` | 0.9423 |
-| 207 | Toolbar | `page-1.png` | 0.9425 |
-| 208 | Tab Bar | `page-2.png` | 0.9288 |
-| 209 | Editing 1 | `page-3.png` | 0.9051 |
-| 210 | Editing 2 | `page-4.png` | 0.9052 |
+| 207 | Toolbar | `page-1.png` | 0.9401 |
+| 208 | Tab Bar | `page-2.png` | 0.9292 |
+| 209 | Editing 1 | `page-3.png` | 0.9063 |
+| 210 | Editing 2 | `page-4.png` | 0.9080 |
 | 211 | Dark Mode | `page-5.png` | 0.9223 |
 | 212 | Margins/Border/Edge | `page-6.png` | 0.9135 |
-| 213 | New Document | `page-7.png` | 0.9144 |
+| 213 | New Document | `page-7.png` | 0.9146 |
 | 214 | Default Directory | `page-8.png` | 0.9449 |
-| 215 | Recent Files History | `page-9.png` | 0.9367 |
-| 216 | File Association | `page-10.png` | 0.9335 |
+| 215 | Recent Files History | `page-9.png` | 0.9377 |
+| 216 | File Association | `page-10.png` | 0.9306 |
 | 217 | Language | `page-11.png` | 0.9376 |
-| 218 | Indentation | `page-12.png` | 0.9188 |
-| 219 | Highlighting | `page-13.png` | 0.9213 |
+| 218 | Indentation | `page-12.png` | 0.9271 |
+| 219 | Highlighting | `page-13.png` | 0.9266 |
 | 220 | Print | `page-14.png` | 0.8898 |
-| 221 | Searching | `page-15.png` | 0.9143 |
+| 221 | Searching | `page-15.png` | 0.9170 |
 | 222 | Backup | `page-16.png` | 0.9259 |
-| 223 | Auto-Completion | `page-17.png` | 0.9179 |
+| 223 | Auto-Completion | `page-17.png` | 0.9195 |
 | 224 | Multi-Instance & Date | `page-18.png` | 0.8759 |
 | 225 | Delimiter | `page-19.png` | 0.9185 |
-| 226 | Performance | `page-20.png` | 0.9325 |
-| 227 | Cloud & Link | `page-21.png` | 0.9102 |
+| 226 | Performance | `page-20.png` | 0.9336 |
+| 227 | Cloud & Link | `page-21.png` | 0.9133 |
 | 228 | Search Engine | `page-22.png` | 0.9399 |
-| 229 | MISC. | `page-23.png` | 0.9022 |
+| 229 | MISC. | `page-23.png` | 0.9045 |
 | 230 | Global override | `style.png` | 0.8803 |
 | 231 | Bespin default style | `bespin.png` | 0.8775 |
 | 232 | Language list | `languages.png` | 0.8636 |

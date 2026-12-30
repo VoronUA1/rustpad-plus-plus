@@ -51,15 +51,15 @@ fn session_links_preserve_external_changes_and_unknown_metadata() {
     assert!(loaded.writable);
     let enriched = body.replace("<File filename", r#"<File lang="Rust" filename"#);
     fs::write(&session, &enriched).unwrap();
-    assert!(loaded.update(&[], 0).is_err());
+    assert!(loaded.update(&[], &Default::default()).is_err());
     let protected = SessionFile::load(&session).unwrap();
     assert!(!protected.writable);
-    protected.update(&[], 0).unwrap();
+    protected.update(&[], &Default::default()).unwrap();
     assert_eq!(fs::read_to_string(&session).unwrap(), enriched);
     fs::write(&session, "[\"source.rs\"]").unwrap();
     let list = SessionFile::load(&session).unwrap();
     assert_eq!(list.paths, loaded.paths);
-    list.update(&[], 0).unwrap();
+    list.update(&[], &Default::default()).unwrap();
     assert_eq!(fs::read_to_string(&session).unwrap(), "[]");
 }
 
@@ -123,4 +123,52 @@ fn linked_session_restores_active_file_and_saves_updated_tabs(cx: &mut TestAppCo
     assert_eq!(saved.paths.len(), 1);
     assert!(saved.paths[0].ends_with(Path::new("second.rs")));
     assert_eq!(saved.active, Some(saved.paths[0].clone()));
+}
+
+#[gpui_kit::test]
+fn xml_sessions_preserve_both_views_and_crlf_selection_direction(cx: &mut TestAppContext) {
+    let settings = init(cx);
+    let root = tempfile::tempdir().unwrap();
+    let file = root.path().join("session.xml");
+    fs::write(root.path().join("shared.txt"), "a\r\nπβ\r\nend").unwrap();
+    fs::write(root.path().join("other.rs"), "fn main() {}").unwrap();
+    let original = r#"<RustpadPlus><Session activeView="1">
+    <mainView activeIndex="1">
+    <File filename="shared.txt" startPos="0" endPos="1" lang="Rust" tabColourId="3" tabPinned="yes"><Mark line="1"/></File>
+    <File filename="other.rs" userReadOnly="yes"/>
+    </mainView>
+    <subView activeIndex="0">
+    <File filename="shared.txt" startPos="7" endPos="3" lang="Rust" tabColourId="3" tabPinned="yes"><Mark line="1"/></File>
+    </subView></Session></RustpadPlus>"#;
+    fs::write(&file, original).unwrap();
+    let flags = Arguments::parse(["-openSession".into(), file.clone().into_os_string()]).unwrap();
+    assert_eq!(flags.paths.len(), 2);
+    let (pad, cx) = cx.add_window_view(|w, cx| Pad::new(settings, vec![], w, cx));
+    pad.update_in(cx, |pad, w, cx| pad.open_arguments(flags.paths, flags.docs, w, cx));
+    cx.run_until_parked();
+    let layout = pad.update_in(cx, |pad, _, cx| {
+        assert!(pad.workspace.right_active);
+        assert_eq!(pad.docs.len(), 2);
+        assert_eq!(pad.visible_doc(false).unwrap().name, "other.rs");
+        assert!(pad.visible_doc(false).unwrap().readonly);
+        assert_eq!(pad.doc().language, "RUST");
+        assert_eq!(pad.doc().color, 4);
+        assert!(pad.doc().pinned);
+        assert_eq!(pad.input().read(cx).selected_range(), 2..6);
+        assert_eq!(pad.input().read(cx).cursor(), 2);
+        assert_eq!(pad.doc().input.read(cx).selected_range(), 0..1);
+        pad.session_layout(cx)
+    });
+    assert_eq!(layout.views[1][0].marks, [1]);
+    assert_eq!(layout.views[1][0].anchor, 7);
+    assert_eq!(layout.views[1][0].cursor, 3);
+    assert_eq!(layout.selected, [1, 0]);
+    assert!(layout.right);
+    let output = root.path().join("saved.xml");
+    fs::write(&output, layout.xml()).unwrap();
+    let saved = SessionFile::load(&output).unwrap();
+    assert!(saved.writable);
+    assert_eq!(saved.paths.len(), 2);
+    assert_eq!(saved.layout.as_ref().unwrap().xml(), layout.xml());
+    assert_eq!(fs::read_to_string(file).unwrap(), original);
 }

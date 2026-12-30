@@ -66,6 +66,22 @@ fn style_preview_and_backup_options(cx: &mut TestAppContext) {
         || serde_json::from_slice::<Settings>(&fs::read(dir.path().join("preferences.json")).unwrap()).unwrap();
     assert_eq!(read().preset, "Bespin");
     pad.update_in(cx, |pad, w, cx| pad.dispatch("SETTING_PREFERENCE", w, cx));
+    pad.update_in(cx, |pad, w, cx| {
+        use std::time::Duration;
+        assert_eq!(pad.caret_blink().interval(), Some(Duration::from_millis(600)));
+        pad.set_slider("CARETBLINKRATE_SLIDER", 1, cx);
+        assert_eq!(pad.caret_blink().interval(), Some(Duration::from_millis(50)));
+        pad.set_slider("CARETBLINKRATE_SLIDER", 50, cx);
+        assert!(pad.caret_blink().is_steady());
+        pad.set_slider("CARETBLINKRATE_SLIDER", 12, cx);
+        assert!(pad.option_checked("RADIO_CLM_HILITE"));
+        pad.toggle_option("RADIO_CLM_FRAME", w, cx);
+        assert!(pad.option_checked("RADIO_CLM_FRAME"));
+        assert!(!pad.option_checked("RADIO_CLM_HILITE"));
+        pad.toggle_option("RADIO_CLM_NONE", w, cx);
+        assert!(!pad.option_checked("RADIO_CLM_FRAME"));
+        pad.toggle_option("RADIO_CLM_HILITE", w, cx);
+    });
     for i in 0..24 {
         pad.update_in(cx, |pad, w, cx| pad.show_page(i, w, cx));
         cx.run_until_parked()
@@ -180,5 +196,60 @@ fn page_keys_preview_and_cancel_without_editing_document(cx: &mut TestAppContext
         assert!(pad.dialog.is_empty());
         assert!(!pad.settings.enabled("DATETIMEFORMAT_REVERSEORDER_CHECK"));
         assert!(pad.input().read(cx).value().is_empty());
+    });
+}
+
+#[gpui_kit::test]
+fn new_document_code_pages(cx: &mut TestAppContext) {
+    init(cx);
+    let (pad, cx) =
+        cx.add_window_view(|w, cx| Pad::new(Settings { updates: false, ..Default::default() }, vec![], w, cx));
+    pad.update_in(cx, |pad, w, cx| {
+        pad.open_form(false, w, cx);
+        pad.show_page(7, w, cx);
+        let choices = pad.choices("COMBO_OTHERCP", cx);
+        assert_eq!(choices.len(), 46);
+        assert_eq!(choices[4], "Windows-1254");
+        pad.toggle_option("RADIO_OTHERCP", w, cx);
+        pad.pick_choice("COMBO_OTHERCP", choices[4].clone(), 4, w, cx);
+        assert!(!pad.option_checked("RADIO_UTF8_NO_BOM"));
+        assert_eq!(pad.control_value("COMBO_OTHERCP"), "Windows-1254");
+        pad.answer("ok", w, cx);
+        pad.dispatch("FILE_NEW", w, cx);
+        assert_eq!(pad.doc().format.encoding, "WIN_1254");
+        assert_eq!(pad.doc().format.encode("Ğış").unwrap(), [0xd0, 0xfd, 0xfe]);
+        pad.toggle_option("RADIO_UTF8_NO_BOM", w, cx);
+        assert_eq!(pad.settings.new_format().encoding, "AS_UTF_8");
+        assert_eq!(pad.doc().format.encoding, "WIN_1254");
+    });
+}
+
+#[gpui_kit::test]
+fn open_ansi_setting_only_affects_plain_ascii_without_a_bom(cx: &mut TestAppContext) {
+    init(cx);
+    let dir = tempfile::tempdir().unwrap();
+    let paths = ["plain", "unicode", "bom"].map(|name| dir.path().join(name));
+    fs::write(&paths[0], "abc").unwrap();
+    fs::write(
+        &paths[1], "ç
+",
+    )
+    .unwrap();
+    fs::write(&paths[2], "﻿abc").unwrap();
+    let (pad, cx) =
+        cx.add_window_view(|w, cx| Pad::new(Settings { updates: false, ..Default::default() }, vec![], w, cx));
+    pad.update_in(cx, |pad, w, cx| {
+        assert!(pad.option_checked("CHECK_OPENANSIASUTF8"));
+        pad.toggle_option("CHECK_OPENANSIASUTF8", w, cx);
+        pad.toggle_option("RADIO_F_UNIX", w, cx);
+        pad.open_paths(paths.to_vec(), w, cx);
+    });
+    cx.run_until_parked();
+    pad.update_in(cx, |pad, _, _| {
+        let encodings = pad.docs.iter().map(|doc| doc.format.encoding.as_str()).collect::<Vec<_>>();
+        assert_eq!(encodings, ["ANSI", "AS_UTF_8", "UTF_8"]);
+        assert!(pad.docs.iter().all(|doc| doc.format.eol
+            == "
+"));
     });
 }

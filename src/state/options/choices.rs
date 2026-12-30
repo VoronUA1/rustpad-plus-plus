@@ -16,6 +16,7 @@ impl Pad {
         let f = &self.workspace.form;
         let s = &self.settings;
         match id {
+            _ if id.starts_with("REGEXT_") => f.associations.value(id),
             "SWITCH2THEME_COMBO" => s.preset.clone(),
             "LANGUAGES_COMBO" => f.language.clone(),
             "FONT_COMBO" if f.style == 0 && f.language == GLOBAL && !s.override_font.is_empty() => {
@@ -28,25 +29,25 @@ impl Pad {
             "BACKUPDIR_RESTORESESSION_EDIT" => s.backup_seconds.to_string(),
             "BACKUPDIR_EDIT" => s.backup_directory.clone(),
             "BACKUPDIR_RESTORESESSION_PATH_EDIT" => platform::display(&platform::config().join("backup")),
-            "EDIT_TABSIZEVAL" => s.tabs.to_string(),
+            "EDIT_TABSIZEVAL" => self.chosen_indent().tabs.tab_size.to_string(),
             "DATETIMEFORMAT_EDIT" => s.date_format.clone(),
             "SEARCHENGINE_EDIT" if s.enabled("SEARCHENGINE_CUSTOM_RADIO") => s.search_url.clone(),
             "COMBO_AUTOUPDATE" => if s.updates { "Enable on Rustpad++ startup" } else { "Disable" }.into(),
+            "COMBO_OTHERCP" if s.enabled("RADIO_OTHERCP") || s.values.contains_key(id) => {
+                s.new_code_page().1.into()
+            }
+            "COMBO_LOCALIZATION" => s.locale().name().into(),
+            "USER_EXT_EDIT" | "DEF_KEYWORDS_EDIT" | "USER_KEYWORDS_EDIT" => self.lexer_value(id),
             "DEF_EXT_EDIT" => catalog::language(self.style_language()).ext.clone(),
             _ => s.values.get(id).cloned().unwrap_or_else(|| {
                 match id {
-                    "COMBO_LOCALIZATION" => "English",
                     "COMBO_DIALOG_FONT_SIZE" => "8",
                     "COMBO_DIALOG_FONT_NAME" => "MS Shell Dlg",
                     "WIDTH_COMBO" => "1",
                     "COMBO_DEFAULTLANG" => "None (Normal Text)",
                     "EDIT_MAXNBFILEVAL" => "10",
-                    "EDIT_TABCOMPACTLABELLEN"
-                    | "EDIT_CUSTOMIZELENGTHVAL"
-                    | "EDIT_MT"
-                    | "EDIT_ML"
-                    | "EDIT_MB"
-                    | "EDIT_MR" => "0",
+                    "EDIT_CUSTOMIZELENGTHVAL" => "80",
+                    "EDIT_TABCOMPACTLABELLEN" | "EDIT_MT" | "EDIT_ML" | "EDIT_MB" | "EDIT_MR" => "0",
                     "EDIT_PERFORMANCE_FILESIZE" => "200",
                     "INSELECTION_THRESHOLD_EDIT" | "FILLFINDWHAT_THRESHOLD_EDIT" => "1024",
                     "COMBO_VARLIST" => "Full file name path",
@@ -55,9 +56,7 @@ impl Pad {
                     "COMBO_SC_TECHNOLOGY_CHOICE" => "DirectWrite (default)",
                     "EDIT_OPENDELIMITER" => "(",
                     "EDIT_CLOSEDELIMITER" => ")",
-                    "URISCHEMES_EDIT" => {
-                        "svn:// cvs:// git:// imap:// irc:// ldap:// news: sftp:// skype: steam://"
-                    }
+                    "URISCHEMES_EDIT" => crate::editor::links::SCHEMES,
                     _ => "",
                 }
                 .into()
@@ -66,6 +65,9 @@ impl Pad {
     }
     pub fn choices(&self, id: &str, cx: &App) -> Vec<String> {
         match id {
+            "COMBO_OTHERCP" => {
+                crate::foundation::appearance::CODE_PAGES.iter().map(|(_, label)| (*label).to_owned()).collect()
+            }
             "COMBO_VARLIST" => {
                 crate::editor::printing::VARIABLES.iter().map(|(label, _)| (*label).to_owned()).collect()
             }
@@ -103,24 +105,14 @@ impl Pad {
                 }
                 names
             }
+            "COMBO_FILEUPDATECHOICE" => {
+                vec!["Enable for current file(s)".into(), "Enable for all opened files".into(), "Disable".into()]
+            }
             "COMBO_AUTOUPDATE" => vec!["Enable on Rustpad++ startup".into(), "Disable".into()],
             "STYLES_LIST" => self.style_rows().into_iter().map(|item| item.0).collect(),
-            "REGEXT_LANG_LIST" => [
-                "Rustpad",
-                "ms ini/inf",
-                "c, c++, objc",
-                "java, cs, pascal",
-                "web script",
-                "public script",
-                "property script",
-                "fortran, TeX, SQL",
-                "misc",
-                "customize",
-            ]
-            .into_iter()
-            .map(str::to_owned)
-            .collect(),
-            "COMBO_DEFAULTLANG" | "LIST_ENABLEDLANG" | "LIST_DISABLEDLANG" | "LIST_TABSETTNG" => {
+            _ if id.starts_with("REGEXT_") => self.workspace.form.associations.choices(id),
+            "LIST_TABSETTNG" => catalog::indent_languages(),
+            "COMBO_DEFAULTLANG" | "LIST_ENABLEDLANG" | "LIST_DISABLEDLANG" => {
                 let mut labels: Vec<_> = catalog::menus()
                     .iter()
                     .flat_map(catalog::Menu::all)
@@ -135,10 +127,6 @@ impl Pad {
                 labels.sort_by_cached_key(|label| label.to_ascii_lowercase());
                 if id == "COMBO_DEFAULTLANG" {
                     labels.insert(0, "None (Normal Text)".into())
-                }
-                if id == "LIST_TABSETTNG" {
-                    labels.insert(0, "Normal text".into());
-                    labels.insert(0, "[Default]".into())
                 }
                 labels
             }
@@ -214,6 +202,13 @@ impl Pad {
         cx.notify()
     }
     pub fn pick_choice(&mut self, id: &str, value: String, index: usize, w: &mut Window, cx: &mut Context<Self>) {
+        if id.starts_with("REGEXT_") {
+            return self.select_association(id, index, w, cx);
+        }
+        let change_style = matches!(id, "LANGUAGES_COMBO" | "SWITCH2THEME_COMBO" | "STYLES_LIST");
+        if change_style {
+            self.read_style_fields(cx);
+        }
         let f = &mut self.workspace.form;
         f.dropdown.clear();
         f.cursor = None;
@@ -233,6 +228,7 @@ impl Pad {
                 f.language = value;
                 f.style = 0;
             }
+            "LIST_TABSETTNG" => return self.pick_indent(&value, index, w, cx),
             "STYLES_LIST" => f.style = index,
             "FONT_COMBO" if f.style == 0 && f.language == GLOBAL => s.override_font = value,
             "FONT_COMBO" => s.font = value,
@@ -240,11 +236,19 @@ impl Pad {
                 s.override_size = value.parse().unwrap_or(10)
             }
             "FONTSIZE_COMBO" => s.size = (value.parse::<u16>().unwrap_or(11) * 4 + 1) / 3,
+            "COMBO_OTHERCP" => {
+                if let Some(&(key, _)) = crate::foundation::appearance::CODE_PAGES.get(index) {
+                    s.values.insert(id.into(), key.into());
+                }
+            }
             "COMBO_AUTOUPDATE" => s.updates = index == 0,
             "LIST_ENABLEDLANG" | "LIST_DISABLEDLANG" => f.selected = value,
             _ => {
                 s.values.insert(id.into(), value);
             }
+        }
+        if change_style {
+            self.load_style_fields(w, cx);
         }
         self.theme(w, cx)
     }

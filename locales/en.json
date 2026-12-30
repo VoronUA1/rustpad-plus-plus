@@ -1,2765 +1,1206 @@
-[
-  {
-    "label": "File",
-    "items": [
-      {
-        "label": "New",
-        "id": "FILE_NEW",
-        "keys": [
-          "Ctrl+N"
-        ]
-      },
-      {
-        "label": "Open...",
-        "id": "FILE_OPEN",
-        "keys": [
-          "Ctrl+O"
-        ]
-      },
-      {
-        "label": "Open Containing Folder",
-        "items": [
-          {
-            "label": "Explorer",
-            "id": "FILE_OPEN_FOLDER"
-          },
-          {
-            "label": "cmd",
-            "id": "FILE_OPEN_CMD"
-          },
-          {
-            "label": "PowerShell",
-            "id": "FILE_OPEN_POWERSHELL"
-          },
-          {},
-          {
-            "label": "Folder as Workspace",
-            "id": "FILE_CONTAININGFOLDERASWORKSPACE"
-          }
-        ]
-      },
-      {
-        "label": "Open in Default Viewer",
-        "id": "FILE_OPEN_DEFAULT_VIEWER"
-      },
-      {
-        "label": "Open Folder as Workspace...",
-        "id": "FILE_OPENFOLDERASWORKSPACE"
-      },
-      {
-        "label": "Reload from Disk",
-        "id": "FILE_RELOAD",
-        "keys": [
-          "Ctrl+R"
-        ]
-      },
-      {
-        "label": "Save",
-        "id": "FILE_SAVE",
-        "keys": [
-          "Ctrl+S"
-        ]
-      },
-      {
-        "label": "Save As...",
-        "id": "FILE_SAVEAS",
-        "keys": [
-          "Ctrl+Alt+S"
-        ]
-      },
-      {
-        "label": "Save a Copy As...",
-        "id": "FILE_SAVECOPYAS"
-      },
-      {
-        "label": "Save All",
-        "id": "FILE_SAVEALL",
-        "keys": [
-          "Ctrl+Shift+S"
-        ]
-      },
-      {
-        "label": "Rename...",
-        "id": "FILE_RENAME"
-      },
-      {
-        "label": "Close",
-        "id": "FILE_CLOSE",
-        "keys": [
-          "Ctrl+W"
-        ]
-      },
-      {
-        "label": "Close All",
-        "id": "FILE_CLOSEALL",
-        "keys": [
-          "Ctrl+Shift+W"
-        ]
-      },
-      {
-        "label": "Close Multiple Documents",
-        "items": [
-          {
-            "label": "Close All but Active Document",
-            "id": "FILE_CLOSEALL_BUT_CURRENT"
-          },
-          {
-            "label": "Close All but Pinned Documents",
-            "id": "FILE_CLOSEALL_BUT_PINNED"
-          },
-          {
-            "label": "Close All to the Left",
-            "id": "FILE_CLOSEALL_TOLEFT"
-          },
-          {
-            "label": "Close All to the Right",
-            "id": "FILE_CLOSEALL_TORIGHT"
-          },
-          {
-            "label": "Close All Unchanged",
-            "id": "FILE_CLOSEALL_UNCHANGED"
-          }
-        ]
-      },
-      {
-        "label": "Move to Recycle Bin",
-        "id": "FILE_DELETE"
-      },
-      {},
-      {
-        "label": "Load Session...",
-        "id": "FILE_LOADSESSION"
-      },
-      {
-        "label": "Save Session...",
-        "id": "FILE_SAVESESSION"
-      },
-      {},
-      {
-        "label": "Print...",
-        "id": "FILE_PRINT",
-        "keys": [
-          "Ctrl+P"
-        ]
-      },
-      {
-        "label": "Print Now",
-        "id": "FILE_PRINTNOW"
-      },
-      {},
-      {
-        "label": "Exit",
-        "id": "FILE_EXIT",
-        "keys": [
-          "Alt+F4"
-        ]
-      }
-    ]
-  },
-  {
-    "label": "Edit",
-    "items": [
-      {
-        "label": "Undo",
-        "id": "EDIT_UNDO",
-        "keys": [
-          "Ctrl+Z"
-        ]
-      },
-      {
-        "label": "Redo",
-        "id": "EDIT_REDO",
-        "keys": [
-          "Ctrl+Y"
-        ]
-      },
-      {},
-      {
-        "label": "Cut",
-        "id": "EDIT_CUT",
-        "keys": [
-          "Shift+Delete",
-          "Ctrl+X"
-        ]
-      },
-      {
-        "label": "Copy",
-        "id": "EDIT_COPY",
-        "keys": [
-          "Ctrl+Insert",
-          "Ctrl+C"
-        ]
-      },
-      {
-        "label": "Paste",
-        "id": "EDIT_PASTE",
-        "keys": [
-          "Shift+Insert",
-          "Ctrl+V"
-        ]
-      },
-      {
-        "label": "Delete",
-        "id": "EDIT_DELETE",
-        "keys": [
-          "Delete"
-        ]
-      },
-      {
-        "label": "Select All",
-        "id": "EDIT_SELECTALL",
-        "keys": [
-          "Ctrl+A"
-        ]
-      },
-      {
-        "label": "Begin/End Select",
-        "id": "EDIT_BEGINENDSELECT",
-        "keys": [
-          "Ctrl+Shift+B"
-        ]
-      },
-      {
-        "label": "Begin/End Select in Column Mode",
-        "id": "EDIT_BEGINENDSELECT_COLUMNMODE",
-        "keys": [
-          "Alt+Shift+B"
-        ]
-      },
-      {},
-      {
-        "label": "Insert",
-        "items": [
-          {
-            "label": "Date Time (short)",
-            "id": "EDIT_INSERT_DATETIME_SHORT"
-          },
-          {
-            "label": "Date Time (long)",
-            "id": "EDIT_INSERT_DATETIME_LONG"
-          },
-          {
-            "label": "Date Time (customized)",
-            "id": "EDIT_INSERT_DATETIME_CUSTOMIZED"
-          }
-        ]
-      },
-      {
-        "label": "Copy to Clipboard",
-        "items": [
-          {
-            "label": "Copy Current Full File path",
-            "id": "EDIT_FULLPATHTOCLIP"
-          },
-          {
-            "label": "Copy Current Filename",
-            "id": "EDIT_FILENAMETOCLIP"
-          },
-          {
-            "label": "Copy Current Dir. Path",
-            "id": "EDIT_CURRENTDIRTOCLIP"
-          },
-          {},
-          {
-            "label": "Copy All Filenames",
-            "id": "EDIT_COPY_ALL_NAMES"
-          },
-          {
-            "label": "Copy All File Paths",
-            "id": "EDIT_COPY_ALL_PATHS"
-          }
-        ]
-      },
-      {
-        "label": "Indent",
-        "items": [
-          {
-            "label": "Increase Line Indent",
-            "id": "EDIT_INS_TAB"
-          },
-          {
-            "label": "Decrease Line Indent",
-            "id": "EDIT_RMV_TAB"
-          }
-        ]
-      },
-      {
-        "label": "Convert Case to",
-        "items": [
-          {
-            "label": "UPPERCASE",
-            "id": "EDIT_UPPERCASE",
-            "keys": [
-              "Ctrl+Shift+U"
-            ]
-          },
-          {
-            "label": "lowercase",
-            "id": "EDIT_LOWERCASE",
-            "keys": [
-              "Ctrl+U"
-            ]
-          },
-          {
-            "label": "Proper Case",
-            "id": "EDIT_PROPERCASE_FORCE",
-            "keys": [
-              "Alt+U"
-            ]
-          },
-          {
-            "label": "Proper Case (blend)",
-            "id": "EDIT_PROPERCASE_BLEND",
-            "keys": [
-              "Alt+Shift+U"
-            ]
-          },
-          {
-            "label": "Sentence case",
-            "id": "EDIT_SENTENCECASE_FORCE",
-            "keys": [
-              "Ctrl+Alt+U"
-            ]
-          },
-          {
-            "label": "Sentence case (blend)",
-            "id": "EDIT_SENTENCECASE_BLEND",
-            "keys": [
-              "Ctrl+Alt+Shift+U"
-            ]
-          },
-          {
-            "label": "iNVERT cASE",
-            "id": "EDIT_INVERTCASE"
-          },
-          {
-            "label": "ranDOm CasE",
-            "id": "EDIT_RANDOMCASE"
-          }
-        ]
-      },
-      {
-        "label": "Line Operations",
-        "items": [
-          {
-            "label": "Duplicate Current Line",
-            "id": "EDIT_DUP_LINE"
-          },
-          {
-            "label": "Remove Duplicate Lines",
-            "id": "EDIT_REMOVE_ANY_DUP_LINES"
-          },
-          {
-            "label": "Remove Consecutive Duplicate Lines",
-            "id": "EDIT_REMOVE_CONSECUTIVE_DUP_LINES"
-          },
-          {
-            "label": "Split Lines",
-            "id": "EDIT_SPLIT_LINES",
-            "keys": [
-              "Ctrl+I"
-            ]
-          },
-          {
-            "label": "Join Lines",
-            "id": "EDIT_JOIN_LINES",
-            "keys": [
-              "Ctrl+J"
-            ]
-          },
-          {
-            "label": "Move Up Current Line",
-            "id": "EDIT_LINE_UP",
-            "keys": [
-              "Ctrl+Shift+Up"
-            ]
-          },
-          {
-            "label": "Move Down Current Line",
-            "id": "EDIT_LINE_DOWN",
-            "keys": [
-              "Ctrl+Shift+Down"
-            ]
-          },
-          {
-            "label": "Remove Empty Lines",
-            "id": "EDIT_REMOVEEMPTYLINES"
-          },
-          {
-            "label": "Remove Empty Lines (Containing Blank characters)",
-            "id": "EDIT_REMOVEEMPTYLINESWITHBLANK"
-          },
-          {
-            "label": "Insert Blank Line Above Current",
-            "id": "EDIT_BLANKLINEABOVECURRENT",
-            "keys": [
-              "Ctrl+Alt+Enter"
-            ]
-          },
-          {
-            "label": "Insert Blank Line Below Current",
-            "id": "EDIT_BLANKLINEBELOWCURRENT",
-            "keys": [
-              "Ctrl+Alt+Shift+Enter"
-            ]
-          },
-          {
-            "label": "Reverse Line Order",
-            "id": "EDIT_SORTLINES_REVERSE_ORDER"
-          },
-          {
-            "label": "Randomize Line Order",
-            "id": "EDIT_SORTLINES_RANDOMLY"
-          },
-          {},
-          {
-            "label": "Sort Lines Lexicographically Ascending",
-            "id": "EDIT_SORTLINES_LEXICOGRAPHIC_ASCENDING"
-          },
-          {
-            "label": "Sort Lines Lex. Ascending Ignoring Case",
-            "id": "EDIT_SORTLINES_LEXICO_CASE_INSENS_ASCENDING"
-          },
-          {
-            "label": "Sort Lines In Locale Order Ascending",
-            "id": "EDIT_SORTLINES_LOCALE_ASCENDING"
-          },
-          {
-            "label": "Sort Lines As Integers Ascending",
-            "id": "EDIT_SORTLINES_INTEGER_ASCENDING"
-          },
-          {
-            "label": "Sort Lines As Decimals (Comma) Ascending",
-            "id": "EDIT_SORTLINES_DECIMALCOMMA_ASCENDING"
-          },
-          {
-            "label": "Sort Lines As Decimals (Dot) Ascending",
-            "id": "EDIT_SORTLINES_DECIMALDOT_ASCENDING"
-          },
-          {
-            "label": "Sort Lines By Length Ascending",
-            "id": "EDIT_SORTLINES_LENGTH_ASCENDING"
-          },
-          {},
-          {
-            "label": "Sort Lines Lexicographically Descending",
-            "id": "EDIT_SORTLINES_LEXICOGRAPHIC_DESCENDING"
-          },
-          {
-            "label": "Sort Lines Lex. Descending Ignoring Case",
-            "id": "EDIT_SORTLINES_LEXICO_CASE_INSENS_DESCENDING"
-          },
-          {
-            "label": "Sort Lines In Locale Order Descending",
-            "id": "EDIT_SORTLINES_LOCALE_DESCENDING"
-          },
-          {
-            "label": "Sort Lines As Integers Descending",
-            "id": "EDIT_SORTLINES_INTEGER_DESCENDING"
-          },
-          {
-            "label": "Sort Lines As Decimals (Comma) Descending",
-            "id": "EDIT_SORTLINES_DECIMALCOMMA_DESCENDING"
-          },
-          {
-            "label": "Sort Lines As Decimals (Dot) Descending",
-            "id": "EDIT_SORTLINES_DECIMALDOT_DESCENDING"
-          },
-          {
-            "label": "Sort Lines By Length Descending",
-            "id": "EDIT_SORTLINES_LENGTH_DESCENDING"
-          }
-        ]
-      },
-      {
-        "label": "Comment/Uncomment",
-        "items": [
-          {
-            "label": "Toggle Single Line Comment",
-            "id": "EDIT_BLOCK_COMMENT",
-            "keys": [
-              "Ctrl+Q"
-            ]
-          },
-          {
-            "label": "Single Line Comment",
-            "id": "EDIT_BLOCK_COMMENT_SET",
-            "keys": [
-              "Ctrl+K"
-            ]
-          },
-          {
-            "label": "Single Line Uncomment",
-            "id": "EDIT_BLOCK_UNCOMMENT",
-            "keys": [
-              "Ctrl+Shift+K"
-            ]
-          },
-          {
-            "label": "Block Comment",
-            "id": "EDIT_STREAM_COMMENT",
-            "keys": [
-              "Ctrl+Shift+Q"
-            ]
-          },
-          {
-            "label": "Block Uncomment",
-            "id": "EDIT_STREAM_UNCOMMENT"
-          }
-        ]
-      },
-      {
-        "label": "Auto-Completion",
-        "items": [
-          {
-            "label": "Function Completion",
-            "id": "EDIT_AUTOCOMPLETE",
-            "keys": [
-              "Ctrl+Space"
-            ]
-          },
-          {
-            "label": "Word Completion",
-            "id": "EDIT_AUTOCOMPLETE_CURRENTFILE",
-            "keys": [
-              "Ctrl+Enter"
-            ]
-          },
-          {
-            "label": "Function Parameters Hint",
-            "id": "EDIT_FUNCCALLTIP",
-            "keys": [
-              "Ctrl+Shift+Space"
-            ]
-          },
-          {
-            "label": "Function Parameters Previous Hint",
-            "id": "EDIT_FUNCCALLTIP_PREVIOUS",
-            "keys": [
-              "Alt+Up"
-            ]
-          },
-          {
-            "label": "Function Parameters Next Hint",
-            "id": "EDIT_FUNCCALLTIP_NEXT",
-            "keys": [
-              "Alt+Down"
-            ]
-          },
-          {
-            "label": "Path Completion",
-            "id": "EDIT_AUTOCOMPLETE_PATH",
-            "keys": [
-              "Ctrl+Alt+Space"
-            ]
-          }
-        ]
-      },
-      {
-        "label": "EOL Conversion",
-        "items": [
-          {
-            "label": "Windows (CR LF)",
-            "id": "FORMAT_TODOS"
-          },
-          {
-            "label": "Unix (LF)",
-            "id": "FORMAT_TOUNIX"
-          },
-          {
-            "label": "Macintosh (CR)",
-            "id": "FORMAT_TOMAC"
-          }
-        ]
-      },
-      {
-        "label": "Blank Operations",
-        "items": [
-          {
-            "label": "Trim Trailing Space",
-            "id": "EDIT_TRIMTRAILING"
-          },
-          {
-            "label": "Trim Leading Space",
-            "id": "EDIT_TRIMLINEHEAD"
-          },
-          {
-            "label": "Trim Leading and Trailing Space",
-            "id": "EDIT_TRIM_BOTH"
-          },
-          {
-            "label": "EOL to Space",
-            "id": "EDIT_EOL2WS"
-          },
-          {
-            "label": "Trim both and EOL to Space",
-            "id": "EDIT_TRIMALL"
-          },
-          {},
-          {
-            "label": "TAB to Space",
-            "id": "EDIT_TAB2SW"
-          },
-          {
-            "label": "Space to TAB (All)",
-            "id": "EDIT_SW2TAB_ALL"
-          },
-          {
-            "label": "Space to TAB (Leading)",
-            "id": "EDIT_SW2TAB_LEADING"
-          }
-        ]
-      },
-      {
-        "label": "Paste Special",
-        "items": [
-          {
-            "label": "Paste HTML Content",
-            "id": "EDIT_PASTE_AS_HTML"
-          },
-          {
-            "label": "Paste RTF Content",
-            "id": "EDIT_PASTE_AS_RTF"
-          },
-          {},
-          {
-            "label": "Copy Binary Content",
-            "id": "EDIT_COPY_BINARY"
-          },
-          {
-            "label": "Cut Binary Content",
-            "id": "EDIT_CUT_BINARY"
-          },
-          {
-            "label": "Paste Binary Content",
-            "id": "EDIT_PASTE_BINARY"
-          }
-        ]
-      },
-      {
-        "label": "On Selection",
-        "items": [
-          {
-            "label": "Open File",
-            "id": "EDIT_OPENSELECTEDFILETOEDIT"
-          },
-          {
-            "label": "Open Containing Folder in Explorer",
-            "id": "EDIT_OPENSELECTEDFILEFOLDERINEXPLORER"
-          },
-          {},
-          {
-            "label": "Redact Selection █ (Shift: ●)",
-            "id": "EDIT_REDACT_SELECTION"
-          },
-          {},
-          {
-            "label": "Search on Internet",
-            "id": "EDIT_SEARCHONINTERNET"
-          },
-          {
-            "label": "Change Search Engine...",
-            "id": "EDIT_CHANGESEARCHENGINE"
-          }
-        ]
-      },
-      {},
-      {
-        "label": "Multi-select All",
-        "items": [
-          {
-            "label": "Ignore Case & Whole Word",
-            "id": "EDIT_MULTISELECTALL"
-          },
-          {
-            "label": "Match Case Only",
-            "id": "EDIT_MULTISELECTALLMATCHCASE"
-          },
-          {
-            "label": "Match Whole Word Only",
-            "id": "EDIT_MULTISELECTALLWHOLEWORD"
-          },
-          {
-            "label": "Match Case & Whole Word",
-            "id": "EDIT_MULTISELECTALLMATCHCASEWHOLEWORD"
-          }
-        ]
-      },
-      {
-        "label": "Multi-select Next",
-        "items": [
-          {
-            "label": "Ignore Case & Whole Word",
-            "id": "EDIT_MULTISELECTNEXT"
-          },
-          {
-            "label": "Match Case Only",
-            "id": "EDIT_MULTISELECTNEXTMATCHCASE"
-          },
-          {
-            "label": "Match Whole Word Only",
-            "id": "EDIT_MULTISELECTNEXTWHOLEWORD"
-          },
-          {
-            "label": "Match Case & Whole Word",
-            "id": "EDIT_MULTISELECTNEXTMATCHCASEWHOLEWORD"
-          }
-        ]
-      },
-      {
-        "label": "Undo the Latest Added Multi-Select",
-        "id": "EDIT_MULTISELECTUNDO"
-      },
-      {
-        "label": "Skip Current & Go to Next Multi-select",
-        "id": "EDIT_MULTISELECTSSKIP"
-      },
-      {},
-      {
-        "label": "Column Mode...",
-        "id": "EDIT_COLUMNMODETIP"
-      },
-      {
-        "label": "Column Editor...",
-        "id": "EDIT_COLUMNMODE",
-        "keys": [
-          "Alt+C"
-        ]
-      },
-      {
-        "label": "Character Panel",
-        "id": "EDIT_CHAR_PANEL"
-      },
-      {
-        "label": "Clipboard History",
-        "id": "EDIT_CLIPBOARDHISTORY_PANEL"
-      },
-      {},
-      {
-        "label": "Read-Only in Rustpad++",
-        "items": [
-          {
-            "label": "Read-Only on Current Document",
-            "id": "EDIT_TOGGLEREADONLY"
-          },
-          {
-            "label": "Read-Only for All Documents",
-            "id": "EDIT_SETREADONLYFORALLDOCS"
-          },
-          {
-            "label": "Clear Read-Only for All Documents",
-            "id": "EDIT_CLEARREADONLYFORALLDOCS"
-          }
-        ]
-      },
-      {
-        "label": "Read-Only Attribute in Windows",
-        "id": "EDIT_TOGGLESYSTEMREADONLY"
-      }
-    ]
-  },
-  {
-    "label": "Search",
-    "items": [
-      {
-        "label": "Find...",
-        "id": "SEARCH_FIND",
-        "keys": [
-          "Ctrl+F"
-        ]
-      },
-      {
-        "label": "Find in Files...",
-        "id": "SEARCH_FINDINFILES",
-        "keys": [
-          "Ctrl+Shift+F"
-        ]
-      },
-      {
-        "label": "Find Next",
-        "id": "SEARCH_FINDNEXT",
-        "keys": [
-          "F3"
-        ]
-      },
-      {
-        "label": "Find Previous",
-        "id": "SEARCH_FINDPREV",
-        "keys": [
-          "Shift+F3"
-        ]
-      },
-      {
-        "label": "Select and Find Next",
-        "id": "SEARCH_SETANDFINDNEXT",
-        "keys": [
-          "Ctrl+F3"
-        ]
-      },
-      {
-        "label": "Select and Find Previous",
-        "id": "SEARCH_SETANDFINDPREV",
-        "keys": [
-          "Ctrl+Shift+F3"
-        ]
-      },
-      {
-        "label": "Find (Volatile) Next",
-        "id": "SEARCH_VOLATILE_FINDNEXT",
-        "keys": [
-          "Ctrl+Alt+F3"
-        ]
-      },
-      {
-        "label": "Find (Volatile) Previous",
-        "id": "SEARCH_VOLATILE_FINDPREV",
-        "keys": [
-          "Ctrl+Alt+Shift+F3"
-        ]
-      },
-      {
-        "label": "Replace...",
-        "id": "SEARCH_REPLACE",
-        "keys": [
-          "Ctrl+H"
-        ]
-      },
-      {
-        "label": "Incremental Search",
-        "id": "SEARCH_FINDINCREMENT",
-        "keys": [
-          "Ctrl+Alt+I"
-        ]
-      },
-      {
-        "label": "Search Results Window",
-        "id": "FOCUS_ON_FOUND_RESULTS",
-        "keys": [
-          "F7"
-        ]
-      },
-      {
-        "label": "Next Search Result",
-        "id": "SEARCH_GOTONEXTFOUND",
-        "keys": [
-          "F4"
-        ]
-      },
-      {
-        "label": "Previous Search Result",
-        "id": "SEARCH_GOTOPREVFOUND",
-        "keys": [
-          "Shift+F4"
-        ]
-      },
-      {
-        "label": "Go to...",
-        "id": "SEARCH_GOTOLINE",
-        "keys": [
-          "Ctrl+G"
-        ]
-      },
-      {
-        "label": "Go to Matching Brace",
-        "id": "SEARCH_GOTOMATCHINGBRACE",
-        "keys": [
-          "Ctrl+B"
-        ]
-      },
-      {
-        "label": "Select All In-between {} [] or ()",
-        "id": "SEARCH_SELECTMATCHINGBRACES",
-        "keys": [
-          "Ctrl+Alt+B"
-        ]
-      },
-      {
-        "label": "Mark...",
-        "id": "SEARCH_MARK",
-        "keys": [
-          "Ctrl+M"
-        ]
-      },
-      {},
-      {
-        "label": "Change History",
-        "items": [
-          {
-            "label": "Go to Next Change",
-            "id": "SEARCH_CHANGED_NEXT"
-          },
-          {
-            "label": "Go to Previous Change",
-            "id": "SEARCH_CHANGED_PREV"
-          },
-          {
-            "label": "Clear Change History",
-            "id": "SEARCH_CLEAR_CHANGE_HISTORY"
-          }
-        ]
-      },
-      {},
-      {
-        "label": "Style All Occurrences of Token",
-        "items": [
-          {
-            "label": "Using 1st Style",
-            "id": "SEARCH_MARKALLEXT1"
-          },
-          {
-            "label": "Using 2nd Style",
-            "id": "SEARCH_MARKALLEXT2"
-          },
-          {
-            "label": "Using 3rd Style",
-            "id": "SEARCH_MARKALLEXT3"
-          },
-          {
-            "label": "Using 4th Style",
-            "id": "SEARCH_MARKALLEXT4"
-          },
-          {
-            "label": "Using 5th Style",
-            "id": "SEARCH_MARKALLEXT5"
-          }
-        ]
-      },
-      {
-        "label": "Style One Token",
-        "items": [
-          {
-            "label": "Using 1st Style",
-            "id": "SEARCH_MARKONEEXT1"
-          },
-          {
-            "label": "Using 2nd Style",
-            "id": "SEARCH_MARKONEEXT2"
-          },
-          {
-            "label": "Using 3rd Style",
-            "id": "SEARCH_MARKONEEXT3"
-          },
-          {
-            "label": "Using 4th Style",
-            "id": "SEARCH_MARKONEEXT4"
-          },
-          {
-            "label": "Using 5th Style",
-            "id": "SEARCH_MARKONEEXT5"
-          }
-        ]
-      },
-      {
-        "label": "Clear Style",
-        "items": [
-          {
-            "label": "Clear 1st Style",
-            "id": "SEARCH_UNMARKALLEXT1"
-          },
-          {
-            "label": "Clear 2nd Style",
-            "id": "SEARCH_UNMARKALLEXT2"
-          },
-          {
-            "label": "Clear 3rd Style",
-            "id": "SEARCH_UNMARKALLEXT3"
-          },
-          {
-            "label": "Clear 4th Style",
-            "id": "SEARCH_UNMARKALLEXT4"
-          },
-          {
-            "label": "Clear 5th Style",
-            "id": "SEARCH_UNMARKALLEXT5"
-          },
-          {
-            "label": "Clear all Styles",
-            "id": "SEARCH_CLEARALLMARKS"
-          }
-        ]
-      },
-      {
-        "label": "Jump Up",
-        "items": [
-          {
-            "label": "1st Style",
-            "id": "SEARCH_GOPREVMARKER1",
-            "keys": [
-              "Ctrl+Shift+1"
-            ]
-          },
-          {
-            "label": "2nd Style",
-            "id": "SEARCH_GOPREVMARKER2",
-            "keys": [
-              "Ctrl+Shift+2"
-            ]
-          },
-          {
-            "label": "3rd Style",
-            "id": "SEARCH_GOPREVMARKER3",
-            "keys": [
-              "Ctrl+Shift+3"
-            ]
-          },
-          {
-            "label": "4th Style",
-            "id": "SEARCH_GOPREVMARKER4",
-            "keys": [
-              "Ctrl+Shift+4"
-            ]
-          },
-          {
-            "label": "5th Style",
-            "id": "SEARCH_GOPREVMARKER5",
-            "keys": [
-              "Ctrl+Shift+5"
-            ]
-          },
-          {
-            "label": "Find Mark Style",
-            "id": "SEARCH_GOPREVMARKER_DEF",
-            "keys": [
-              "Ctrl+Shift+0"
-            ]
-          }
-        ]
-      },
-      {
-        "label": "Jump Down",
-        "items": [
-          {
-            "label": "1st Style",
-            "id": "SEARCH_GONEXTMARKER1",
-            "keys": [
-              "Ctrl+1"
-            ]
-          },
-          {
-            "label": "2nd Style",
-            "id": "SEARCH_GONEXTMARKER2",
-            "keys": [
-              "Ctrl+2"
-            ]
-          },
-          {
-            "label": "3rd Style",
-            "id": "SEARCH_GONEXTMARKER3",
-            "keys": [
-              "Ctrl+3"
-            ]
-          },
-          {
-            "label": "4th Style",
-            "id": "SEARCH_GONEXTMARKER4",
-            "keys": [
-              "Ctrl+4"
-            ]
-          },
-          {
-            "label": "5th Style",
-            "id": "SEARCH_GONEXTMARKER5",
-            "keys": [
-              "Ctrl+5"
-            ]
-          },
-          {
-            "label": "Find Mark Style",
-            "id": "SEARCH_GONEXTMARKER_DEF",
-            "keys": [
-              "Ctrl+0"
-            ]
-          }
-        ]
-      },
-      {
-        "label": "Copy Styled Text",
-        "items": [
-          {
-            "label": "1st Style",
-            "id": "SEARCH_STYLE1TOCLIP"
-          },
-          {
-            "label": "2nd Style",
-            "id": "SEARCH_STYLE2TOCLIP"
-          },
-          {
-            "label": "3rd Style",
-            "id": "SEARCH_STYLE3TOCLIP"
-          },
-          {
-            "label": "4th Style",
-            "id": "SEARCH_STYLE4TOCLIP"
-          },
-          {
-            "label": "5th Style",
-            "id": "SEARCH_STYLE5TOCLIP"
-          },
-          {
-            "label": "All Styles",
-            "id": "SEARCH_ALLSTYLESTOCLIP"
-          },
-          {
-            "label": "Find Mark Style",
-            "id": "SEARCH_MARKEDTOCLIP"
-          }
-        ]
-      },
-      {},
-      {
-        "label": "Bookmark",
-        "items": [
-          {
-            "label": "Toggle Bookmark",
-            "id": "SEARCH_TOGGLE_BOOKMARK",
-            "keys": [
-              "Ctrl+F2"
-            ]
-          },
-          {
-            "label": "Next Bookmark",
-            "id": "SEARCH_NEXT_BOOKMARK",
-            "keys": [
-              "F2"
-            ]
-          },
-          {
-            "label": "Previous Bookmark",
-            "id": "SEARCH_PREV_BOOKMARK",
-            "keys": [
-              "Shift+F2"
-            ]
-          },
-          {
-            "label": "Clear All Bookmarks",
-            "id": "SEARCH_CLEAR_BOOKMARKS"
-          },
-          {
-            "label": "Cut Bookmarked Lines",
-            "id": "SEARCH_CUTMARKEDLINES"
-          },
-          {
-            "label": "Copy Bookmarked Lines",
-            "id": "SEARCH_COPYMARKEDLINES"
-          },
-          {
-            "label": "Paste to (Replace) Bookmarked Lines",
-            "id": "SEARCH_PASTEMARKEDLINES"
-          },
-          {
-            "label": "Remove Bookmarked Lines",
-            "id": "SEARCH_DELETEMARKEDLINES"
-          },
-          {
-            "label": "Remove Non-Bookmarked Lines",
-            "id": "SEARCH_DELETEUNMARKEDLINES"
-          },
-          {
-            "label": "Inverse Bookmarks",
-            "id": "SEARCH_INVERSEMARKS"
-          }
-        ]
-      },
-      {},
-      {
-        "label": "Find characters in range...",
-        "id": "SEARCH_FINDCHARINRANGE"
-      }
-    ]
-  },
-  {
-    "label": "View",
-    "items": [
-      {
-        "label": "Always on Top",
-        "id": "VIEW_ALWAYSONTOP"
-      },
-      {
-        "label": "Toggle Full Screen Mode",
-        "id": "VIEW_FULLSCREENTOGGLE",
-        "keys": [
-          "F11"
-        ]
-      },
-      {
-        "label": "Post-It",
-        "id": "VIEW_POSTIT",
-        "keys": [
-          "F12"
-        ]
-      },
-      {
-        "label": "Distraction Free Mode",
-        "id": "VIEW_DISTRACTIONFREE"
-      },
-      {},
-      {
-        "label": "View Current File in",
-        "items": [
-          {
-            "label": "Firefox",
-            "id": "VIEW_IN_FIREFOX"
-          },
-          {
-            "label": "Chrome",
-            "id": "VIEW_IN_CHROME"
-          },
-          {
-            "label": "Edge",
-            "id": "VIEW_IN_EDGE"
-          },
-          {
-            "label": "IE",
-            "id": "VIEW_IN_IE"
-          }
-        ]
-      },
-      {},
-      {
-        "label": "Show Symbol",
-        "items": [
-          {
-            "label": "Show Space and Tab",
-            "id": "VIEW_TAB_SPACE"
-          },
-          {
-            "label": "Show End of Line",
-            "id": "VIEW_EOL"
-          },
-          {
-            "label": "Show Non-Printing Characters",
-            "id": "VIEW_NPC"
-          },
-          {
-            "label": "Show Control Characters & Unicode EOL",
-            "id": "VIEW_NPC_CCUNIEOL"
-          },
-          {
-            "label": "Show All Characters",
-            "id": "VIEW_ALL_CHARACTERS"
-          },
-          {},
-          {
-            "label": "Show Indent Guide",
-            "id": "VIEW_INDENT_GUIDE"
-          },
-          {
-            "label": "Show Wrap Symbol",
-            "id": "VIEW_WRAP_SYMBOL"
-          }
-        ]
-      },
-      {
-        "label": "Zoom",
-        "items": [
-          {
-            "label": "Zoom In (Ctrl+Mouse Wheel Up)",
-            "id": "VIEW_ZOOMIN",
-            "keys": [
-              "Ctrl+Num +"
-            ]
-          },
-          {
-            "label": "Zoom Out (Ctrl+Mouse Wheel Down)",
-            "id": "VIEW_ZOOMOUT",
-            "keys": [
-              "Ctrl+Num -"
-            ]
-          },
-          {
-            "label": "Restore Default Zoom",
-            "id": "VIEW_ZOOMRESTORE",
-            "keys": [
-              "Ctrl+Num /"
-            ]
-          },
-          {},
-          {
-            "label": "Synchronize Across Views",
-            "id": "VIEW_ZOOM_SYNC"
-          }
-        ]
-      },
-      {
-        "label": "Move/Clone Current Document",
-        "items": [
-          {
-            "label": "Move to Other View",
-            "id": "VIEW_GOTO_ANOTHER_VIEW"
-          },
-          {
-            "label": "Clone to Other View",
-            "id": "VIEW_CLONE_TO_ANOTHER_VIEW"
-          },
-          {
-            "label": "Move to New Instance",
-            "id": "VIEW_GOTO_NEW_INSTANCE"
-          },
-          {
-            "label": "Open in New Instance",
-            "id": "VIEW_LOAD_IN_NEW_INSTANCE"
-          }
-        ]
-      },
-      {
-        "label": "Tab",
-        "items": [
-          {
-            "label": "1st Tab",
-            "id": "VIEW_TAB1",
-            "keys": [
-              "Ctrl+Numpad1"
-            ]
-          },
-          {
-            "label": "2nd Tab",
-            "id": "VIEW_TAB2",
-            "keys": [
-              "Ctrl+Numpad2"
-            ]
-          },
-          {
-            "label": "3rd Tab",
-            "id": "VIEW_TAB3",
-            "keys": [
-              "Ctrl+Numpad3"
-            ]
-          },
-          {
-            "label": "4th Tab",
-            "id": "VIEW_TAB4",
-            "keys": [
-              "Ctrl+Numpad4"
-            ]
-          },
-          {
-            "label": "5th Tab",
-            "id": "VIEW_TAB5",
-            "keys": [
-              "Ctrl+Numpad5"
-            ]
-          },
-          {
-            "label": "6th Tab",
-            "id": "VIEW_TAB6",
-            "keys": [
-              "Ctrl+Numpad6"
-            ]
-          },
-          {
-            "label": "7th Tab",
-            "id": "VIEW_TAB7",
-            "keys": [
-              "Ctrl+Numpad7"
-            ]
-          },
-          {
-            "label": "8th Tab",
-            "id": "VIEW_TAB8",
-            "keys": [
-              "Ctrl+Numpad8"
-            ]
-          },
-          {
-            "label": "9th Tab",
-            "id": "VIEW_TAB9",
-            "keys": [
-              "Ctrl+Numpad9"
-            ]
-          },
-          {},
-          {
-            "label": "First Tab",
-            "id": "VIEW_TAB_START"
-          },
-          {
-            "label": "Last Tab",
-            "id": "VIEW_TAB_END"
-          },
-          {
-            "label": "Next Tab",
-            "id": "VIEW_TAB_NEXT",
-            "keys": [
-              "Ctrl+PageDown"
-            ]
-          },
-          {
-            "label": "Previous Tab",
-            "id": "VIEW_TAB_PREV",
-            "keys": [
-              "Ctrl+PageUp"
-            ]
-          },
-          {},
-          {
-            "label": "Move to Start",
-            "id": "VIEW_GOTO_START"
-          },
-          {
-            "label": "Move to End",
-            "id": "VIEW_GOTO_END"
-          },
-          {
-            "label": "Move Tab Forward",
-            "id": "VIEW_TAB_MOVEFORWARD",
-            "keys": [
-              "Ctrl+Shift+PageDown"
-            ]
-          },
-          {
-            "label": "Move Tab Backward",
-            "id": "VIEW_TAB_MOVEBACKWARD",
-            "keys": [
-              "Ctrl+Shift+PageUp"
-            ]
-          },
-          {},
-          {
-            "label": "Apply Color 1",
-            "id": "VIEW_TAB_COLOUR_1"
-          },
-          {
-            "label": "Apply Color 2",
-            "id": "VIEW_TAB_COLOUR_2"
-          },
-          {
-            "label": "Apply Color 3",
-            "id": "VIEW_TAB_COLOUR_3"
-          },
-          {
-            "label": "Apply Color 4",
-            "id": "VIEW_TAB_COLOUR_4"
-          },
-          {
-            "label": "Apply Color 5",
-            "id": "VIEW_TAB_COLOUR_5"
-          },
-          {
-            "label": "Remove Color",
-            "id": "VIEW_TAB_COLOUR_NONE"
-          }
-        ]
-      },
-      {
-        "label": "Word wrap",
-        "id": "VIEW_WRAP"
-      },
-      {
-        "label": "Focus on Another View",
-        "id": "VIEW_SWITCHTO_OTHER_VIEW",
-        "keys": [
-          "F8"
-        ]
-      },
-      {
-        "label": "Hide Lines",
-        "id": "VIEW_HIDELINES",
-        "keys": [
-          "Alt+H"
-        ]
-      },
-      {},
-      {
-        "label": "Fold All",
-        "id": "VIEW_FOLDALL",
-        "keys": [
-          "Alt+0"
-        ]
-      },
-      {
-        "label": "Unfold All",
-        "id": "VIEW_UNFOLDALL",
-        "keys": [
-          "Alt+Shift+0"
-        ]
-      },
-      {
-        "label": "Fold Current Level",
-        "id": "VIEW_FOLD_CURRENT",
-        "keys": [
-          "Ctrl+Alt+F"
-        ]
-      },
-      {
-        "label": "Unfold Current Level",
-        "id": "VIEW_UNFOLD_CURRENT",
-        "keys": [
-          "Ctrl+Alt+Shift+F"
-        ]
-      },
-      {
-        "label": "Fold Level",
-        "items": [
-          {
-            "label": "1",
-            "id": "VIEW_FOLD_1",
-            "keys": [
-              "Alt+1"
-            ]
-          },
-          {
-            "label": "2",
-            "id": "VIEW_FOLD_2",
-            "keys": [
-              "Alt+2"
-            ]
-          },
-          {
-            "label": "3",
-            "id": "VIEW_FOLD_3",
-            "keys": [
-              "Alt+3"
-            ]
-          },
-          {
-            "label": "4",
-            "id": "VIEW_FOLD_4",
-            "keys": [
-              "Alt+4"
-            ]
-          },
-          {
-            "label": "5",
-            "id": "VIEW_FOLD_5",
-            "keys": [
-              "Alt+5"
-            ]
-          },
-          {
-            "label": "6",
-            "id": "VIEW_FOLD_6",
-            "keys": [
-              "Alt+6"
-            ]
-          },
-          {
-            "label": "7",
-            "id": "VIEW_FOLD_7",
-            "keys": [
-              "Alt+7"
-            ]
-          },
-          {
-            "label": "8",
-            "id": "VIEW_FOLD_8",
-            "keys": [
-              "Alt+8"
-            ]
-          }
-        ]
-      },
-      {
-        "label": "Unfold Level",
-        "items": [
-          {
-            "label": "1",
-            "id": "VIEW_UNFOLD_1",
-            "keys": [
-              "Alt+Shift+1"
-            ]
-          },
-          {
-            "label": "2",
-            "id": "VIEW_UNFOLD_2",
-            "keys": [
-              "Alt+Shift+2"
-            ]
-          },
-          {
-            "label": "3",
-            "id": "VIEW_UNFOLD_3",
-            "keys": [
-              "Alt+Shift+3"
-            ]
-          },
-          {
-            "label": "4",
-            "id": "VIEW_UNFOLD_4",
-            "keys": [
-              "Alt+Shift+4"
-            ]
-          },
-          {
-            "label": "5",
-            "id": "VIEW_UNFOLD_5",
-            "keys": [
-              "Alt+Shift+5"
-            ]
-          },
-          {
-            "label": "6",
-            "id": "VIEW_UNFOLD_6",
-            "keys": [
-              "Alt+Shift+6"
-            ]
-          },
-          {
-            "label": "7",
-            "id": "VIEW_UNFOLD_7",
-            "keys": [
-              "Alt+Shift+7"
-            ]
-          },
-          {
-            "label": "8",
-            "id": "VIEW_UNFOLD_8",
-            "keys": [
-              "Alt+Shift+8"
-            ]
-          }
-        ]
-      },
-      {},
-      {
-        "label": "Summary...",
-        "id": "VIEW_SUMMARY"
-      },
-      {},
-      {
-        "label": "Project Panels",
-        "items": [
-          {
-            "label": "Project Panel 1",
-            "id": "VIEW_PROJECT_PANEL_1"
-          },
-          {
-            "label": "Project Panel 2",
-            "id": "VIEW_PROJECT_PANEL_2"
-          },
-          {
-            "label": "Project Panel 3",
-            "id": "VIEW_PROJECT_PANEL_3"
-          }
-        ]
-      },
-      {
-        "label": "Folder as Workspace",
-        "id": "VIEW_FILEBROWSER"
-      },
-      {
-        "label": "Document Map",
-        "id": "VIEW_DOC_MAP"
-      },
-      {
-        "label": "Document List",
-        "id": "VIEW_DOCLIST"
-      },
-      {
-        "label": "Function List",
-        "id": "VIEW_FUNC_LIST"
-      },
-      {},
-      {
-        "label": "Synchronize Vertical Scrolling",
-        "id": "VIEW_SYNSCROLLV"
-      },
-      {
-        "label": "Synchronize Horizontal Scrolling",
-        "id": "VIEW_SYNSCROLLH"
-      },
-      {},
-      {
-        "label": "Text Direction RTL",
-        "id": "EDIT_RTL",
-        "keys": [
-          "Ctrl+Alt+R"
-        ]
-      },
-      {
-        "label": "Text Direction LTR",
-        "id": "EDIT_LTR",
-        "keys": [
-          "Ctrl+Alt+L"
-        ]
-      },
-      {},
-      {
-        "label": "Monitoring (tail -f)",
-        "id": "VIEW_MONITORING"
-      }
-    ]
-  },
-  {
-    "label": "Encoding",
-    "items": [
-      {
-        "label": "ANSI",
-        "id": "FORMAT_ANSI"
-      },
-      {
-        "label": "UTF-8",
-        "id": "FORMAT_AS_UTF_8"
-      },
-      {
-        "label": "UTF-8-BOM",
-        "id": "FORMAT_UTF_8"
-      },
-      {
-        "label": "UTF-16 BE BOM",
-        "id": "FORMAT_UTF_16BE"
-      },
-      {
-        "label": "UTF-16 LE BOM",
-        "id": "FORMAT_UTF_16LE"
-      },
-      {
-        "label": "Character sets",
-        "items": [
-          {
-            "label": "Arabic",
-            "items": [
-              {
-                "label": "ISO 8859-6",
-                "id": "FORMAT_ISO_8859_6"
-              },
-              {
-                "label": "OEM 720",
-                "id": "FORMAT_DOS_720"
-              },
-              {
-                "label": "Windows-1256",
-                "id": "FORMAT_WIN_1256"
-              }
-            ]
-          },
-          {
-            "label": "Baltic",
-            "items": [
-              {
-                "label": "ISO 8859-4",
-                "id": "FORMAT_ISO_8859_4"
-              },
-              {
-                "label": "ISO 8859-13",
-                "id": "FORMAT_ISO_8859_13"
-              },
-              {
-                "label": "OEM 775",
-                "id": "FORMAT_DOS_775"
-              },
-              {
-                "label": "Windows-1257",
-                "id": "FORMAT_WIN_1257"
-              }
-            ]
-          },
-          {
-            "label": "Celtic",
-            "items": [
-              {
-                "label": "ISO 8859-14",
-                "id": "FORMAT_ISO_8859_14"
-              }
-            ]
-          },
-          {
-            "label": "Cyrillic",
-            "items": [
-              {
-                "label": "ISO 8859-5",
-                "id": "FORMAT_ISO_8859_5"
-              },
-              {
-                "label": "KOI8-R",
-                "id": "FORMAT_KOI8R_CYRILLIC"
-              },
-              {
-                "label": "KOI8-U",
-                "id": "FORMAT_KOI8U_CYRILLIC"
-              },
-              {
-                "label": "Macintosh",
-                "id": "FORMAT_MAC_CYRILLIC"
-              },
-              {
-                "label": "OEM 855",
-                "id": "FORMAT_DOS_855"
-              },
-              {
-                "label": "OEM 866",
-                "id": "FORMAT_DOS_866"
-              },
-              {
-                "label": "Windows-1251",
-                "id": "FORMAT_WIN_1251"
-              }
-            ]
-          },
-          {
-            "label": "Central European",
-            "items": [
-              {
-                "label": "OEM 852",
-                "id": "FORMAT_DOS_852"
-              },
-              {
-                "label": "Windows-1250",
-                "id": "FORMAT_WIN_1250"
-              }
-            ]
-          },
-          {
-            "label": "Chinese",
-            "items": [
-              {
-                "label": "Big5 (Traditional)",
-                "id": "FORMAT_BIG5"
-              },
-              {
-                "label": "GB2312 (Simplified)",
-                "id": "FORMAT_GB2312"
-              }
-            ]
-          },
-          {
-            "label": "Eastern European",
-            "items": [
-              {
-                "label": "ISO 8859-2",
-                "id": "FORMAT_ISO_8859_2"
-              }
-            ]
-          },
-          {
-            "label": "Greek",
-            "items": [
-              {
-                "label": "ISO 8859-7",
-                "id": "FORMAT_ISO_8859_7"
-              },
-              {
-                "label": "OEM 737",
-                "id": "FORMAT_DOS_737"
-              },
-              {
-                "label": "OEM 869",
-                "id": "FORMAT_DOS_869"
-              },
-              {
-                "label": "Windows-1253",
-                "id": "FORMAT_WIN_1253"
-              }
-            ]
-          },
-          {
-            "label": "Hebrew",
-            "items": [
-              {
-                "label": "ISO 8859-8",
-                "id": "FORMAT_ISO_8859_8"
-              },
-              {
-                "label": "OEM 862",
-                "id": "FORMAT_DOS_862"
-              },
-              {
-                "label": "Windows-1255",
-                "id": "FORMAT_WIN_1255"
-              }
-            ]
-          },
-          {
-            "label": "Japanese",
-            "items": [
-              {
-                "label": "Shift-JIS",
-                "id": "FORMAT_SHIFT_JIS"
-              }
-            ]
-          },
-          {
-            "label": "Korean",
-            "items": [
-              {
-                "label": "Windows 949",
-                "id": "FORMAT_KOREAN_WIN"
-              },
-              {
-                "label": "EUC-KR",
-                "id": "FORMAT_EUC_KR"
-              }
-            ]
-          },
-          {
-            "label": "North European",
-            "items": [
-              {
-                "label": "OEM 861 : Icelandic",
-                "id": "FORMAT_DOS_861"
-              },
-              {
-                "label": "OEM 865 : Nordic",
-                "id": "FORMAT_DOS_865"
-              }
-            ]
-          },
-          {
-            "label": "Thai",
-            "items": [
-              {
-                "label": "TIS-620",
-                "id": "FORMAT_TIS_620"
-              }
-            ]
-          },
-          {
-            "label": "Turkish",
-            "items": [
-              {
-                "label": "ISO 8859-3",
-                "id": "FORMAT_ISO_8859_3"
-              },
-              {
-                "label": "ISO 8859-9",
-                "id": "FORMAT_ISO_8859_9"
-              },
-              {
-                "label": "OEM 857",
-                "id": "FORMAT_DOS_857"
-              },
-              {
-                "label": "Windows-1254",
-                "id": "FORMAT_WIN_1254"
-              }
-            ]
-          },
-          {
-            "label": "Western European",
-            "items": [
-              {
-                "label": "ISO 8859-1",
-                "id": "FORMAT_ISO_8859_1"
-              },
-              {
-                "label": "ISO 8859-15",
-                "id": "FORMAT_ISO_8859_15"
-              },
-              {
-                "label": "OEM 850",
-                "id": "FORMAT_DOS_850"
-              },
-              {
-                "label": "OEM 858",
-                "id": "FORMAT_DOS_858"
-              },
-              {
-                "label": "OEM 860 : Portuguese",
-                "id": "FORMAT_DOS_860"
-              },
-              {
-                "label": "OEM 863 : French",
-                "id": "FORMAT_DOS_863"
-              },
-              {
-                "label": "OEM-US : CP437",
-                "id": "FORMAT_DOS_437"
-              },
-              {
-                "label": "Windows-1252",
-                "id": "FORMAT_WIN_1252"
-              }
-            ]
-          },
-          {
-            "label": "Vietnamese",
-            "items": [
-              {
-                "label": "Windows-1258",
-                "id": "FORMAT_WIN_1258"
-              }
-            ]
-          }
-        ]
-      },
-      {},
-      {
-        "label": "Convert to ANSI",
-        "id": "FORMAT_CONV2_ANSI"
-      },
-      {
-        "label": "Convert to UTF-8",
-        "id": "FORMAT_CONV2_AS_UTF_8"
-      },
-      {
-        "label": "Convert to UTF-8-BOM",
-        "id": "FORMAT_CONV2_UTF_8"
-      },
-      {
-        "label": "Convert to UTF-16 BE BOM",
-        "id": "FORMAT_CONV2_UTF_16BE"
-      },
-      {
-        "label": "Convert to UTF-16 LE BOM",
-        "id": "FORMAT_CONV2_UTF_16LE"
-      }
-    ]
-  },
-  {
-    "label": "Language",
-    "items": [
-      {
-        "label": "None (Normal Text)",
-        "id": "LANG_TEXT"
-      },
-      {},
-      {
-        "label": "A",
-        "items": [
-          {
-            "label": "ActionScript",
-            "id": "LANG_FLASH"
-          },
-          {
-            "label": "Ada",
-            "id": "LANG_ADA"
-          },
-          {
-            "label": "ASN.1",
-            "id": "LANG_ASN1"
-          },
-          {
-            "label": "ASP",
-            "id": "LANG_ASP"
-          },
-          {
-            "label": "Assembly",
-            "id": "LANG_ASM"
-          },
-          {
-            "label": "AutoIt",
-            "id": "LANG_AU3"
-          },
-          {
-            "label": "AviSynth",
-            "id": "LANG_AVS"
-          }
-        ]
-      },
-      {
-        "label": "B",
-        "items": [
-          {
-            "label": "BaanC",
-            "id": "LANG_BAANC"
-          },
-          {
-            "label": "Batch",
-            "id": "LANG_BATCH"
-          },
-          {
-            "label": "Blitzbasic",
-            "id": "LANG_BLITZBASIC"
-          }
-        ]
-      },
-      {
-        "label": "C",
-        "items": [
-          {
-            "label": "C",
-            "id": "LANG_C"
-          },
-          {
-            "label": "C#",
-            "id": "LANG_CS"
-          },
-          {
-            "label": "C++",
-            "id": "LANG_CPP"
-          },
-          {
-            "label": "Caml",
-            "id": "LANG_CAML"
-          },
-          {
-            "label": "CMake",
-            "id": "LANG_CMAKE"
-          },
-          {
-            "label": "COBOL",
-            "id": "LANG_COBOL"
-          },
-          {
-            "label": "CSound",
-            "id": "LANG_CSOUND"
-          },
-          {
-            "label": "CoffeeScript",
-            "id": "LANG_COFFEESCRIPT"
-          },
-          {
-            "label": "CSS",
-            "id": "LANG_CSS"
-          }
-        ]
-      },
-      {
-        "label": "D",
-        "items": [
-          {
-            "label": "D",
-            "id": "LANG_D"
-          },
-          {
-            "label": "Diff",
-            "id": "LANG_DIFF"
-          }
-        ]
-      },
-      {
-        "label": "E",
-        "items": [
-          {
-            "label": "Erlang",
-            "id": "LANG_ERLANG"
-          },
-          {
-            "label": "ErrorList",
-            "id": "LANG_ERRORLIST"
-          },
-          {
-            "label": "Escape Sequence (ANSI)",
-            "id": "LANG_ESCSEQ"
-          },
-          {
-            "label": "ESCRIPT",
-            "id": "LANG_ESCRIPT"
-          }
-        ]
-      },
-      {
-        "label": "F",
-        "items": [
-          {
-            "label": "Forth",
-            "id": "LANG_FORTH"
-          },
-          {
-            "label": "Fortran (free form)",
-            "id": "LANG_FORTRAN"
-          },
-          {
-            "label": "Fortran (fixed form)",
-            "id": "LANG_FORTRAN_77"
-          },
-          {
-            "label": "Freebasic",
-            "id": "LANG_FREEBASIC"
-          }
-        ]
-      },
-      {
-        "label": "G",
-        "items": [
-          {
-            "label": "GDScript",
-            "id": "LANG_GDSCRIPT"
-          },
-          {
-            "label": "Go",
-            "id": "LANG_GOLANG"
-          },
-          {
-            "label": "Gui4Cli",
-            "id": "LANG_GUI4CLI"
-          }
-        ]
-      },
-      {
-        "label": "H",
-        "items": [
-          {
-            "label": "Haskell",
-            "id": "LANG_HASKELL"
-          },
-          {
-            "label": "Hollywood",
-            "id": "LANG_HOLLYWOOD"
-          },
-          {
-            "label": "HTML",
-            "id": "LANG_HTML"
-          }
-        ]
-      },
-      {
-        "label": "I",
-        "items": [
-          {
-            "label": "INI file",
-            "id": "LANG_INI"
-          },
-          {
-            "label": "Inno Setup",
-            "id": "LANG_INNO"
-          },
-          {
-            "label": "Intel HEX",
-            "id": "LANG_IHEX"
-          }
-        ]
-      },
-      {
-        "label": "J",
-        "items": [
-          {
-            "label": "Java",
-            "id": "LANG_JAVA"
-          },
-          {
-            "label": "JavaScript",
-            "id": "LANG_JS"
-          },
-          {
-            "label": "JSON",
-            "id": "LANG_JSON"
-          },
-          {
-            "label": "JSON5",
-            "id": "LANG_JSON5"
-          },
-          {
-            "label": "JSP",
-            "id": "LANG_JSP"
-          }
-        ]
-      },
-      {
-        "label": "KIXtart",
-        "id": "LANG_KIX"
-      },
-      {
-        "label": "L",
-        "items": [
-          {
-            "label": "LaTeX",
-            "id": "LANG_LATEX"
-          },
-          {
-            "label": "LISP",
-            "id": "LANG_LISP"
-          },
-          {
-            "label": "Lua",
-            "id": "LANG_LUA"
-          }
-        ]
-      },
-      {
-        "label": "M",
-        "items": [
-          {
-            "label": "Makefile",
-            "id": "LANG_MAKEFILE"
-          },
-          {
-            "label": "Matlab",
-            "id": "LANG_MATLAB"
-          },
-          {
-            "label": "Microsoft Transact-SQL",
-            "id": "LANG_MSSQL"
-          },
-          {
-            "label": "MMIXAL",
-            "id": "LANG_MMIXAL"
-          },
-          {
-            "label": "MS-DOS Style",
-            "id": "LANG_ASCII"
-          }
-        ]
-      },
-      {
-        "label": "N",
-        "items": [
-          {
-            "label": "Nim",
-            "id": "LANG_NIM"
-          },
-          {
-            "label": "Nncrontab",
-            "id": "LANG_NNCRONTAB"
-          },
-          {
-            "label": "NSIS",
-            "id": "LANG_NSIS"
-          }
-        ]
-      },
-      {
-        "label": "O",
-        "items": [
-          {
-            "label": "Objective-C",
-            "id": "LANG_OBJC"
-          },
-          {
-            "label": "OScript",
-            "id": "LANG_OSCRIPT"
-          }
-        ]
-      },
-      {
-        "label": "P",
-        "items": [
-          {
-            "label": "Pascal",
-            "id": "LANG_PASCAL"
-          },
-          {
-            "label": "Perl",
-            "id": "LANG_PERL"
-          },
-          {
-            "label": "PHP",
-            "id": "LANG_PHP"
-          },
-          {
-            "label": "PostScript",
-            "id": "LANG_PS"
-          },
-          {
-            "label": "PowerShell",
-            "id": "LANG_POWERSHELL"
-          },
-          {
-            "label": "Properties",
-            "id": "LANG_PROPS"
-          },
-          {
-            "label": "Purebasic",
-            "id": "LANG_PUREBASIC"
-          },
-          {
-            "label": "Python",
-            "id": "LANG_PYTHON"
-          }
-        ]
-      },
-      {
-        "label": "R",
-        "items": [
-          {
-            "label": "R",
-            "id": "LANG_R"
-          },
-          {
-            "label": "Raku",
-            "id": "LANG_RAKU"
-          },
-          {
-            "label": "REBOL",
-            "id": "LANG_REBOL"
-          },
-          {
-            "label": "Registry",
-            "id": "LANG_REGISTRY"
-          },
-          {
-            "label": "Resource file",
-            "id": "LANG_RC"
-          },
-          {
-            "label": "Ruby",
-            "id": "LANG_RUBY"
-          },
-          {
-            "label": "Rust",
-            "id": "LANG_RUST"
-          }
-        ]
-      },
-      {
-        "label": "S",
-        "items": [
-          {
-            "label": "SAS",
-            "id": "LANG_SAS"
-          },
-          {
-            "label": "Shell",
-            "id": "LANG_BASH"
-          },
-          {
-            "label": "Scheme",
-            "id": "LANG_SCHEME"
-          },
-          {
-            "label": "Smalltalk",
-            "id": "LANG_SMALLTALK"
-          },
-          {
-            "label": "Spice",
-            "id": "LANG_SPICE"
-          },
-          {
-            "label": "SQL",
-            "id": "LANG_SQL"
-          },
-          {
-            "label": "Structured Text",
-            "id": "LANG_STTXT"
-          },
-          {
-            "label": "Swift",
-            "id": "LANG_SWIFT"
-          },
-          {
-            "label": "S-Record",
-            "id": "LANG_SREC"
-          }
-        ]
-      },
-      {
-        "label": "T",
-        "items": [
-          {
-            "label": "TCL",
-            "id": "LANG_TCL"
-          },
-          {
-            "label": "Tektronix extended HEX",
-            "id": "LANG_TEHEX"
-          },
-          {
-            "label": "TeX",
-            "id": "LANG_TEX"
-          },
-          {
-            "label": "TOML",
-            "id": "LANG_TOML"
-          },
-          {
-            "label": "txt2tags",
-            "id": "LANG_TXT2TAGS"
-          },
-          {
-            "label": "TypeScript",
-            "id": "LANG_TYPESCRIPT"
-          }
-        ]
-      },
-      {
-        "label": "V",
-        "items": [
-          {
-            "label": "Visual Basic",
-            "id": "LANG_VB"
-          },
-          {
-            "label": "Visual Prolog",
-            "id": "LANG_VISUALPROLOG"
-          },
-          {
-            "label": "VHDL",
-            "id": "LANG_VHDL"
-          },
-          {
-            "label": "Verilog",
-            "id": "LANG_VERILOG"
-          }
-        ]
-      },
-      {
-        "label": "XML",
-        "id": "LANG_XML"
-      },
-      {
-        "label": "YAML",
-        "id": "LANG_YAML"
-      },
-      {},
-      {
-        "label": "User Defined Language",
-        "items": [
-          {
-            "label": "Define your language...",
-            "id": "LANG_USER_DLG"
-          },
-          {
-            "label": "Open User Defined Language folder...",
-            "id": "LANG_OPENUDLDIR"
-          },
-          {
-            "label": "Rustpad++ User Defined Languages Collection",
-            "id": "LANG_UDLCOLLECTION_PROJECT_SITE"
-          }
-        ]
-      },
-      {
-        "label": "User-Defined",
-        "id": "LANG_USER"
-      }
-    ]
-  },
-  {
-    "label": "Settings",
-    "items": [
-      {
-        "label": "Preferences...",
-        "id": "SETTING_PREFERENCE"
-      },
-      {
-        "label": "Style Configurator...",
-        "id": "LANGSTYLE_CONFIG_DLG"
-      },
-      {
-        "label": "Shortcut Mapper...",
-        "id": "SETTING_SHORTCUT_MAPPER"
-      },
-      {},
-      {
-        "label": "Import",
-        "items": [
-          {
-            "label": "Import plugin(s)...",
-            "id": "SETTING_IMPORTPLUGIN"
-          },
-          {
-            "label": "Import style theme(s)...",
-            "id": "SETTING_IMPORTSTYLETHEMES"
-          }
-        ]
-      },
-      {},
-      {
-        "label": "Edit Popup ContextMenu",
-        "id": "SETTING_EDITCONTEXTMENU"
-      }
-    ]
-  },
-  {
-    "label": "Tools",
-    "items": [
-      {
-        "label": "MD5",
-        "items": [
-          {
-            "label": "Generate...",
-            "id": "TOOL_MD5_GENERATE"
-          },
-          {
-            "label": "Generate from files...",
-            "id": "TOOL_MD5_GENERATEFROMFILE"
-          },
-          {
-            "label": "Generate from selection into clipboard",
-            "id": "TOOL_MD5_GENERATEINTOCLIPBOARD"
-          }
-        ]
-      },
-      {
-        "label": "SHA-1",
-        "items": [
-          {
-            "label": "Generate...",
-            "id": "TOOL_SHA1_GENERATE"
-          },
-          {
-            "label": "Generate from files...",
-            "id": "TOOL_SHA1_GENERATEFROMFILE"
-          },
-          {
-            "label": "Generate from selection into clipboard",
-            "id": "TOOL_SHA1_GENERATEINTOCLIPBOARD"
-          }
-        ]
-      },
-      {
-        "label": "SHA-256",
-        "items": [
-          {
-            "label": "Generate...",
-            "id": "TOOL_SHA256_GENERATE"
-          },
-          {
-            "label": "Generate from files...",
-            "id": "TOOL_SHA256_GENERATEFROMFILE"
-          },
-          {
-            "label": "Generate from selection into clipboard",
-            "id": "TOOL_SHA256_GENERATEINTOCLIPBOARD"
-          }
-        ]
-      },
-      {
-        "label": "SHA-512",
-        "items": [
-          {
-            "label": "Generate...",
-            "id": "TOOL_SHA512_GENERATE"
-          },
-          {
-            "label": "Generate from files...",
-            "id": "TOOL_SHA512_GENERATEFROMFILE"
-          },
-          {
-            "label": "Generate from selection into clipboard",
-            "id": "TOOL_SHA512_GENERATEINTOCLIPBOARD"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "label": "Macro",
-    "items": [
-      {
-        "label": "Start Recording",
-        "id": "MACRO_STARTRECORDINGMACRO"
-      },
-      {
-        "label": "Stop Recording",
-        "id": "MACRO_STOPRECORDINGMACRO"
-      },
-      {
-        "label": "Playback",
-        "id": "MACRO_PLAYBACKRECORDEDMACRO",
-        "keys": [
-          "Ctrl+Shift+P"
-        ]
-      },
-      {
-        "label": "Save Current Recorded Macro...",
-        "id": "MACRO_SAVECURRENTMACRO"
-      },
-      {
-        "label": "Run a Macro Multiple Times...",
-        "id": "MACRO_RUNMULTIMACRODLG"
-      }
-    ]
-  },
-  {
-    "label": "Run",
-    "items": [
-      {
-        "label": "Run...",
-        "id": "EXECUTE",
-        "keys": [
-          "F5"
-        ]
-      },
-      {},
-      {
-        "label": "Validate shortcuts.xml",
-        "id": "EXECUTE_VALIDATE_SHORTCUTSXML"
-      }
-    ]
-  },
-  {
-    "label": "Plugins",
-    "items": [
-      {
-        "label": "Open Plugins Folder...",
-        "id": "SETTING_OPENPLUGINSDIR"
-      }
-    ]
-  },
-  {
-    "label": "Window",
-    "items": [
-      {
-        "label": "Sort By",
-        "items": [
-          {
-            "label": "Name A to Z",
-            "id": "WINDOW_SORT_FN_ASC"
-          },
-          {
-            "label": "Name Z to A",
-            "id": "WINDOW_SORT_FN_DSC"
-          },
-          {
-            "label": "Path A to Z",
-            "id": "WINDOW_SORT_FP_ASC"
-          },
-          {
-            "label": "Path Z to A",
-            "id": "WINDOW_SORT_FP_DSC"
-          },
-          {
-            "label": "Type A to Z",
-            "id": "WINDOW_SORT_FT_ASC"
-          },
-          {
-            "label": "Type Z to A",
-            "id": "WINDOW_SORT_FT_DSC"
-          },
-          {
-            "label": "Content Length Ascending",
-            "id": "WINDOW_SORT_FS_ASC"
-          },
-          {
-            "label": "Content Length Descending",
-            "id": "WINDOW_SORT_FS_DSC"
-          },
-          {
-            "label": "Modified Time Ascending",
-            "id": "WINDOW_SORT_FD_ASC"
-          },
-          {
-            "label": "Modified Time Descending",
-            "id": "WINDOW_SORT_FD_DSC"
-          }
-        ]
-      },
-      {
-        "label": "Windows...",
-        "id": "WINDOW_WINDOWS"
-      },
-      {},
-      {
-        "label": "Recent Window",
-        "id": "WINDOW_MRU_FIRST"
-      }
-    ]
-  },
-  {
-    "label": "?",
-    "items": [
-      {
-        "label": "Command Line Arguments...",
-        "id": "CMDLINEARGUMENTS"
-      },
-      {},
-      {
-        "label": "Rustpad++ Home",
-        "id": "HOMESWEETHOME"
-      },
-      {
-        "label": "Rustpad++ Project Page",
-        "id": "PROJECTPAGE"
-      },
-      {
-        "label": "Rustpad++ Online User Manual",
-        "id": "ONLINEDOCUMENT"
-      },
-      {
-        "label": "Rustpad++ Community (Forum)",
-        "id": "FORUM"
-      },
-      {},
-      {
-        "label": "Update Rustpad++",
-        "id": "UPDATE_RUSTPAD"
-      },
-      {
-        "label": "Set Updater Proxy...",
-        "id": "CONFUPDATERPROXY"
-      },
-      {},
-      {
-        "label": "Debug Info...",
-        "id": "DEBUGINFO"
-      },
-      {
-        "label": "About Rustpad++",
-        "id": "ABOUT",
-        "keys": [
-          "F1"
-        ]
-      }
-    ]
-  }
-]
+{
+  "\"": "\"",
+  "'": "'",
+  "(": "(",
+  "(0 – 30)": "(0 – 30)",
+  "(1 – 259)": "(1 – 259)",
+  "(?)": "(?)",
+  "* The modification of this setting needs to restart Rustpad++": "* The modification of this setting needs to restart Rustpad++",
+  "+": "+",
+  "->": "->",
+  "...": "...",
+  "0": "0",
+  "1": "1",
+  "1 hit": "1 hit",
+  "1 hit in 1 file of {total} searched": "1 hit in 1 file of {total} searched",
+  "1985-10-26 16:24:42\\n16:24 26/10/1985\\nOct 26, 1985  PM 4:24": "1985-10-26 16:24:42\\n16:24 26/10/1985\\nOct 26, 1985  PM 4:24",
+  "1st Style": "1st Style",
+  "1st Tab": "1st Tab",
+  "1st group": "1st group",
+  "2": "2",
+  "2nd Style": "2nd Style",
+  "2nd Tab": "2nd Tab",
+  "2nd group": "2nd group",
+  "3": "3",
+  "3rd Style": "3rd Style",
+  "3rd Tab": "3rd Tab",
+  "3rd group": "3rd group",
+  "4": "4",
+  "4th Style": "4th Style",
+  "4th Tab": "4th Tab",
+  "4th group": "4th group",
+  "5": "5",
+  "5th Style": "5th Style",
+  "5th Tab": "5th Tab",
+  "5th group": "5th group",
+  "6": "6",
+  "6th Tab": "6th Tab",
+  "6th group": "6th group",
+  "7": "7",
+  "7th Tab": "7th Tab",
+  "7th group": "7th group",
+  "8": "8",
+  "8th Tab": "8th Tab",
+  "8th group": "8th group",
+  "9": "9",
+  "9th Tab": "9th Tab",
+  ": Max Characters to Auto-Fill Find Field from Selection": ": Max Characters to Auto-Fill Find Field from Selection",
+  "<-": "<-",
+  "?": "?",
+  "A": "A",
+  "ANSI": "ANSI",
+  "ASCII characters (0–127)": "ASCII characters (0–127)",
+  "ASN.1": "ASN.1",
+  "ASP": "ASP",
+  "Abbreviation": "Abbreviation",
+  "About Rustpad++": "About Rustpad++",
+  "ActionScript": "ActionScript",
+  "Activate": "Activate",
+  "Active file's directory": "Active file's directory",
+  "Active file's name": "Active file's name",
+  "Ada": "Ada",
+  "Add": "Add",
+  "Add Files from Directory...": "Add Files from Directory...",
+  "Add Files...": "Add Files...",
+  "Add Folder": "Add Folder",
+  "Add New Project": "Add New Project",
+  "Add your character as part of word\\r(don't choose it unless you know what you're doing)": "Add your character as part of word\\r(don't choose it unless you know what you're doing)",
+  "Advanced": "Advanced",
+  "Aligned": "Aligned",
+  "All Files": "All Files",
+  "All Styles": "All Styles",
+  "Allow Auto-Completion": "Allow Auto-Completion",
+  "Allow Brace Match": "Allow Brace Match",
+  "Allow Smart Highlighting": "Allow Smart Highlighting",
+  "Allow URL Clickable Link": "Allow URL Clickable Link",
+  "Allow anywhere": "Allow anywhere",
+  "Allow folding of comments": "Allow folding of comments",
+  "Allow loading symlinks in Folder as Workspace panel": "Allow loading symlinks in Folder as Workspace panel",
+  "Allow on several lines": "Allow on several lines",
+  "Allow preceding whitespace": "Allow preceding whitespace",
+  "Alternate icons": "Alternate icons",
+  "Always in multi-instance mode": "Always in multi-instance mode",
+  "Always on Top": "Always on Top",
+  "Always open a new document in addition at startup": "Always open a new document in addition at startup",
+  "Always yes": "Always yes",
+  "Another program modified this file. Reload it and discard your unsaved changes?": "Another program modified this file. Reload it and discard your unsaved changes?",
+  "Another program modified this file. Reload it?": "Another program modified this file. Reload it?",
+  "Appearance": "Appearance",
+  "Apply": "Apply",
+  "Apply Appearance settings to C0, C1 & Unicode EOL": "Apply Appearance settings to C0, C1 & Unicode EOL",
+  "Apply Color 1": "Apply Color 1",
+  "Apply Color 2": "Apply Color 2",
+  "Apply Color 3": "Apply Color 3",
+  "Apply Color 4": "Apply Color 4",
+  "Apply Color 5": "Apply Color 5",
+  "Apply Color to Tab": "Apply Color to Tab",
+  "Apply custom color to selected text foreground": "Apply custom color to selected text foreground",
+  "Apply to opened ANSI files": "Apply to opened ANSI files",
+  "Arabic": "Arabic",
+  "Are you sure you want to delete this shortcut?": "Are you sure you want to delete this shortcut?",
+  "Are you sure you want to save all modified documents?\n\nChoose “Always yes” to skip this dialog next time.\nYou can turn it back on in Preferences.": "Are you sure you want to save all modified documents?\n\nChoose “Always yes” to skip this dialog next time.\nYou can turn it back on in Preferences.",
+  "Arrow": "Arrow",
+  "Assembly": "Assembly",
+  "Auto-Completion": "Auto-Completion",
+  "Auto-Insert": "Auto-Insert",
+  "Auto-indent": "Auto-indent",
+  "Auto-updater:": "Auto-updater:",
+  "AutoIt": "AutoIt",
+  "Autodetect character encoding": "Autodetect character encoding",
+  "Available items": "Available items",
+  "AviSynth": "AviSynth",
+  "B": "B",
+  "BaanC": "BaanC",
+  "Background color:": "Background color:",
+  "Background colour": "Background colour",
+  "Background mode": "Background mode",
+  "Backspace key unindents instead of removing single space": "Backspace key unindents instead of removing single space",
+  "Backup": "Backup",
+  "Backup on save": "Backup on save",
+  "Backup path:": "Backup path:",
+  "Backward direction": "Backward direction",
+  "Backward search is disabled for regular expressions.": "Backward search is disabled for regular expressions.",
+  "Baltic": "Baltic",
+  "Basic": "Basic",
+  "Batch": "Batch",
+  "Begin/End Select": "Begin/End Select",
+  "Begin/End Select in Column Mode": "Begin/End Select in Column Mode",
+  "Behavior": "Behavior",
+  "Big5 (Traditional)": "Big5 (Traditional)",
+  "Black": "Black",
+  "Black on white": "Black on white",
+  "Blank Operations": "Blank Operations",
+  "Blink rate:": "Blink rate:",
+  "Blitzbasic": "Blitzbasic",
+  "Block Comment": "Block Comment",
+  "Block Uncomment": "Block Uncomment",
+  "Blue": "Blue",
+  "Bold": "Bold",
+  "Bookmark": "Bookmark",
+  "Bookmark line": "Bookmark line",
+  "Border Width": "Border Width",
+  "Both": "Both",
+  "Bottom": "Bottom",
+  "Box tree": "Box tree",
+  "C": "C",
+  "C#": "C#",
+  "C++": "C++",
+  "CMD here": "CMD here",
+  "CMake": "CMake",
+  "COBOL": "COBOL",
+  "CONFLICT FOUND!": "CONFLICT FOUND!",
+  "CSS": "CSS",
+  "CSound": "CSound",
+  "Caml": "Caml",
+  "Cancel": "Cancel",
+  "Cancelled": "Cancelled",
+  "Caret Settings": "Caret Settings",
+  "Category": "Category",
+  "Celtic": "Celtic",
+  "Central European": "Central European",
+  "Change History": "Change History",
+  "Change Search Engine...": "Change Search Engine...",
+  "Change inactive tab color": "Change inactive tab color",
+  "Changes apply immediately to your user account. System defaults may take precedence.": "Changes apply immediately to your user account. System defaults may take precedence.",
+  "Character Panel": "Character Panel",
+  "Character sets": "Character sets",
+  "Characters (without line endings):": "Characters (without line endings):",
+  "Chinese": "Chinese",
+  "Choose a different file for the copy.": "Choose a different file for the copy.",
+  "Choose a search directory.": "Choose a search directory.",
+  "Choose a unique language name.": "Choose a unique language name.",
+  "Choose an existing settings folder.": "Choose an existing settings folder.",
+  "Chrome": "Chrome",
+  "Circle tree": "Circle tree",
+  "Clear": "Clear",
+  "Clear 1st Style": "Clear 1st Style",
+  "Clear 2nd Style": "Clear 2nd Style",
+  "Clear 3rd Style": "Clear 3rd Style",
+  "Clear 4th Style": "Clear 4th Style",
+  "Clear 5th Style": "Clear 5th Style",
+  "Clear All Bookmarks": "Clear All Bookmarks",
+  "Clear Change History": "Clear Change History",
+  "Clear Read-Only for All Documents": "Clear Read-Only for All Documents",
+  "Clear Style": "Clear Style",
+  "Clear all": "Clear all",
+  "Clear all Styles": "Clear all Styles",
+  "Clear all marks": "Clear all marks",
+  "Clickable Link Settings": "Clickable Link Settings",
+  "Clipboard History": "Clipboard History",
+  "Clone to Other View": "Clone to Other View",
+  "Close": "Close",
+  "Close All": "Close All",
+  "Close All BUT Pinned": "Close All BUT Pinned",
+  "Close All BUT This": "Close All BUT This",
+  "Close All Unchanged": "Close All Unchanged",
+  "Close All but Active Document": "Close All but Active Document",
+  "Close All but Pinned Documents": "Close All but Pinned Documents",
+  "Close All to the Left": "Close All to the Left",
+  "Close All to the Right": "Close All to the Right",
+  "Close Multiple Documents": "Close Multiple Documents",
+  "Close Multiple Tabs": "Close Multiple Tabs",
+  "Close these search results": "Close these search results",
+  "Close window(s)": "Close window(s)",
+  "Close:": "Close:",
+  "Cloud & Link": "Cloud & Link",
+  "Codepoint": "Codepoint",
+  "CoffeeScript": "CoffeeScript",
+  "Color Options": "Color Options",
+  "Color choice": "Color choice",
+  "Colorization": "Colorization",
+  "Colour Style": "Colour Style",
+  "Column / Multi-Selection Editor": "Column / Multi-Selection Editor",
+  "Column Editor": "Column Editor",
+  "Column Editor...": "Column Editor...",
+  "Column Mode...": "Column Mode...",
+  "Column number of caret": "Column number of caret",
+  "Comma": "Comma",
+  "Command": "Command",
+  "Command Line Arguments...": "Command Line Arguments...",
+  "Comment": "Comment",
+  "Comment & Number": "Comment & Number",
+  "Comment line": "Comment line",
+  "Comment line style": "Comment line style",
+  "Comment style": "Comment style",
+  "Comment/Uncomment": "Comment/Uncomment",
+  "Complete": "Complete",
+  "Constant width": "Constant width",
+  "Content Length Ascending": "Content Length Ascending",
+  "Content Length Descending": "Content Length Descending",
+  "Content background": "Content background",
+  "Continue character:": "Continue character:",
+  "Control background": "Control background",
+  "Convert Case to": "Convert Case to",
+  "Convert to ANSI": "Convert to ANSI",
+  "Convert to UTF-16 BE BOM": "Convert to UTF-16 BE BOM",
+  "Convert to UTF-16 LE BOM": "Convert to UTF-16 LE BOM",
+  "Convert to UTF-8": "Convert to UTF-8",
+  "Convert to UTF-8-BOM": "Convert to UTF-8-BOM",
+  "Copy": "Copy",
+  "Copy All File Paths": "Copy All File Paths",
+  "Copy All Filenames": "Copy All Filenames",
+  "Copy Binary Content": "Copy Binary Content",
+  "Copy Bookmarked Lines": "Copy Bookmarked Lines",
+  "Copy Current Dir. Path": "Copy Current Dir. Path",
+  "Copy Current Filename": "Copy Current Filename",
+  "Copy Current Full File path": "Copy Current Full File path",
+  "Copy Filename": "Copy Filename",
+  "Copy Full File Path": "Copy Full File Path",
+  "Copy Marked Text": "Copy Marked Text",
+  "Copy Name(s)": "Copy Name(s)",
+  "Copy Pathname(s)": "Copy Pathname(s)",
+  "Copy Selected Line(s)": "Copy Selected Line(s)",
+  "Copy Selected Pathname(s)": "Copy Selected Pathname(s)",
+  "Copy Styled Text": "Copy Styled Text",
+  "Copy file name": "Copy file name",
+  "Copy path": "Copy path",
+  "Copy to Clipboard": "Copy to Clipboard",
+  "Count": "Count",
+  "Create new...": "Create new...",
+  "Created:": "Created:",
+  "Current Line Indicator": "Current Line Indicator",
+  "Current line text": "Current line text",
+  "Current recorded macro": "Current recorded macro",
+  "Custom": "Custom",
+  "Custom Backup Directory": "Custom Backup Directory",
+  "Custom Color": "Custom Color",
+  "Custom format:": "Custom format:",
+  "Custom range (0–255)": "Custom range (0–255)",
+  "Customize Maximum Length:": "Customize Maximum Length:",
+  "Customize insert Date Time": "Customize insert Date Time",
+  "Customized": "Customized",
+  "Cut": "Cut",
+  "Cut Binary Content": "Cut Binary Content",
+  "Cut Bookmarked Lines": "Cut Bookmarked Lines",
+  "Cyan": "Cyan",
+  "Cyrillic": "Cyrillic",
+  "D": "D",
+  "Dark Mode": "Dark Mode",
+  "Dark mode": "Dark mode",
+  "Darker text": "Darker text",
+  "Date Time (customized)": "Date Time (customized)",
+  "Date Time (long)": "Date Time (long)",
+  "Date Time (short)": "Date Time (short)",
+  "Deactivate Word Wrap globally": "Deactivate Word Wrap globally",
+  "Debug Info...": "Debug Info...",
+  "Decimal separator": "Decimal separator",
+  "Decrease Line Indent": "Decrease Line Indent",
+  "Default": "Default",
+  "Default (mono-instance)": "Default (mono-instance)",
+  "Default Directory": "Default Directory",
+  "Default Open/Save file Directory": "Default Open/Save file Directory",
+  "Default ext.:": "Default ext.:",
+  "Default keywords": "Default keywords",
+  "Default language:": "Default language:",
+  "Default style": "Default style",
+  "Define Large File Size:": "Define Large File Size:",
+  "Define your language...": "Define your language...",
+  "Delete": "Delete",
+  "Delimiter": "Delimiter",
+  "Delimiter 1": "Delimiter 1",
+  "Delimiter 1 style": "Delimiter 1 style",
+  "Delimiter 2": "Delimiter 2",
+  "Delimiter 2 style": "Delimiter 2 style",
+  "Delimiter 3": "Delimiter 3",
+  "Delimiter 3 style": "Delimiter 3 style",
+  "Delimiter 4": "Delimiter 4",
+  "Delimiter 4 style": "Delimiter 4 style",
+  "Delimiter 5": "Delimiter 5",
+  "Delimiter 5 style": "Delimiter 5 style",
+  "Delimiter 6": "Delimiter 6",
+  "Delimiter 6 style": "Delimiter 6 style",
+  "Delimiter 7": "Delimiter 7",
+  "Delimiter 7 style": "Delimiter 7 style",
+  "Delimiter 8": "Delimiter 8",
+  "Delimiter 8 style": "Delimiter 8 style",
+  "Delimiter selection settings (Ctrl + Mouse double click)": "Delimiter selection settings (Ctrl + Mouse double click)",
+  "Dialog Font (Need to restart Rustpad++)": "Dialog Font (Need to restart Rustpad++)",
+  "Dialog background": "Dialog background",
+  "Diff": "Diff",
+  "Direction": "Direction",
+  "Directory :": "Directory :",
+  "Directory:": "Directory:",
+  "Disable": "Disable",
+  "Disable advanced scrolling feature due to touchpad issue": "Disable advanced scrolling feature due to touchpad issue",
+  "Disable selected text drag-and-drop": "Disable selected text drag-and-drop",
+  "Disabled items": "Disabled items",
+  "Disabled text": "Disabled text",
+  "Display": "Display",
+  "Display bookmark": "Display bookmark",
+  "Distraction Free": "Distraction Free",
+  "Distraction Free Mode": "Distraction Free Mode",
+  "Dock": "Dock",
+  "Document List": "Document List",
+  "Document Map": "Document Map",
+  "Document Peeker": "Document Peeker",
+  "Document Switcher (Ctrl+TAB)": "Document Switcher (Ctrl+TAB)",
+  "Document length:": "Document length:",
+  "Documentation": "Documentation",
+  "Don't check at launch time": "Don't check at launch time",
+  "Dot": "Dot",
+  "Double click to close document": "Double click to close document",
+  "Down": "Down",
+  "Draw a coloured bar on active tab": "Draw a coloured bar on active tab",
+  "DuckDuckGo": "DuckDuckGo",
+  "Duplicate Current Line": "Duplicate Current Line",
+  "Dynamic width": "Dynamic width",
+  "E": "E",
+  "ENTER": "ENTER",
+  "EOL (CRLF)": "EOL (CRLF)",
+  "EOL Conversion": "EOL Conversion",
+  "EOL to Space": "EOL to Space",
+  "ESCRIPT": "ESCRIPT",
+  "EUC-KR": "EUC-KR",
+  "Eastern European": "Eastern European",
+  "Edge": "Edge",
+  "Edge disabled": "Edge disabled",
+  "Edge highlight": "Edge highlight",
+  "Edit": "Edit",
+  "Edit Popup ContextMenu": "Edit Popup ContextMenu",
+  "Editing 1": "Editing 1",
+  "Editing 2": "Editing 2",
+  "Empty Recent Files List": "Empty Recent Files List",
+  "Enable": "Enable",
+  "Enable Column Selection to Multi-Editing": "Enable Column Selection to Multi-Editing",
+  "Enable Copy/Cut Line without selection": "Enable Copy/Cut Line without selection",
+  "Enable Large File Restriction (no syntax highlighting)": "Enable Large File Restriction (no syntax highlighting)",
+  "Enable MRU behaviour": "Enable MRU behaviour",
+  "Enable Multi-Editing (Ctrl+Mouse click/selection)": "Enable Multi-Editing (Ctrl+Mouse click/selection)",
+  "Enable Save All confirm dialog": "Enable Save All confirm dialog",
+  "Enable auto-completion on each input": "Enable auto-completion on each input",
+  "Enable for all opened files": "Enable for all opened files",
+  "Enable for current file(s)": "Enable for current file(s)",
+  "Enable fullbox mode": "Enable fullbox mode",
+  "Enable pin tab feature": "Enable pin tab feature",
+  "Enable scrolling beyond last line": "Enable scrolling beyond last line",
+  "Enable session snapshot and periodic backup": "Enable session snapshot and periodic backup",
+  "Enable smooth font": "Enable smooth font",
+  "Enable virtual space": "Enable virtual space",
+  "Enable word wrap by default for each document": "Enable word wrap by default for each document",
+  "Encoding": "Encoding",
+  "Enter a program to run": "Enter a program to run",
+  "Enter a valid range from 0 to 255.": "Enter a valid range from 0 to 255.",
+  "Enter a valid tab name (1–63 characters).": "Enter a valid tab name (1–63 characters).",
+  "Enter text to insert.": "Enter text to insert.",
+  "Erlang": "Erlang",
+  "Error": "Error",
+  "ErrorList": "ErrorList",
+  "Escape Sequence (ANSI)": "Escape Sequence (ANSI)",
+  "Escape:": "Escape:",
+  "Example: https://www.google.com/search?q=$(CURRENT_WORD)": "Example: https://www.google.com/search?q=$(CURRENT_WORD)",
+  "Executable File": "Executable File",
+  "Exit": "Exit",
+  "Exit on close the last tab": "Exit on close the last tab",
+  "Explorer": "Explorer",
+  "Explorer here": "Explorer here",
+  "Export...": "Export...",
+  "Ext.": "Ext.",
+  "Ext.:": "Ext.:",
+  "Extended (\\\\n, \\\\r, \\\\t, \\\\0, \\\\x...)": "Extended (\\\\n, \\\\r, \\\\t, \\\\0, \\\\x...)",
+  "Extras 1:": "Extras 1:",
+  "Extras 2:": "Extras 2:",
+  "F": "F",
+  "File": "File",
+  "File Association": "File Association",
+  "File Status Auto-Detection": "File Status Auto-Detection",
+  "File extension (with .)": "File extension (with .)",
+  "File is too big to be opened by Rustpad++.": "File is too big to be opened by Rustpad++.",
+  "File name without extension": "File name without extension",
+  "File path": "File path",
+  "Files with unsaved changes will be skipped.": "Files with unsaved changes will be skipped.",
+  "Fill Find Field with Selected Text": "Fill Find Field with Selected Text",
+  "Fill Find in Files Directory Field Based On Active Document": "Fill Find in Files Directory Field Based On Active Document",
+  "Filled Fluent UI: large": "Filled Fluent UI: large",
+  "Filled Fluent UI: small": "Filled Fluent UI: small",
+  "Filter": "Filter",
+  "Filters :": "Filters :",
+  "Find": "Find",
+  "Find (Volatile) Next": "Find (Volatile) Next",
+  "Find (Volatile) Previous": "Find (Volatile) Previous",
+  "Find All": "Find All",
+  "Find Mark Style": "Find Mark Style",
+  "Find Next": "Find Next",
+  "Find Previous": "Find Previous",
+  "Find characters in range": "Find characters in range",
+  "Find characters in range...": "Find characters in range...",
+  "Find dialog remains open after search that outputs to results window": "Find dialog remains open after search that outputs to results window",
+  "Find in Files": "Find in Files",
+  "Find in Files...": "Find in Files...",
+  "Find in Files: Prefer on‑disk file content over open buffers": "Find in Files: Prefer on‑disk file content over open buffers",
+  "Find in Projects": "Find in Projects",
+  "Find in Projects...": "Find in Projects...",
+  "Find in search results": "Find in search results",
+  "Find in these search results...": "Find in these search results...",
+  "Find what :": "Find what :",
+  "Find...": "Find...",
+  "Find:": "Find:",
+  "Firefox": "Firefox",
+  "First Tab": "First Tab",
+  "Fluent UI: large": "Fluent UI: large",
+  "Fluent UI: small": "Fluent UI: small",
+  "Focus on Another View": "Focus on Another View",
+  "Fold All": "Fold All",
+  "Fold Current Level": "Fold Current Level",
+  "Fold Level": "Fold Level",
+  "Fold Margin Style": "Fold Margin Style",
+  "Fold all": "Fold all",
+  "Fold compact (fold empty lines too)": "Fold compact (fold empty lines too)",
+  "Folder & Default": "Folder & Default",
+  "Folder Name": "Folder Name",
+  "Folder as Workspace": "Folder as Workspace",
+  "Folding in code 1 style": "Folding in code 1 style",
+  "Folding in code 2 style (separators needed)": "Folding in code 2 style (separators needed)",
+  "Folding in comment style": "Folding in comment style",
+  "Follow Windows": "Follow Windows",
+  "Follow current document": "Follow current document",
+  "Font Style": "Font Style",
+  "Font name:": "Font name:",
+  "Font options": "Font options",
+  "Font size:": "Font size:",
+  "Footer": "Footer",
+  "Force at beginning of line": "Force at beginning of line",
+  "Force background color for all styles": "Force background color for all styles",
+  "Force bold choice for all styles": "Force bold choice for all styles",
+  "Force font choice for all styles": "Force font choice for all styles",
+  "Force font size choice for all styles": "Force font size choice for all styles",
+  "Force foreground color for all styles": "Force foreground color for all styles",
+  "Force italic choice for all styles": "Force italic choice for all styles",
+  "Force underline choice for all styles": "Force underline choice for all styles",
+  "Foreground color:": "Foreground color:",
+  "Foreground colour": "Foreground colour",
+  "Format": "Format",
+  "Format (Line ending)": "Format (Line ending)",
+  "Forth": "Forth",
+  "Fortran (fixed form)": "Fortran (fixed form)",
+  "Fortran (free form)": "Fortran (free form)",
+  "Frame": "Frame",
+  "Freebasic": "Freebasic",
+  "From": "From",
+  "From :": "From :",
+  "Full File Name Path": "Full File Name Path",
+  "Full file path:": "Full file path:",
+  "Full path of Rustpad++": "Full path of Rustpad++",
+  "Full path to active file": "Full path to active file",
+  "Function Completion": "Function Completion",
+  "Function List": "Function List",
+  "Function Parameters Hint": "Function Parameters Hint",
+  "Function Parameters Next Hint": "Function Parameters Next Hint",
+  "Function Parameters Previous Hint": "Function Parameters Previous Hint",
+  "Function and word completion": "Function and word completion",
+  "Function completion": "Function completion",
+  "Function parameters hint on input": "Function parameters hint on input",
+  "G": "G",
+  "GB2312 (Simplified)": "GB2312 (Simplified)",
+  "GDScript": "GDScript",
+  "General": "General",
+  "Generate from files...": "Generate from files...",
+  "Generate from selection into clipboard": "Generate from selection into clipboard",
+  "Generate...": "Generate...",
+  "Go": "Go",
+  "Go To...": "Go To...",
+  "Go to Matching Brace": "Go to Matching Brace",
+  "Go to Next Change": "Go to Next Change",
+  "Go to Previous Change": "Go to Previous Change",
+  "Go to settings": "Go to settings",
+  "Go to...": "Go to...",
+  "Google": "Google",
+  "Greek": "Greek",
+  "Green": "Green",
+  "Group by View": "Group by View",
+  "Gui4Cli": "Gui4Cli",
+  "H": "H",
+  "HTML": "HTML",
+  "Haskell": "Haskell",
+  "Header": "Header",
+  "Header and Footer": "Header and Footer",
+  "Hebrew": "Hebrew",
+  "Here display your variable settings": "Here display your variable settings",
+  "Hide": "Hide",
+  "Hide (use Alt or F10 key to toggle)": "Hide (use Alt or F10 key to toggle)",
+  "Hide Lines": "Hide Lines",
+  "Hide right shortcuts ＋ ▼ ✕": "Hide right shortcuts ＋ ▼ ✕",
+  "Highlight Background": "Highlight Background",
+  "Highlight Matching Tags": "Highlight Matching Tags",
+  "Highlight all": "Highlight all",
+  "Highlight another view": "Highlight another view",
+  "Highlight comment/php/asp zone": "Highlight comment/php/asp zone",
+  "Highlight tag attributes": "Highlight tag attributes",
+  "Highlighting": "Highlighting",
+  "Hold Alt+Shift and use the arrow keys to select a rectangle. Press Alt+C to edit the column.": "Hold Alt+Shift and use the arrow keys to select a rectangle. Press Alt+C to edit the column.",
+  "Hollywood": "Hollywood",
+  "Hot track item": "Hot track item",
+  "I": "I",
+  "IE": "IE",
+  "INI file": "INI file",
+  "ISO 8859-1": "ISO 8859-1",
+  "ISO 8859-13": "ISO 8859-13",
+  "ISO 8859-14": "ISO 8859-14",
+  "ISO 8859-15": "ISO 8859-15",
+  "ISO 8859-2": "ISO 8859-2",
+  "ISO 8859-3": "ISO 8859-3",
+  "ISO 8859-4": "ISO 8859-4",
+  "ISO 8859-5": "ISO 8859-5",
+  "ISO 8859-6": "ISO 8859-6",
+  "ISO 8859-7": "ISO 8859-7",
+  "ISO 8859-8": "ISO 8859-8",
+  "ISO 8859-9": "ISO 8859-9",
+  "Ignore Case & Whole Word": "Ignore Case & Whole Word",
+  "Ignore case": "Ignore case",
+  "Ignore numbers": "Ignore numbers",
+  "Import": "Import",
+  "Import plugin(s)...": "Import plugin(s)...",
+  "Import style theme(s)...": "Import style theme(s)...",
+  "Import...": "Import...",
+  "In Submenu": "In Submenu",
+  "In all sub-folders": "In all sub-folders",
+  "In hidden folders": "In hidden folders",
+  "In selection": "In selection",
+  "Increase Line Indent": "Increase Line Indent",
+  "Increase by:": "Increase by:",
+  "Incremental Search": "Incremental Search",
+  "Indent": "Indent",
+  "Indent Settings": "Indent Settings",
+  "Indent size:": "Indent size:",
+  "Indent using:": "Indent using:",
+  "Indentation": "Indentation",
+  "Initial number:": "Initial number:",
+  "Inno Setup": "Inno Setup",
+  "Insert": "Insert",
+  "Insert Blank Line Above Current": "Insert Blank Line Above Current",
+  "Insert Blank Line Below Current": "Insert Blank Line Below Current",
+  "Insert Selection": "Insert Selection",
+  "Intel HEX": "Intel HEX",
+  "Invalid number for this format.": "Invalid number for this format.",
+  "Inverse Bookmarks": "Inverse Bookmarks",
+  "Invert": "Invert",
+  "Italic": "Italic",
+  "J": "J",
+  "JSON": "JSON",
+  "JSON5": "JSON5",
+  "JSP": "JSP",
+  "Japanese": "Japanese",
+  "Java": "Java",
+  "JavaScript": "JavaScript",
+  "Join Lines": "Join Lines",
+  "Jump Down": "Jump Down",
+  "Jump Up": "Jump Up",
+  "KIXtart": "KIXtart",
+  "KOI8-R": "KOI8-R",
+  "KOI8-U": "KOI8-U",
+  "Keep file": "Keep file",
+  "Keep selection when right-click outside of selection": "Keep selection when right-click outside of selection",
+  "Keyword 1": "Keyword 1",
+  "Keyword 2": "Keyword 2",
+  "Keyword 3": "Keyword 3",
+  "Keyword 4": "Keyword 4",
+  "Keyword 5": "Keyword 5",
+  "Keyword 6": "Keyword 6",
+  "Keyword 7": "Keyword 7",
+  "Keyword 8": "Keyword 8",
+  "Keywords Lists": "Keywords Lists",
+  "Korean": "Korean",
+  "L": "L",
+  "LISP": "LISP",
+  "LaTeX": "LaTeX",
+  "Language": "Language",
+  "Language Menu": "Language Menu",
+  "Language:": "Language:",
+  "Large File Restriction": "Large File Restriction",
+  "Last Tab": "Last Tab",
+  "Leading:": "Leading:",
+  "Left": "Left",
+  "Left part": "Left part",
+  "Light mode": "Light mode",
+  "Line": "Line",
+  "Line Number": "Line Number",
+  "Line Operations": "Line Operations",
+  "Line Wrap": "Line Wrap",
+  "Line comment position": "Line comment position",
+  "Line number :": "Line number :",
+  "Line number of caret": "Line number of caret",
+  "Lines:": "Lines:",
+  "Link": "Link",
+  "Load Session...": "Load Session...",
+  "Local settings were saved, but the shared folder could not be updated. Exit anyway?": "Local settings were saved, but the shared folder could not be updated. Exit anyway?",
+  "Localization": "Localization",
+  "Locate current file": "Locate current file",
+  "Lock (no drag and drop)": "Lock (no drag and drop)",
+  "Look & feel": "Look & feel",
+  "Lua": "Lua",
+  "M": "M",
+  "MB   (1 - 2046)": "MB   (1 - 2046)",
+  "MD5": "MD5",
+  "MISC.": "MISC.",
+  "MMIXAL": "MMIXAL",
+  "MS-DOS Style": "MS-DOS Style",
+  "Macintosh": "Macintosh",
+  "Macintosh (CR)": "Macintosh (CR)",
+  "Macro": "Macro",
+  "Macro to run": "Macro to run",
+  "Macros": "Macros",
+  "Main menu": "Main menu",
+  "Make auto-completion list brief": "Make auto-completion list brief",
+  "Make current level folding/unfolding commands toggleable": "Make current level folding/unfolding commands toggleable",
+  "Make language menu compact": "Make language menu compact",
+  "Makefile": "Makefile",
+  "Margin Setting (Unit:mm)": "Margin Setting (Unit:mm)",
+  "Margins/Border/Edge": "Margins/Border/Edge",
+  "Mark": "Mark",
+  "Mark All": "Mark All",
+  "Mark...": "Mark...",
+  "Match Case & Whole Word": "Match Case & Whole Word",
+  "Match Case Only": "Match Case Only",
+  "Match Whole Word Only": "Match Whole Word Only",
+  "Match case": "Match case",
+  "Match whole word only": "Match whole word only",
+  "Matched pair 1:": "Matched pair 1:",
+  "Matched pair 2:": "Matched pair 2:",
+  "Matched pair 3:": "Matched pair 3:",
+  "Matching": "Matching",
+  "Matlab": "Matlab",
+  "Max. number of entries:": "Max. number of entries:",
+  "Max. tab label length:": "Max. tab label length:",
+  "Menu": "Menu",
+  "Microsoft Transact-SQL": "Microsoft Transact-SQL",
+  "Middle part": "Middle part",
+  "Middle:": "Middle:",
+  "Minimum Size for Auto-Checking \"In selection\":": "Minimum Size for Auto-Checking \"In selection\":",
+  "Modified Time Ascending": "Modified Time Ascending",
+  "Modified Time Descending": "Modified Time Descending",
+  "Modified time": "Modified time",
+  "Modified:": "Modified:",
+  "Modify": "Modify",
+  "Modify File Path": "Modify File Path",
+  "Modify Shortcut/Delete Command...": "Modify Shortcut/Delete Command...",
+  "Modify Shortcut/Delete Macro...": "Modify Shortcut/Delete Macro...",
+  "Monitoring (tail -f)": "Monitoring (tail -f)",
+  "Move Document": "Move Document",
+  "Move Down": "Move Down",
+  "Move Down Current Line": "Move Down Current Line",
+  "Move Tab Backward": "Move Tab Backward",
+  "Move Tab Forward": "Move Tab Forward",
+  "Move Up": "Move Up",
+  "Move Up Current Line": "Move Up Current Line",
+  "Move to End": "Move to End",
+  "Move to New Instance": "Move to New Instance",
+  "Move to Other View": "Move to Other View",
+  "Move to Recycle Bin": "Move to Recycle Bin",
+  "Move to Start": "Move to Start",
+  "Move/Clone Current Document": "Move/Clone Current Document",
+  "Multi-Editing": "Multi-Editing",
+  "Multi-Instance & Date": "Multi-Instance & Date",
+  "Multi-instance settings *": "Multi-instance settings *",
+  "Multi-line": "Multi-line",
+  "Multi-select All": "Multi-select All",
+  "Multi-select Next": "Multi-select Next",
+  "Mute all sounds": "Mute all sounds",
+  "N": "N",
+  "NSIS": "NSIS",
+  "Name": "Name",
+  "Name :": "Name :",
+  "Name A to Z": "Name A to Z",
+  "Name Z to A": "Name Z to A",
+  "Name already exists": "Name already exists",
+  "Name:": "Name:",
+  "Nesting": "Nesting",
+  "New": "New",
+  "New Document": "New Document",
+  "New Workspace": "New Workspace",
+  "New name": "New name",
+  "Next Bookmark": "Next Bookmark",
+  "Next Search Result": "Next Search Result",
+  "Next Tab": "Next Tab",
+  "Nim": "Nim",
+  "Nncrontab": "Nncrontab",
+  "No": "No",
+  "No Cloud": "No Cloud",
+  "No background color": "No background color",
+  "No edge": "No edge",
+  "No shortcut conflicts for this item.": "No shortcut conflicts for this item.",
+  "No underline": "No underline",
+  "Non-ASCII characters (128–255)": "Non-ASCII characters (128–255)",
+  "Non-Printing Characters": "Non-Printing Characters",
+  "None": "None",
+  "None (Normal Text)": "None (Normal Text)",
+  "Normal": "Normal",
+  "North European": "North European",
+  "Number style": "Number style",
+  "Number to Insert": "Number to Insert",
+  "Numbers": "Numbers",
+  "O": "O",
+  "OEM 720": "OEM 720",
+  "OEM 737": "OEM 737",
+  "OEM 775": "OEM 775",
+  "OEM 850": "OEM 850",
+  "OEM 852": "OEM 852",
+  "OEM 855": "OEM 855",
+  "OEM 857": "OEM 857",
+  "OEM 858": "OEM 858",
+  "OEM 860 : Portuguese": "OEM 860 : Portuguese",
+  "OEM 861 : Icelandic": "OEM 861 : Icelandic",
+  "OEM 862": "OEM 862",
+  "OEM 863 : French": "OEM 863 : French",
+  "OEM 865 : Nordic": "OEM 865 : Nordic",
+  "OEM 866": "OEM 866",
+  "OEM 869": "OEM 869",
+  "OEM-US : CP437": "OEM-US : CP437",
+  "OK": "OK",
+  "OScript": "OScript",
+  "Objective-C": "Objective-C",
+  "Offset": "Offset",
+  "Olive": "Olive",
+  "On Selection": "On Selection",
+  "Only File Name": "Only File Name",
+  "Open": "Open",
+  "Open All Recent Files": "Open All Recent Files",
+  "Open Containing Folder": "Open Containing Folder",
+  "Open Containing Folder as Workspace": "Open Containing Folder as Workspace",
+  "Open Containing Folder in Explorer": "Open Containing Folder in Explorer",
+  "Open Containing Folder in PowerShell": "Open Containing Folder in PowerShell",
+  "Open Containing Folder in cmd": "Open Containing Folder in cmd",
+  "Open File": "Open File",
+  "Open Folder as Workspace...": "Open Folder as Workspace...",
+  "Open Plugins Folder...": "Open Plugins Folder...",
+  "Open Selected Pathname(s)": "Open Selected Pathname(s)",
+  "Open User Defined Language folder...": "Open User Defined Language folder...",
+  "Open Workspace": "Open Workspace",
+  "Open all files of folder instead of launching Folder as Workspace on folder dropping": "Open all files of folder instead of launching Folder as Workspace on folder dropping",
+  "Open in Default Viewer": "Open in Default Viewer",
+  "Open in New Instance": "Open in New Instance",
+  "Open into": "Open into",
+  "Open session in a new instance (and save session automatically on exit)": "Open session in a new instance (and save session automatically on exit)",
+  "Open...": "Open...",
+  "Open:": "Open:",
+  "Opening a huge file of 2GB+ could take several minutes.\nDo you want to open it?": "Opening a huge file of 2GB+ could take several minutes.\nDo you want to open it?",
+  "Opening huge file warning": "Opening huge file warning",
+  "Operators & Delimiters": "Operators & Delimiters",
+  "Operators 1": "Operators 1",
+  "Operators 2": "Operators 2",
+  "Operators 2 (separators required)": "Operators 2 (separators required)",
+  "Operators style": "Operators style",
+  "P": "P",
+  "PHP": "PHP",
+  "Padding": "Padding",
+  "Panel State and [-nosession] *": "Panel State and [-nosession] *",
+  "Partial": "Partial",
+  "Pascal": "Pascal",
+  "Paste": "Paste",
+  "Paste Binary Content": "Paste Binary Content",
+  "Paste HTML Content": "Paste HTML Content",
+  "Paste RTF Content": "Paste RTF Content",
+  "Paste Special": "Paste Special",
+  "Paste to (Replace) Bookmarked Lines": "Paste to (Replace) Bookmarked Lines",
+  "Path": "Path",
+  "Path A to Z": "Path A to Z",
+  "Path Completion": "Path Completion",
+  "Path Z to A": "Path Z to A",
+  "Peek on document map": "Peek on document map",
+  "Peek on tab": "Peek on tab",
+  "Performance": "Performance",
+  "Perl": "Perl",
+  "Phrase not found": "Phrase not found",
+  "Pin Tab": "Pin Tab",
+  "Plain Text": "Plain Text",
+  "Playback": "Playback",
+  "Plugin": "Plugin",
+  "Plugin Panels": "Plugin Panels",
+  "Plugin commands": "Plugin commands",
+  "Plugins": "Plugins",
+  "Post-It": "Post-It",
+  "PostScript": "PostScript",
+  "PowerShell": "PowerShell",
+  "PowerShell here": "PowerShell here",
+  "Preferences": "Preferences",
+  "Preferences...": "Preferences...",
+  "Prefix 1:": "Prefix 1:",
+  "Prefix 2:": "Prefix 2:",
+  "Prefix mode": "Prefix mode",
+  "Prevent control character (C0 code) typing into document": "Prevent control character (C0 code) typing into document",
+  "Previous Bookmark": "Previous Bookmark",
+  "Previous Search Result": "Previous Search Result",
+  "Previous Tab": "Previous Tab",
+  "Print": "Print",
+  "Print Now": "Print Now",
+  "Print formfeed as page break": "Print formfeed as page break",
+  "Print line number": "Print line number",
+  "Print...": "Print...",
+  "Project Name": "Project Name",
+  "Project Panel 1": "Project Panel 1",
+  "Project Panel 2": "Project Panel 2",
+  "Project Panel 3": "Project Panel 3",
+  "Project Panels": "Project Panels",
+  "Proper Case": "Proper Case",
+  "Proper Case (blend)": "Proper Case (blend)",
+  "Properties": "Properties",
+  "Purebasic": "Purebasic",
+  "Purge for each search": "Purge for each search",
+  "Purge for every search": "Purge for every search",
+  "Purple": "Purple",
+  "Python": "Python",
+  "R": "R",
+  "REBOL": "REBOL",
+  "Raku": "Raku",
+  "Randomize Line Order": "Randomize Line Order",
+  "Range:": "Range:",
+  "Reached end of page, continued from top": "Reached end of page, continued from top",
+  "Reached top of page, continued from bottom": "Reached top of page, continued from bottom",
+  "Read-Only Attribute in Windows": "Read-Only Attribute in Windows",
+  "Read-Only for All Documents": "Read-Only for All Documents",
+  "Read-Only in Rustpad++": "Read-Only in Rustpad++",
+  "Read-Only on Current Document": "Read-Only on Current Document",
+  "Read-only": "Read-only",
+  "Read-only file attribute": "Read-only file attribute",
+  "Recent Files": "Recent Files",
+  "Recent Files History": "Recent Files History",
+  "Recent Window": "Recent Window",
+  "Red": "Red",
+  "Redact Selection █ (Shift: ●)": "Redact Selection █ (Shift: ●)",
+  "Redo": "Redo",
+  "Reduce": "Reduce",
+  "Registered extensions:": "Registered extensions:",
+  "Registry": "Registry",
+  "Regular expression": "Regular expression",
+  "Reload": "Reload",
+  "Reload Workspace": "Reload Workspace",
+  "Reload from Disk": "Reload from Disk",
+  "Remember current session for next launch": "Remember current session for next launch",
+  "Remember inaccessible files from past session": "Remember inaccessible files from past session",
+  "Remember last used directory": "Remember last used directory",
+  "Remember panel state (panel is open) in other instances (multi-instance mode) or when using command line parameter [-nosession]": "Remember panel state (panel is open) in other instances (multi-instance mode) or when using command line parameter [-nosession]",
+  "Remove": "Remove",
+  "Remove \"{}\" from this workspace?": "Remove \"{}\" from this workspace?",
+  "Remove All": "Remove All",
+  "Remove Bookmarked Lines": "Remove Bookmarked Lines",
+  "Remove Color": "Remove Color",
+  "Remove Consecutive Duplicate Lines": "Remove Consecutive Duplicate Lines",
+  "Remove Duplicate Lines": "Remove Duplicate Lines",
+  "Remove Empty Lines": "Remove Empty Lines",
+  "Remove Empty Lines (Containing Blank characters)": "Remove Empty Lines (Containing Blank characters)",
+  "Remove Non-Bookmarked Lines": "Remove Non-Bookmarked Lines",
+  "Remove the existing subfolder first.": "Remove the existing subfolder first.",
+  "Rename": "Rename",
+  "Rename Current Tab": "Rename Current Tab",
+  "Rename...": "Rename...",
+  "Repeat:": "Repeat:",
+  "Replace": "Replace",
+  "Replace All": "Replace All",
+  "Replace all occurrences in these files?": "Replace all occurrences in these files?",
+  "Replace in Files": "Replace in Files",
+  "Replace in Projects": "Replace in Projects",
+  "Replace text on disk and keep open drafts unchanged.": "Replace text on disk and keep open drafts unchanged.",
+  "Replace with :": "Replace with :",
+  "Replace...": "Replace...",
+  "Replacements {count} · Files {files} · Skipped {skipped}": "Replacements {count} · Files {files} · Skipped {skipped}",
+  "Replacing...": "Replacing...",
+  "Reset": "Reset",
+  "Reset    ⌄": "Reset    ⌄",
+  "Resource file": "Resource file",
+  "Restart Rustpad++ to apply the settings folder.": "Restart Rustpad++ to apply the settings folder.",
+  "Restore Default Zoom": "Restore Default Zoom",
+  "Restore Recent Closed File": "Restore Recent Closed File",
+  "Reverse Line Order": "Reverse Line Order",
+  "Reverse default date time order (short & long formats)": "Reverse default date time order (short & long formats)",
+  "Right": "Right",
+  "Right part": "Right part",
+  "Rotate to left": "Rotate to left",
+  "Rotate to right": "Rotate to right",
+  "Ruby": "Ruby",
+  "Run": "Run",
+  "Run a Macro Multiple Times": "Run a Macro Multiple Times",
+  "Run a Macro Multiple Times...": "Run a Macro Multiple Times...",
+  "Run by system": "Run by system",
+  "Run commands": "Run commands",
+  "Run until the end of file": "Run until the end of file",
+  "Run...": "Run...",
+  "Rust": "Rust",
+  "Rustpad++ Community (Forum)": "Rustpad++ Community (Forum)",
+  "Rustpad++ Home": "Rustpad++ Home",
+  "Rustpad++ Online User Manual": "Rustpad++ Online User Manual",
+  "Rustpad++ Project Page": "Rustpad++ Project Page",
+  "Rustpad++ User Defined Languages Collection": "Rustpad++ User Defined Languages Collection",
+  "Rustpad++ directory": "Rustpad++ directory",
+  "S": "S",
+  "S-Record": "S-Record",
+  "SAS": "SAS",
+  "SHA-1": "SHA-1",
+  "SHA-256": "SHA-256",
+  "SHA-512": "SHA-512",
+  "SQL": "SQL",
+  "Save": "Save",
+  "Save & Close": "Save & Close",
+  "Save All": "Save All",
+  "Save As...": "Save As...",
+  "Save Current Recorded Macro...": "Save Current Recorded Macro...",
+  "Save Session...": "Save Session...",
+  "Save a Copy As...": "Save a Copy As...",
+  "Save as...": "Save as...",
+  "Save changes to workspace \"{}\"?": "Save changes to workspace \"{}\"?",
+  "Save file \"{}\"?": "Save file \"{}\"?",
+  "Save...": "Save...",
+  "Scheme": "Scheme",
+  "Scintilla commands": "Scintilla commands",
+  "Scroll to the last line after update": "Scroll to the last line after update",
+  "Search": "Search",
+  "Search Engine": "Search Engine",
+  "Search Engine (for command \"Search on Internet\")": "Search Engine (for command \"Search on Internet\")",
+  "Search Mode": "Search Mode",
+  "Search Result window: show only one entry per found line if possible": "Search Result window: show only one entry per found line if possible",
+  "Search Results Window": "Search Results Window",
+  "Search on Internet": "Search on Internet",
+  "Search only in found lines": "Search only in found lines",
+  "Search results": "Search results",
+  "Searching": "Searching",
+  "Searching...": "Searching...",
+  "Select All": "Select All",
+  "Select All In-between {} [] or ()": "Select All In-between {} [] or ()",
+  "Select Word Under Caret when Nothing Selected": "Select Word Under Caret when Nothing Selected",
+  "Select a project panel.": "Select a project panel.",
+  "Select and Find Next": "Select and Find Next",
+  "Select and Find Previous": "Select and Find Previous",
+  "Select theme:": "Select theme:",
+  "Selected word or word under caret": "Selected word or word under caret",
+  "Sentence case": "Sentence case",
+  "Sentence case (blend)": "Sentence case (blend)",
+  "Session file ext.:": "Session file ext.:",
+  "Session snapshot and periodic backup": "Session snapshot and periodic backup",
+  "Set Updater Proxy": "Set Updater Proxy",
+  "Set Updater Proxy...": "Set Updater Proxy...",
+  "Set your cloud location path here:": "Set your cloud location path here:",
+  "Set your search engine here:": "Set your search engine here:",
+  "Settings": "Settings",
+  "Settings on cloud": "Settings on cloud",
+  "Shell": "Shell",
+  "Shift-JIS": "Shift-JIS",
+  "Shortcut": "Shortcut",
+  "Shortcut :": "Shortcut :",
+  "Shortcut Mapper": "Shortcut Mapper",
+  "Shortcut Mapper...": "Shortcut Mapper...",
+  "Show All Characters": "Show All Characters",
+  "Show Control Characters & Unicode EOL": "Show Control Characters & Unicode EOL",
+  "Show End of Line": "Show End of Line",
+  "Show Indent Guide": "Show Indent Guide",
+  "Show Non-Printing Characters": "Show Non-Printing Characters",
+  "Show Space and Tab": "Show Space and Tab",
+  "Show Symbol": "Show Symbol",
+  "Show Wrap Symbol": "Show Wrap Symbol",
+  "Show buttons on inactive tabs": "Show buttons on inactive tabs",
+  "Show close button": "Show close button",
+  "Show in the margin": "Show in the margin",
+  "Show in the text": "Show in the text",
+  "Show only filename in title bar": "Show only filename in title bar",
+  "Show only pinned button": "Show only pinned button",
+  "Simple": "Simple",
+  "Simple backup": "Simple backup",
+  "Single Line Comment": "Single Line Comment",
+  "Single Line Uncomment": "Single Line Uncomment",
+  "Size": "Size",
+  "Size:": "Size:",
+  "Skip Current & Go to Next Multi-select": "Skip Current & Go to Next Multi-select",
+  "Smalltalk": "Smalltalk",
+  "Smart Highlighting": "Smart Highlighting",
+  "Sort": "Sort",
+  "Sort By": "Sort By",
+  "Sort Lines As Decimals (Comma) Ascending": "Sort Lines As Decimals (Comma) Ascending",
+  "Sort Lines As Decimals (Comma) Descending": "Sort Lines As Decimals (Comma) Descending",
+  "Sort Lines As Decimals (Dot) Ascending": "Sort Lines As Decimals (Dot) Ascending",
+  "Sort Lines As Decimals (Dot) Descending": "Sort Lines As Decimals (Dot) Descending",
+  "Sort Lines As Integers Ascending": "Sort Lines As Integers Ascending",
+  "Sort Lines As Integers Descending": "Sort Lines As Integers Descending",
+  "Sort Lines By Length Ascending": "Sort Lines By Length Ascending",
+  "Sort Lines By Length Descending": "Sort Lines By Length Descending",
+  "Sort Lines In Locale Order Ascending": "Sort Lines In Locale Order Ascending",
+  "Sort Lines In Locale Order Descending": "Sort Lines In Locale Order Descending",
+  "Sort Lines Lex. Ascending Ignoring Case": "Sort Lines Lex. Ascending Ignoring Case",
+  "Sort Lines Lex. Descending Ignoring Case": "Sort Lines Lex. Descending Ignoring Case",
+  "Sort Lines Lexicographically Ascending": "Sort Lines Lexicographically Ascending",
+  "Sort Lines Lexicographically Descending": "Sort Lines Lexicographically Descending",
+  "Sort functions (A to Z) by default": "Sort functions (A to Z) by default",
+  "Sort tabs": "Sort tabs",
+  "Space character(s)": "Space character(s)",
+  "Space to TAB (All)": "Space to TAB (All)",
+  "Space to TAB (Leading)": "Space to TAB (Leading)",
+  "Spaces": "Spaces",
+  "Spice": "Spice",
+  "Split Lines": "Split Lines",
+  "Stack Overflow": "Stack Overflow",
+  "Standard icons: small": "Standard icons: small",
+  "Start Recording": "Start Recording",
+  "Status Bar": "Status Bar",
+  "Stop Recording": "Stop Recording",
+  "Structured Text": "Structured Text",
+  "Style All Occurrences of Token": "Style All Occurrences of Token",
+  "Style Configurator": "Style Configurator",
+  "Style Configurator...": "Style Configurator...",
+  "Style One Token": "Style One Token",
+  "Style:": "Style:",
+  "Styler": "Styler",
+  "Styler Dialog": "Styler Dialog",
+  "Suffix 1:": "Suffix 1:",
+  "Suffix 2:": "Suffix 2:",
+  "Summary": "Summary",
+  "Summary...": "Summary...",
+  "Supported extensions:": "Supported extensions:",
+  "Suppress warning when opening ≥2GB files": "Suppress warning when opening ≥2GB files",
+  "Swift": "Swift",
+  "Synchronize Across Views": "Synchronize Across Views",
+  "Synchronize Horizontal Scrolling": "Synchronize Horizontal Scrolling",
+  "Synchronize Vertical Scrolling": "Synchronize Vertical Scrolling",
+  "System Accent": "System Accent",
+  "T": "T",
+  "TAB": "TAB",
+  "TAB to Space": "TAB to Space",
+  "TCL": "TCL",
+  "TIS-620": "TIS-620",
+  "TOML": "TOML",
+  "Tab": "Tab",
+  "Tab Bar": "Tab Bar",
+  "Tab character": "Tab character",
+  "TeX": "TeX",
+  "Tektronix extended HEX": "Tektronix extended HEX",
+  "Text": "Text",
+  "Text :": "Text :",
+  "Text Direction LTR": "Text Direction LTR",
+  "Text Direction RTL": "Text Direction RTL",
+  "Text to Insert": "Text to Insert",
+  "Text to insert :": "Text to insert :",
+  "Thai": "Thai",
+  "The Program to Run": "The Program to Run",
+  "The workspace changed on disk. Use Save As to keep both versions.": "The workspace changed on disk. Use Save As to keep both versions.",
+  "This file no longer exists. Keep it in the editor?": "This file no longer exists. Keep it in the editor?",
+  "This will disable the accelerator": "This will disable the accelerator",
+  "Toggle Bookmark": "Toggle Bookmark",
+  "Toggle Full Screen Mode": "Toggle Full Screen Mode",
+  "Toggle Single Line Comment": "Toggle Single Line Comment",
+  "Tones": "Tones",
+  "Toolbar": "Toolbar",
+  "Tools": "Tools",
+  "Top": "Top",
+  "Total documents:": "Total documents:",
+  "Transparency": "Transparency",
+  "Transparent": "Transparent",
+  "Treat backslash as escape character for SQL": "Treat backslash as escape character for SQL",
+  "Trigger backup on modification in every": "Trigger backup on modification in every",
+  "Trim Leading Space": "Trim Leading Space",
+  "Trim Leading and Trailing Space": "Trim Leading and Trailing Space",
+  "Trim Trailing Space": "Trim Trailing Space",
+  "Trim both and EOL to Space": "Trim both and EOL to Space",
+  "Turkish": "Turkish",
+  "Type": "Type",
+  "Type A to Z": "Type A to Z",
+  "Type Z to A": "Type Z to A",
+  "TypeScript": "TypeScript",
+  "UPPERCASE": "UPPERCASE",
+  "URI customized schemes:": "URI customized schemes:",
+  "UTF-16 BE BOM": "UTF-16 BE BOM",
+  "UTF-16 Big Endian with BOM": "UTF-16 Big Endian with BOM",
+  "UTF-16 LE BOM": "UTF-16 LE BOM",
+  "UTF-16 Little Endian with BOM": "UTF-16 Little Endian with BOM",
+  "UTF-8": "UTF-8",
+  "UTF-8 with BOM": "UTF-8 with BOM",
+  "UTF-8-BOM": "UTF-8-BOM",
+  "Unclosed quotation mark": "Unclosed quotation mark",
+  "Underline": "Underline",
+  "Undo": "Undo",
+  "Undo the Latest Added Multi-Select": "Undo the Latest Added Multi-Select",
+  "Undock": "Undock",
+  "Unfold All": "Unfold All",
+  "Unfold Current Level": "Unfold Current Level",
+  "Unfold Level": "Unfold Level",
+  "Unfold all": "Unfold all",
+  "Unix (LF)": "Unix (LF)",
+  "Unpin Tab": "Unpin Tab",
+  "Up": "Up",
+  "Update": "Update",
+  "Update Rustpad++": "Update Rustpad++",
+  "Update silently": "Update silently",
+  "Use Find dialog settings": "Use Find dialog settings",
+  "Use Monospaced font in Find dialog (Need to restart Rustpad++)": "Use Monospaced font in Find dialog (Need to restart Rustpad++)",
+  "Use default Word character list as it is": "Use default Word character list as it is",
+  "Use default value": "Use default value",
+  "Use the first line of document as untitled tab name": "Use the first line of document as untitled tab name",
+  "User Defined Language": "User Defined Language",
+  "User Defined Language v2.1": "User Defined Language v2.1",
+  "User Defined Languages online help": "User Defined Languages online help",
+  "User ext.:": "User ext.:",
+  "User language:": "User language:",
+  "User-Defined": "User-Defined",
+  "User-defined keywords": "User-defined keywords",
+  "Using 1st Style": "Using 1st Style",
+  "Using 2nd Style": "Using 2nd Style",
+  "Using 3rd Style": "Using 3rd Style",
+  "Using 4th Style": "Using 4th Style",
+  "Using 5th Style": "Using 5th Style",
+  "V": "V",
+  "VHDL": "VHDL",
+  "Validate shortcuts.xml": "Validate shortcuts.xml",
+  "Variable:": "Variable:",
+  "Verbose backup": "Verbose backup",
+  "Verilog": "Verilog",
+  "Vertical": "Vertical",
+  "Vertical Edge Settings": "Vertical Edge Settings",
+  "Vietnamese": "Vietnamese",
+  "View": "View",
+  "View Current File in": "View Current File in",
+  "Visual Basic": "Visual Basic",
+  "Visual Prolog": "Visual Prolog",
+  "WYSIWYG": "WYSIWYG",
+  "Western European": "Western European",
+  "What is Global override?": "What is Global override?",
+  "When Find Dialog is Invoked": "When Find Dialog is Invoked",
+  "Width:": "Width:",
+  "Window": "Window",
+  "Windows": "Windows",
+  "Windows (CR LF)": "Windows (CR LF)",
+  "Windows 949": "Windows 949",
+  "Windows-1250": "Windows-1250",
+  "Windows-1251": "Windows-1251",
+  "Windows-1252": "Windows-1252",
+  "Windows-1253": "Windows-1253",
+  "Windows-1254": "Windows-1254",
+  "Windows-1255": "Windows-1255",
+  "Windows-1256": "Windows-1256",
+  "Windows-1257": "Windows-1257",
+  "Windows-1258": "Windows-1258",
+  "Windows...": "Windows...",
+  "Word Completion": "Word Completion",
+  "Word character list": "Word character list",
+  "Word completion": "Word completion",
+  "Word wrap": "Word wrap",
+  "Word wrap long lines": "Word wrap long lines",
+  "Words:": "Words:",
+  "Workspace": "Workspace",
+  "Workspace file ext.:": "Workspace file ext.:",
+  "Wrap around": "Wrap around",
+  "XML": "XML",
+  "YAML": "YAML",
+  "Yahoo!": "Yahoo!",
+  "Yellow": "Yellow",
+  "Yes": "Yes",
+  "You are here:": "You are here:",
+  "You can't go further than:": "You can't go further than:",
+  "You want to go to:": "You want to go to:",
+  "Zeros": "Zeros",
+  "Zoom": "Zoom",
+  "Zoom In (Ctrl+Mouse Wheel Up)": "Zoom In (Ctrl+Mouse Wheel Up)",
+  "Zoom Out (Ctrl+Mouse Wheel Down)": "Zoom Out (Ctrl+Mouse Wheel Down)",
+  "[": "[",
+  "bla bla bla bla bla bla": "bla bla bla bla bla bla",
+  "bla bla bla bla bla bla bla bla bla bla bla bla": "bla bla bla bla bla bla bla bla bla bla bla bla",
+  "cmd": "cmd",
+  "html/xml close tag": "html/xml close tag",
+  "iNVERT cASE": "iNVERT cASE",
+  "lowercase": "lowercase",
+  "ranDOm CasE": "ranDOm CasE",
+  "rendering mode": "rendering mode",
+  "seconds": "seconds",
+  "system tray": "system tray",
+  "th character": "th character",
+  "times": "times",
+  "txt2tags": "txt2tags",
+  "yyyy-MM-dd HH:mm:ss\\nH:m d/M/yyyy\\nMMM d, yyyy  tt h:m": "yyyy-MM-dd HH:mm:ss\\nH:m d/M/yyyy\\nMMM d, yyyy  tt h:m",
+  "{": "{",
+  "{characters} selected characters ({bytes} bytes) in {ranges} ranges": "{characters} selected characters ({bytes} bytes) in {ranges} ranges",
+  "{hits} hits": "{hits} hits",
+  "{hits} hits in 1 file of {total} searched": "{hits} hits in 1 file of {total} searched",
+  "{hits} hits in {files} files of {total} searched": "{hits} hits in {files} files of {total} searched"
+}

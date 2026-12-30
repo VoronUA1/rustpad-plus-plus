@@ -1,13 +1,7 @@
-use crate::{
-    foundation::catalog::{self, Menu},
-    state::{Pad, Popup},
-};
+use crate::state::{Pad, Popup};
 use gpui_kit::*;
 
 impl Pad {
-    pub fn shortcut<'a>(&'a self, m: &'a Menu) -> &'a str {
-        self.settings.shortcuts.get(&m.id).or_else(|| m.keys.last()).map_or("", String::as_str)
-    }
     pub fn key(&mut self, e: &KeystrokeEvent, w: &mut Window, cx: &mut Context<Self>) {
         let k = &e.keystroke;
         let key = k.key.as_str();
@@ -18,11 +12,64 @@ impl Pad {
             w.prevent_default()
         };
         if self.waiting {
+            if key == "escape" && self.dialog == "confirm_folder" {
+                self.folder_job.cancel();
+            }
             stop(w, cx);
             return;
         }
+        if self.dialog.is_empty()
+            && self.workspace.udl.docked
+            && (self.workspace.udl.inputs.iter().any(|(_, f)| f.read(cx).focus_handle(cx).is_focused(w))
+                || !self.workspace.udl.prompt.is_empty()
+                || !self.workspace.udl.style.is_empty())
+        {
+            if self.language_key(k, w, cx) {
+                stop(w, cx)
+            }
+            return;
+        }
+        if key != "escape" && self.form_input_key(key, w, cx) {
+            return;
+        }
+        if !self.dialog.is_empty() && self.modal_key(k, w, cx) {
+            stop(w, cx);
+            return;
+        }
+        if matches!(self.dialog.as_str(), "keys" | "range" | "column" | "run" | "language") {
+            return;
+        }
         if !self.dialog.is_empty() {
-            if !self.workspace.form.dropdown.is_empty() && matches!(self.dialog.as_str(), "settings" | "style") {
+            if matches!(self.dialog.as_str(), "FIND" | "FINDINFILES" | "REPLACE" | "MARK")
+                && let Some(tab) = self.key_command(k).and_then(|s| s.strip_prefix("SEARCH_"))
+                && matches!(tab, "FIND" | "FINDINFILES" | "REPLACE" | "MARK")
+            {
+                let choice = tab.to_owned();
+                self.answer(&choice, w, cx);
+                stop(w, cx)
+            } else if key == "tab" && matches!(self.dialog.as_str(), "REPLACE" | "FINDINFILES") && !ctrl && !m.alt
+            {
+                let order: &[usize] = if self.dialog == "REPLACE" {
+                    &[0, 1]
+                } else if self.projects.searching {
+                    &[0, 1, 3]
+                } else {
+                    &[0, 1, 3, 2]
+                };
+                let current = order
+                    .iter()
+                    .position(|&i| self.fields[i].read(cx).focus_handle(cx).is_focused(w))
+                    .unwrap_or(0);
+                let offset = if m.shift { order.len() - 1 } else { 1 };
+                let index = order[(current + offset) % order.len()];
+                self.fields[index].update(cx, |f, cx| {
+                    f.focus(w, cx);
+                    f.select_all(w, cx)
+                });
+                stop(w, cx)
+            } else if !self.workspace.form.dropdown.is_empty()
+                && matches!(self.dialog.as_str(), "settings" | "style")
+            {
                 self.combo_key(key, w, cx);
                 stop(w, cx)
             } else if self.dialog == "settings"
@@ -39,19 +86,20 @@ impl Pad {
                 self.read_page(cx);
                 self.show_page(next, w, cx);
                 stop(w, cx)
+            } else if self.dialog == "goto" && m.alt && matches!(key, "o" | "l" | "g") {
+                self.jump_mode(key, w, cx);
+                stop(w, cx)
             } else if key == "escape" {
                 self.cancel(w, cx);
                 stop(w, cx)
             } else if key == "enter" {
                 let choice = match self.dialog.as_str() {
-                    "close" => "save",
-                    "FIND" | "REPLACE" | "FINDINCREMENT" => {
-                        if m.shift {
-                            "prev"
-                        } else {
-                            "next"
-                        }
-                    }
+                    "open_link" | "confirm_folder" | "project_remove" => "cancel",
+                    "external" => "no",
+                    "missing" => "yes",
+                    "close" | "project_save" => "save",
+                    "FIND" | "REPLACE" if m.shift => "prev",
+                    "FIND" | "REPLACE" => "next",
                     "MARK" => "mark",
                     "FINDINFILES" => "files",
                     _ => "ok",
@@ -60,12 +108,41 @@ impl Pad {
                 stop(w, cx)
             } else if matches!(
                 self.dialog.as_str(),
-                "close" | "message" | "update" | "FILE_RELOAD" | "FILE_DELETE" | "style"
+                "confirm_folder"
+                    | "missing"
+                    | "project_remove"
+                    | "project_save"
+                    | "external"
+                    | "close"
+                    | "message"
+                    | "summary"
+                    | "update"
+                    | "FILE_RELOAD"
+                    | "FILE_DELETE"
+                    | "style"
             ) || self.dialog == "settings"
                 && !self.fields.iter().any(|f| f.read(cx).focus_handle(cx).is_focused(w))
             {
                 stop(w, cx)
             }
+            return;
+        }
+        if self.menu.levels.is_empty() && (self.outline_key(k, w, cx) || self.incremental_key(k, w, cx)) {
+            return;
+        }
+        if self.menu.levels.is_empty() && self.map_key(key, w, cx) {
+            stop(w, cx);
+            return;
+        }
+        if self.projects.focus.is_focused(w)
+            && self.menu.levels.is_empty()
+            && (self.list_key(k, w, cx) || self.browser_key(k, w, cx) || self.project_key(k, w, cx))
+        {
+            stop(w, cx);
+            return;
+        }
+        if self.result_focus.is_focused(w) && self.menu.levels.is_empty() && self.result_key(k, w, cx) {
+            stop(w, cx);
             return;
         }
         if !self.workspace.switching.is_empty() {
@@ -75,6 +152,10 @@ impl Pad {
                 "down" | "right" => self.cycle_tabs(true, w, cx),
                 _ => self.finish_switch(key == "enter", w, cx),
             }
+            stop(w, cx);
+            return;
+        }
+        if self.completion_key(k, w, cx) {
             stop(w, cx);
             return;
         }
@@ -88,14 +169,14 @@ impl Pad {
             stop(w, cx);
             return;
         }
-        if key == "escape" {
+        if key == "escape" && (!self.menu.levels.is_empty() || self.key_command(k) == Some("SCI_CANCEL")) {
             if !self.menu.levels.is_empty() {
-                self.menu = Popup::default();
-                cx.notify();
+                self.escape_menu(w, cx);
                 stop(w, cx);
                 return;
             }
             self.menu = Popup::default();
+            self.collapse_selections(cx);
             self.workspace.distraction = false;
             self.workspace.compact = false;
             if w.is_fullscreen() {
@@ -105,25 +186,13 @@ impl Pad {
             stop(w, cx);
             return;
         }
-        let completing = self
-            .menu
-            .levels
-            .first()
-            .is_some_and(|(items, _, _)| items.first().is_some_and(|i| i.id.starts_with("complete:")));
-        if completing {
-            if key == "tab" && self.settings.enabled("AUTOC_USETAB")
-                || key == "enter" && self.settings.enabled("AUTOC_USEENTER")
-            {
-                self.menu_key("enter", w, cx);
-                stop(w, cx);
-                return;
-            }
-            if ctrl || m.alt || !matches!(key, "up" | "down") {
-                self.menu = Popup::default();
-                cx.notify()
-            }
+        if !ctrl && !m.alt && self.menu_character(key, w, cx) {
+            stop(w, cx);
+            return;
         }
-        if !self.menu.levels.is_empty() && matches!(key, "up" | "down" | "left" | "right" | "enter") {
+        if !self.menu.levels.is_empty()
+            && matches!(key, "up" | "down" | "left" | "right" | "enter" | "home" | "end" | "pageup" | "pagedown")
+        {
             self.menu_key(key, w, cx);
             stop(w, cx);
             return;
@@ -139,10 +208,32 @@ impl Pad {
                 key_char: None,
             })
         });
-        if !command.is_some_and(|id| id.starts_with("VIEW_RECT_")) {
+        if command.is_none() && self.disabled_key(k) {
+            stop(w, cx);
+            return;
+        }
+        let owned = command.map(str::to_owned);
+        let command = owned.as_deref();
+        if !command.is_some_and(|id| id.starts_with("VIEW_RECT_") || id == "EDIT_COLUMNMODE") {
             self.workspace.rectangle = None;
         }
         if let Some(cmd) = command {
+            if self.recording && matches!(cmd, "SCI_VCHOMEWRAP" | "SCI_LINEENDWRAP") {
+                self.record_key(k)
+            }
+            if self.indent_key(cmd, w, cx) {
+                if self.recording {
+                    self.record_key(k);
+                }
+                stop(w, cx);
+                return;
+            }
+            if !self.settings.shortcuts.contains_key(cmd) && crate::state::mapper::editor::native(cmd) {
+                if self.recording {
+                    self.record_key(k)
+                }
+                return;
+            }
             if matches!(cmd, "SWITCH_NEXT" | "SWITCH_PREVIOUS") {
                 self.cycle_tabs(cmd == "SWITCH_NEXT", w, cx);
                 stop(w, cx);
@@ -180,8 +271,9 @@ impl Pad {
         if m.alt
             && !ctrl
             && !m.shift
-            && let Some(i) =
-                ["f", "e", "s", "v", "n", "l", "t", "o", "m", "r", "p", "w", "?"].iter().position(|&s| s == key)
+            && let Some(i) = crate::foundation::catalog::menus()
+                .iter()
+                .position(|item| item.mnemonic.is_some_and(|c| key.starts_with(c) && key.chars().count() == 1))
         {
             self.open_menu(i, cx);
             stop(w, cx);
@@ -189,65 +281,14 @@ impl Pad {
         }
         if !ctrl && !m.alt {
             if let Some(ch) = k.key_char.as_deref()
-                && (self.insert_pair(ch, w, cx) || self.overtype(ch, w, cx))
+                && (self.settings.blocks_control_input(ch)
+                    || self.insert_pair(ch, w, cx)
+                    || self.overtype(ch, w, cx))
             {
                 stop(w, cx);
-            } else if self.recording
-                && let Some(c) = match key {
-                    "enter" => Some("\n"),
-                    "tab" => Some("\t"),
-                    "space" => Some(" "),
-                    _ => k.key_char.as_deref(),
-                }
-            {
-                self.recorded.push(format!("insert:{c}"))
+            } else if self.recording {
+                self.record_key(k)
             }
-        }
-    }
-
-    fn menu_key(&mut self, key: &str, w: &mut Window, cx: &mut Context<Self>) {
-        let depth = self.menu.levels.len() - 1;
-        let list = &self.menu.levels[depth].0;
-        let idx = self.menu.selected.get(depth).copied();
-        let n = list.len();
-        if n == 0 {
-            return;
-        }
-        if key == "left" && depth > 0 {
-            self.menu.levels.pop();
-            self.menu.selected.truncate(depth);
-            cx.notify()
-        } else if matches!(key, "enter" | "right")
-            && let Some(index) = idx
-            && !list[index].items.is_empty()
-        {
-            self.choose(depth, index, w, cx);
-            if let Some(sub) = self.menu.levels.last() {
-                self.menu.selected.push(sub.0.iter().position(|item| !item.label.is_empty()).unwrap_or_default())
-            }
-        } else if matches!(key, "left" | "right")
-            && let Some(i) = self.menu.root
-        {
-            let len = catalog::menus().len();
-            self.open_menu((i + if key == "right" { 1 } else { len - 1 }) % len, cx)
-        } else if key == "enter"
-            && let Some(item) = idx.and_then(|i| list.get(i))
-        {
-            let id = item.id.clone();
-            if !id.is_empty() && self.enabled(&id, cx) {
-                self.dispatch(&id, w, cx)
-            }
-        } else {
-            let mut at = idx.unwrap_or(if key == "up" { 0 } else { n - 1 });
-            for _ in 0..n {
-                at = (at + if key == "up" { n - 1 } else { 1 }) % n;
-                if !list[at].label.is_empty() {
-                    break;
-                }
-            }
-            self.menu.selected.truncate(depth);
-            self.menu.selected.push(at);
-            cx.notify()
         }
     }
 }

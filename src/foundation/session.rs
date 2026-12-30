@@ -1,4 +1,4 @@
-use super::{Settings, platform};
+use super::{Settings, cloud::Profile, platform};
 use crate::editor::encoding::{self, Format};
 use anyhow::{Context, Result};
 use serde::{Deserialize, Serialize};
@@ -17,7 +17,18 @@ pub struct Session {
 }
 
 #[derive(Clone, Serialize, Deserialize)]
+pub struct TabView {
+    pub right: bool,
+    pub position: Option<usize>,
+    pub mirror: Option<(std::ops::Range<usize>, f64)>,
+    pub active_right: bool,
+    pub other: bool,
+}
+
+#[derive(Clone, Serialize, Deserialize)]
 pub struct Tab {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub view: Option<TabView>,
     pub name: String,
     pub path: Option<PathBuf>,
     pub draft: Option<String>,
@@ -29,11 +40,14 @@ pub struct Tab {
     pub scroll: f64,
     pub bookmarked: Vec<usize>,
     pub pinned: bool,
+    #[serde(default)]
+    pub renamed: bool,
     pub readonly: bool,
     pub color: usize,
 }
 
 pub struct Recovered {
+    pub file_readonly: bool,
     pub tab: Tab,
     pub content: String,
     pub saved: String,
@@ -43,13 +57,23 @@ pub struct Recovered {
 }
 
 impl Tab {
-    pub fn recover(mut self) -> Result<Option<Recovered>> {
-        let disk = if let Some(path) = &self.path {
+    #[cfg(test)]
+    pub fn recover(self) -> Result<Option<Recovered>> {
+        self.recover_with(|_, _| true)
+    }
+
+    pub fn recover_with(mut self, approve: impl FnOnce(&Path, u64) -> bool) -> Result<Option<Recovered>> {
+        let metadata = self.path.as_ref().and_then(|p| p.metadata().ok());
+        let modified = metadata.as_ref().and_then(|m| m.modified().ok());
+        let read_disk = self.path.as_deref().zip(metadata.as_ref()).is_none_or(|(path, m)| approve(path, m.len()));
+        let file_readonly = metadata.is_some_and(|m| m.permissions().readonly());
+        let disk = if let Some(path) = &self.path
+            && read_disk
+        {
             match fs::read(path) {
                 Ok(bytes) if self.draft.is_some() => encoding::decode(&bytes, None).ok(),
                 Ok(bytes) => {
-                    let stamp = path.metadata().and_then(|m| m.modified()).ok();
-                    let encoding = (stamp == self.modified).then_some(self.encoding.as_str());
+                    let encoding = (modified == self.modified).then_some(self.encoding.as_str());
                     Some(encoding::decode(&bytes, encoding).or_else(|_| encoding::decode(&bytes, None))?)
                 }
                 Err(e) if self.draft.is_some() || e.kind() == ErrorKind::NotFound => None,
@@ -75,10 +99,10 @@ impl Tab {
         let format = if changed {
             format
         } else {
-            self.modified = self.path.as_ref().and_then(|p| p.metadata().ok()?.modified().ok());
+            self.modified = modified;
             original.clone()
         };
-        Ok(Some(Recovered { tab: self, content, saved, original, format, changed }))
+        Ok(Some(Recovered { file_readonly, tab: self, content, saved, original, format, changed }))
     }
 }
 
@@ -86,7 +110,7 @@ pub struct Store {
     directory: PathBuf,
     _lock: File,
     written: Mutex<u64>,
-    configured: Mutex<u64>,
+    configured: Mutex<(u64, Profile)>,
 }
 impl Store {
     pub fn open(dir: &Path) -> Result<Option<Arc<Self>>> {
@@ -103,23 +127,36 @@ impl Store {
                 directory,
                 _lock: lock,
                 written: Mutex::new(0),
-                configured: Mutex::new(0),
+                configured: Mutex::default(),
             }))),
             Err(std::fs::TryLockError::WouldBlock) => Ok(None),
             Err(e) => Err(e.into()),
         }
     }
+    pub fn bind_cloud(&self, profile: Profile) -> Result<()> {
+        self.configured.lock().map_err(|_| anyhow::anyhow!("Profile writer unavailable"))?.1 = profile;
+        Ok(())
+    }
     pub fn save_settings(&self, serial: u64, settings: &Settings) -> Result<()> {
+        self.persist_settings(serial, settings, false).map(|_| ())
+    }
+    pub fn save_on_exit(&self, serial: u64, settings: &Settings) -> Result<bool> {
+        self.persist_settings(serial, settings, true)
+    }
+    fn persist_settings(&self, serial: u64, settings: &Settings, exiting: bool) -> Result<bool> {
         let mut configured = self.configured.lock().map_err(|_| anyhow::anyhow!("Profile writer unavailable"))?;
-        if serial <= *configured {
-            return Ok(());
+        if serial <= configured.0 {
+            return Ok(true);
         }
-        *configured = serial;
-
-        platform::write(
-            &self.directory.parent().context("Missing profile directory")?.join("preferences.json"),
-            &serde_json::to_vec_pretty(settings)?,
-        )
+        configured.0 = serial;
+        let dir = self.directory.parent().context("Missing profile directory")?;
+        let synced = match configured.1.save(dir, settings) {
+            Ok(()) => true,
+            Err(_) if exiting => false,
+            Err(error) => return Err(error),
+        };
+        platform::write(&dir.join("preferences.json"), &serde_json::to_vec_pretty(settings)?)?;
+        Ok(synced)
     }
     pub fn read(&self) -> Result<Option<Session>> {
         let path = self.directory.join("session.json");

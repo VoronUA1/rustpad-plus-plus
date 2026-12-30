@@ -39,21 +39,13 @@ impl Pad {
         let text = input.value();
         let page = input.visible_row_range().map_or(1, |range| range.len().saturating_sub(1).max(1));
         let cursor = input.cursor();
-        let tabs = self.settings.tabs.max(1);
+        let tabs = self.tab_width().max(1);
         let rect = self.workspace.rectangle.get_or_insert_with(|| Rectangle::new(id, &text, cursor, tabs));
         if rect.document != id {
             *rect = Rectangle::new(id, &text, cursor, tabs);
         }
         let ranges = rect.extend(&text, direction, page, tabs);
-        editor.update(cx, |editor, cx| {
-            let mut selections = ranges.into_iter();
-            if let Some(first) = selections.next() {
-                editor.set_selected_range(first, cx);
-                for range in selections {
-                    editor.add_selection(range, cx)
-                }
-            }
-        });
+        self.select_ranges(ranges, cx);
     }
 
     pub(super) fn paragraph(&self, down: bool, extend: bool, cx: &mut Context<Self>) {
@@ -79,12 +71,7 @@ impl Pad {
     }
 
     pub fn overtype(&mut self, ch: &str, w: &mut Window, cx: &mut Context<Self>) -> bool {
-        if !self.workspace.overtype
-            || self.doc().readonly
-            || self.doc().monitoring
-            || ch.is_empty()
-            || ch.chars().any(char::is_control)
-        {
+        if !self.workspace.overtype || self.doc().locked() || ch.is_empty() || ch.chars().any(char::is_control) {
             return false;
         }
         let editor = self.input();

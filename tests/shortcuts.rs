@@ -120,7 +120,7 @@ fn split_view_zoom(cx: &mut TestAppContext) {
     pad.update_in(cx, |pad, w, cx| {
         pad.dispatch("VIEW_CLONE_TO_ANOTHER_VIEW", w, cx);
         pad.dispatch("VIEW_ZOOMIN", w, cx);
-        assert_eq!((pad.zoom(false), pad.zoom(true)), (1, 0));
+        assert_eq!((pad.zoom(false), pad.zoom(true)), (0, 1));
         pad.dispatch("VIEW_ZOOM_SYNC", w, cx);
         assert!(pad.checked("VIEW_ZOOM_SYNC"));
         assert_eq!((pad.zoom(false), pad.zoom(true)), (1, 1));
@@ -227,4 +227,29 @@ fn rectangular_keyboard_edit(cx: &mut TestAppContext) {
     });
     cx.simulate_keystrokes("k");
     pad.update_in(cx, |pad, _, cx| assert_eq!(pad.input().read(cx).value().as_str(), "akc\nbkd\ncke"));
+}
+
+#[gpui_kit::test]
+fn ctrl_tab_tracks_independent_copies_with_or_without_the_switcher(cx: &mut TestAppContext) {
+    let (pad, cx) = start(cx);
+    pad.update_in(cx, |pad, w, cx| {
+        pad.dispatch("VIEW_CLONE_TO_ANOTHER_VIEW", w, cx);
+        assert!(pad.workspace.right_active);
+    });
+    cx.run_until_parked();
+    cx.simulate_keystrokes("ctrl-tab");
+    pad.update_in(cx, |pad, _, _| {
+        assert_eq!(pad.workspace.switching.len(), 2);
+        assert_ne!(pad.workspace.switching[0], pad.workspace.switching[1]);
+    });
+    cx.simulate_modifiers_change(Modifiers::default());
+    pad.update_in(cx, |pad, _, _| {
+        assert!(!pad.workspace.right_active);
+        pad.settings.options.insert("CHECK_ENABLEDOCSWITCHER".into(), false);
+    });
+    cx.simulate_keystrokes("ctrl-shift-tab");
+    pad.update_in(cx, |pad, _, _| {
+        assert!(pad.workspace.right_active);
+        assert!(pad.workspace.switching.is_empty());
+    });
 }

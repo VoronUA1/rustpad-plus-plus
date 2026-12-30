@@ -62,6 +62,22 @@ impl Pad {
             move |bounds, (), w, _| {
                 if input.is_some() {
                     let target = pad.clone();
+                    w.on_mouse_event(move |event: &MouseDownEvent, phase, w, cx| {
+                        if phase == DispatchPhase::Capture
+                            && event.button == MouseButton::Left
+                            && event.click_count == 2
+                            && event.modifiers == Modifiers::default()
+                            && bounds.contains(&event.position)
+                        {
+                            let _ = target.update(cx, |pad, cx| {
+                                if pad.follow_link(right, event.position, w, cx) {
+                                    w.prevent_default();
+                                    cx.stop_propagation();
+                                }
+                            });
+                        }
+                    });
+                    let target = pad.clone();
                     w.on_mouse_event(move |event: &PinchEvent, phase, w, cx| {
                         if phase != DispatchPhase::Capture || !bounds.contains(&event.position) {
                             return;
@@ -107,7 +123,7 @@ impl Pad {
         .inset_0()
     }
 
-    fn wheel(
+    pub(super) fn wheel(
         &mut self,
         event: &ScrollEvent,
         input: Option<&Entity<EditorState>>,
@@ -126,10 +142,13 @@ impl Pad {
             return;
         }
         if !mouse && !ctrl && !m.shift {
-            if input.is_some() || self.settings.enabled("CHECK_TAB_MULTILINE") {
+            if input.is_some()
+                || self.settings.enabled("CHECK_TAB_MULTILINE")
+                || self.settings.enabled("CHECK_TAB_VERTICAL")
+            {
                 return;
             }
-            let scroll = &self.workspace.tab_scroll;
+            let scroll = &self.workspace.tab_scroll[usize::from(right)];
             let mut offset = scroll.offset();
             let amount = match event.delta {
                 ScrollDelta::Lines(_) => distance.signum() * 113.,
@@ -162,7 +181,7 @@ impl Pad {
         }
         let index = if input.is_none() || mouse { 2 } else { usize::from(right) };
         for _ in 0..wheel_steps(event.delta, distance, &mut self.wheel_pixels[index]) {
-            if mouse && self.docs.len() > 1 {
+            if mouse && (self.docs.len() > 1 || self.workspace.second.is_some()) {
                 self.workspace.wheel_switch = true;
                 self.cycle_tabs(distance < 0., w, cx);
             } else if mouse {
@@ -170,6 +189,7 @@ impl Pad {
             } else if input.is_some() {
                 self.change_zoom(if distance > 0. { "VIEW_ZOOMIN" } else { "VIEW_ZOOMOUT" }, right, cx)
             } else {
+                self.switch_view(right, w, cx);
                 self.tab_wheel(ctrl, m.shift, distance < 0., w, cx)
             }
         }
@@ -185,8 +205,12 @@ impl Pad {
                     "VIEW_TAB_MOVEBACKWARD"
                 }
             }
-            (false, true, true) if self.active + 1 == self.docs.len() => return,
-            (false, true, false) if self.active == 0 => return,
+            (false, true, true) if self.view_tabs(self.workspace.right_active).last() == Some(&self.active) => {
+                return;
+            }
+            (false, true, false) if self.view_tabs(self.workspace.right_active).first() == Some(&self.active) => {
+                return;
+            }
             (_, _, true) => "VIEW_TAB_NEXT",
             (_, _, false) => "VIEW_TAB_PREV",
         };

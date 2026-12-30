@@ -1,15 +1,39 @@
 mod bindings;
+mod browser;
+mod changes;
+mod character_range;
 mod chrome;
+mod column;
+mod completion;
 mod dialogs;
+mod dock;
+mod document_list;
+mod edges;
+mod editor;
 mod find;
+mod find_options;
+mod gutter;
 mod history;
+mod incremental;
+mod jump;
+mod language;
+mod macros;
+mod mapper;
 mod menu;
+mod outline;
 mod panels;
 mod preferences;
+mod projects;
+mod results;
+mod run;
 mod shortcuts;
+mod splitter;
 mod switcher;
+pub(crate) mod symbols;
+mod tab_menu;
 mod tabs;
 mod wheel;
+mod windows;
 
 use crate::state::{Document, Pad, Popup};
 use gpui_kit::{
@@ -67,85 +91,22 @@ impl Pad {
     fn hover(&self) -> Hsla {
         self.surface("CUSTOMIZED_COLOR2_STATIC", 0xd6eafa, 0x414f61)
     }
-
-    fn editor(
-        &self,
-        doc: &Document,
-        input: &Entity<gpui_kit::component::input::EditorState>,
-        right: bool,
-        cx: &mut Context<Self>,
-    ) -> impl IntoElement {
-        let commands = self.settings.context.clone();
-        let locale = self.settings.locale();
-        let size = (i32::from(self.settings.font_size()) + self.zoom(right)).clamp(6, 96) as f32;
-        let gutter = GutterStyle::default()
-            .with_gap(px(9.))
-            .with_line_number_color(
-                self.settings.colors.get("numbers").map_or(self.color(0x808080, 0x999999), |n| rgb(*n).into()),
-            )
-            .with_active_line_number_color(self.settings.color("numbers").map_or(self.ink(), |n| rgb(n).into()));
-        div()
-            .relative()
-            .flex_1()
-            .h_full()
-            .min_w_0()
-            .overflow_hidden()
-            .child(self.wheel_layer(Some(input.clone()), right, cx))
-            .when(!self.settings.enabled("CHECK_NOEDGE"), |d| {
-                d.border(px(self.settings.number("BORDERWIDTH_SLIDER", 2).min(30) as f32 * 0.5))
-            })
-            .pl(px(self.settings.number("PADDINGLEFT_SLIDER", 0).min(30) as f32))
-            .pr(px(self.settings.number("PADDINGRIGHT_SLIDER", 0).min(30) as f32))
-            .border_color(self.edge())
-            .bg(self.settings.color("background").map_or(self.paper(), |n| rgb(n).into()))
-            .child(
-                Editor::new(input)
-                    .context_menu(move |mut menu, _, _| {
-                        for command in &commands {
-                            if command.is_empty() {
-                                menu = menu.separator()
-                            } else if let Some(item) = crate::foundation::catalog::command(command) {
-                                menu = menu.menu(
-                                    locale.translate(&item.label).to_owned(),
-                                    Box::new(EditorCommand(command.clone())),
-                                )
-                            }
-                        }
-                        menu
-                    })
-                    .xsmall()
-                    .appearance(false)
-                    .bordered(false)
-                    .gutter_style(gutter)
-                    .readonly(doc.readonly || doc.monitoring || self.waiting)
-                    .font_family(self.settings.font_family().to_owned())
-                    .text_color(self.settings.color("foreground").map_or(self.ink(), |n| rgb(n).into()))
-                    .when(self.settings.enabled("BOLD_CHECK"), |d| d.font_weight(FontWeight::BOLD))
-                    .when(self.settings.enabled("ITALIC_CHECK"), Styled::italic)
-                    .when(self.settings.enabled("UNDERLINE_CHECK"), Styled::underline)
-                    .text_size(px(size))
-                    .line_height(px((size * 1.15).round()))
-                    .p_0()
-                    .size_full()
-                    .h(relative(1.)),
-            )
-    }
 }
 
 impl Render for Pad {
     fn render(&mut self, w: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         self.refresh_syntax(cx);
-        let title = format!(
-            "{}{} - Rustpad++",
-            if self.doc().changed() { "*" } else { "" },
-            if self.settings.enabled("CHECK_SHORTTITLE") { self.doc().name.clone() } else { self.doc().title() }
-        );
+        self.update_document_list(cx);
+        self.update_outline(w, cx);
+        self.clear_stale_previews();
+        self.update_map(w, cx);
+        let title = self.window_title();
         if title != self.title {
             w.set_window_title(&title);
             self.title = title
         }
         let full = self.workspace.compact || self.workspace.distraction;
-        let split = self.docs.iter().find(|d| Some(d.id) == self.workspace.second);
+        let split = self.workspace.second.is_some();
         let modal = !self.dialog.is_empty();
         let mut root = div()
             .id("pad")
@@ -179,16 +140,20 @@ impl Render for Pad {
             .on_drop(
                 cx.listener(|pad, paths: &ExternalPaths, w, cx| pad.open_paths(paths.paths().to_vec(), w, cx)),
             );
+        let tabs = self.visible_tabs(full);
         if !full {
             if !self.settings.enabled("CHECK_HIDEMENUBAR") || self.menu.root.is_some() {
                 root = root.child(self.menu_bar(cx));
             }
             if self.settings.toolbar {
-                root = root.child(self.toolbar(cx))
+                root = root.child(self.toolbar(w, cx))
             }
-            if !self.workspace.hide_tabs && !self.settings.enabled("CHECK_TAB_HIDE") {
-                root = root.child(self.tabs(cx))
+            if !split && tabs == Some(false) {
+                root = root.child(self.tabs(false, false, cx))
             }
+        }
+        if self.incremental.visible && self.settings.enabled("INC_TOP") {
+            root = root.child(self.incremental_bar(cx));
         }
         let mut work = div().flex().flex_1().min_h_0().w_full().bg(self.bg());
         if !full && !self.workspace.panel.is_empty() {
@@ -198,33 +163,48 @@ impl Render for Pad {
             work = work.px(w.viewport_size().width
                 * (self.settings.number("DISTRACTIONFREE_SLIDER", 4).min(16) as f32 * 0.025))
         }
-        if let Some(second) = split
-            && self.workspace.right_active
-        {
-            work = work.child(self.editor(second, &second.input, !self.workspace.right_active, cx))
+        if split {
+            work = work.child(self.split_area(tabs, cx));
+        } else {
+            if tabs == Some(true) {
+                work = work.child(self.tabs(true, false, cx))
+            }
+            work = work.child(self.editor(self.doc(), &self.doc().input, false, cx));
         }
-        work = work.child(self.editor(
-            self.doc(),
-            &self.doc().input,
-            split.is_some() && self.workspace.right_active,
-            cx,
-        ));
-        if let Some(second) = split
-            && !self.workspace.right_active
-        {
-            work = work.child(self.editor(second, &second.input, !self.workspace.right_active, cx))
+        if !full && !self.workspace.dock.active.is_empty() {
+            work = work.child(self.right_dock(cx));
         }
-        if let Some((id, mirror)) = &self.workspace.mirror
-            && let Some(source) = self.docs.iter().find(|d| d.id == *id)
-        {
-            work = work.child(self.editor(source, mirror, true, cx))
+        if self.workspace.udl.docked {
+            work = work.child(self.language_view(cx))
         }
         root = root.child(work);
+        if self.incremental.visible && !self.settings.enabled("INC_TOP") {
+            root = root.child(self.incremental_bar(cx));
+        }
         if self.workspace.results_visible {
             root = root.child(self.results(cx))
         }
         if self.settings.status && !full {
             root = root.child(self.status(cx))
+        }
+        if self.dialog == "keys" {
+            if self.workspace.mapper.creating {
+                root = root.child(self.mapper_edit(cx));
+            } else {
+                root = root.child(self.mapper_view(cx));
+            }
+        }
+        if self.dialog == "language" {
+            root = root.child(self.language_view(cx))
+        }
+        if self.dialog == "windows" {
+            root = root.child(self.windows_view(cx));
+        }
+        if self.completion_visible(w, cx) || self.signature_visible(w, cx) {
+            root = root.child(self.completion_popup(w, cx));
+        }
+        if let Some(snapshot) = self.tab_snapshot() {
+            root = root.child(snapshot);
         }
         if !self.menu.levels.is_empty() {
             root = root.child(
@@ -247,7 +227,7 @@ impl Render for Pad {
         }
         if matches!(self.dialog.as_str(), "settings" | "style") {
             root = root.child(self.preferences_view(w, cx))
-        } else if modal {
+        } else if modal && !matches!(self.dialog.as_str(), "windows" | "keys" | "language") {
             root = root.child(self.dialog_view(cx))
         } else if !self.workspace.switching.is_empty() {
             root = root.child(self.tab_switcher(w, cx))

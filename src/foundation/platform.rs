@@ -8,7 +8,16 @@ use std::{
 fn dirs() -> Option<ProjectDirs> {
     ProjectDirs::from("dev", "bariskisir", "rustpad-plus-plus")
 }
+static PROFILE: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+pub fn configure(path: PathBuf) -> anyhow::Result<()> {
+    std::fs::create_dir_all(&path)?;
+    PROFILE.set(path).map_err(|_| anyhow::anyhow!("Settings directory already configured"))
+}
+
 pub fn config() -> PathBuf {
+    if let Some(path) = PROFILE.get() {
+        return path.clone();
+    }
     if let Some(path) = std::env::var_os("RUSTPAD_CONFIG_DIR").filter(|v| !v.is_empty()) {
         return PathBuf::from(path);
     }

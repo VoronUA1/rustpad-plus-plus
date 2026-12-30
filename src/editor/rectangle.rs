@@ -8,11 +8,11 @@ pub struct Rectangle {
     column: usize,
 }
 
-fn next(column: usize, ch: char, tabs: usize) -> usize {
+pub(super) fn next(column: usize, ch: char, tabs: usize) -> usize {
     column + if ch == '\t' { tabs - column % tabs } else { 1 }
 }
 
-fn width(line: &str, tabs: usize) -> usize {
+pub(crate) fn width(line: &str, tabs: usize) -> usize {
     line.chars().fold(0, |col, ch| next(col, ch, tabs))
 }
 
@@ -33,6 +33,12 @@ impl Rectangle {
         let start = text[..cursor].rfind('\n').map_or(0, |i| i + 1);
         let anchor = width(&text[start..cursor], tabs);
         Self { document, origin, anchor, row: origin, column: anchor }
+    }
+
+    pub fn between(document: usize, text: &str, a: usize, b: usize, tabs: usize) -> Self {
+        let start = Self::new(document, text, a, tabs);
+        let end = Self::new(document, text, b, tabs);
+        Self { row: end.row, column: end.column, ..start }
     }
 
     pub fn extend(&mut self, text: &str, direction: &str, page: usize, tabs: usize) -> Vec<Range<usize>> {

@@ -1,7 +1,7 @@
 use crate::editor::{
     encoding::{Format, decode},
     lines,
-    search::{Query, matching},
+    search::Query,
     tools,
 };
 use crate::foundation::{Settings, catalog, platform};
@@ -56,7 +56,6 @@ fn editing_preserves_line_boundaries() {
     assert_eq!(lines::case("UPPERCASE", "straße"), "STRASSE");
     assert_eq!(lines::block("a\nb\nc", 0..2), 0..1);
     assert_eq!(lines::move_block("a\nb", 2..3, false).unwrap().1, "b\na");
-    assert_eq!(matching("λ(a[b])", 2), Some(2..8));
 }
 #[test]
 fn regex_search_handles_unicode_and_wrap() {

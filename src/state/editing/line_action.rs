@@ -9,7 +9,7 @@ impl Pad {
         w: &mut Window,
         cx: &mut Context<Self>,
     ) {
-        if id != "LINE_COPY" && (self.doc().readonly || self.doc().monitoring) {
+        if id != "LINE_COPY" && self.doc().locked() {
             return;
         }
         let line = lines::block(text, cursor..cursor);

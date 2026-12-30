@@ -9,12 +9,13 @@ use std::{
 impl Pad {
     pub fn print_document(&mut self, immediate: bool, w: &mut Window, cx: &mut Context<Self>) {
         let doc = self.doc();
-        let input = doc.input.read(cx);
+        let input = doc.editor_in(self.workspace.right_active).read(cx);
         let text = input.value();
         let selection = input.selected_range();
         let name = doc.name.clone();
         let path = doc.path.clone();
-        let settings = self.settings.clone();
+        let mut settings = self.settings.clone();
+        settings.tabs = self.tab_width();
         self.work(
             w,
             cx,
@@ -28,7 +29,7 @@ impl Pad {
 }
 
 #[cfg(windows)]
-fn submit(job: &PrintJob, immediate: bool) -> Result<()> {
+pub(crate) fn submit(job: &PrintJob, immediate: bool) -> Result<()> {
     windows_print(job, immediate, false)
 }
 
@@ -79,7 +80,7 @@ pub(crate) fn windows_print(job: &PrintJob, immediate: bool, preview: bool) -> R
 }
 
 #[cfg(unix)]
-fn submit(job: &PrintJob, immediate: bool) -> Result<()> {
+pub(crate) fn submit(job: &PrintJob, immediate: bool) -> Result<()> {
     let selection = job.start < job.end;
     if !immediate {
         let scope = if selection { "the selected text" } else { "this document" };

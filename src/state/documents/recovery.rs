@@ -1,5 +1,5 @@
 use super::*;
-use crate::foundation::session::{Recovered, Session, Store, Tab};
+use crate::foundation::session::{Recovered, Session, Store, Tab, TabView};
 use std::sync::Arc;
 
 #[derive(Default)]
@@ -15,12 +15,24 @@ pub struct Recovery {
 
 impl Pad {
     pub fn snapshot(&self, cx: &App) -> Session {
+        let positions: std::collections::HashMap<_, _> =
+            self.workspace.right_tabs.iter().enumerate().map(|(i, &id)| (id, i)).collect();
         let mut tabs: Vec<_> = self
             .docs
             .iter()
             .map(|doc| {
                 let input = doc.input.read(cx);
                 Tab {
+                    view: self.workspace.second.map(|other| TabView {
+                        right: doc.right,
+                        position: positions.get(&doc.id).copied(),
+                        mirror: doc.mirror.as_ref().map(|mirror| {
+                            let state = mirror.input.read(cx);
+                            (state.selected_range(), state.scroll_y_f64())
+                        }),
+                        active_right: self.workspace.right_active,
+                        other: doc.id == other,
+                    }),
                     name: doc.name.clone(),
                     path: doc.path.clone(),
                     draft: doc.changed().then(|| input.value().to_string()),
@@ -32,6 +44,7 @@ impl Pad {
                     scroll: input.scroll_y_f64(),
                     bookmarked: doc.bookmarks.get_ranges(cx).into_iter().map(|r| r.start).collect(),
                     pinned: doc.pinned,
+                    renamed: doc.renamed,
                     readonly: doc.readonly,
                     color: doc.color,
                 }
@@ -49,6 +62,12 @@ impl Pad {
             return;
         }
         self.docs.clear();
+        self.workspace.right_tabs.clear();
+        self.workspace.right_active = false;
+        self.workspace.second = None;
+        let mut order = Vec::new();
+        let mut other = None;
+        let mut active_right = false;
         self.untitled = 0;
         for item in tabs {
             let tab = item.tab;
@@ -61,6 +80,7 @@ impl Pad {
             let end = item.content.floor_char_boundary(tab.selection.end.clamp(start, length));
             self.add(tab.path, item.content, item.format, tab.modified, w, cx);
             let large = self.settings.large(length);
+            let tabs = self.settings.tab_size(&tab.language);
             let d = self.current();
             d.name = name;
             d.language = tab.language;
@@ -69,11 +89,14 @@ impl Pad {
             d.dirty = item.changed;
             d.color = tab.color;
             d.pinned = tab.pinned;
-            d.readonly = tab.readonly;
+            d.renamed = tab.renamed;
+            d.readonly |= tab.readonly;
+            d.file_readonly = item.file_readonly;
             d.input.update(cx, |input, cx| {
                 if !large {
                     input.set_highlighter(catalog::syntax(&d.language), cx);
                 }
+                input.set_tab_size(tabs, cx);
                 input.set_selected_range(start..end, cx);
                 input.set_scroll_y_f64(tab.scroll, cx)
             });
@@ -84,9 +107,33 @@ impl Pad {
                 .filter(|&p| text.is_char_boundary(p))
                 .map(|p| crate::editor::lines::number(&text, p))
                 .collect();
-            self.set_bookmarks(rows, &text, cx)
+            self.set_bookmarks(rows, &text, cx);
+            if let Some(view) = tab.view {
+                let id = self.doc().id;
+                self.current().right = view.right;
+                if let Some((range, scroll)) = view.mirror {
+                    self.create_mirror(self.active, w, cx);
+                    let start = text.floor_char_boundary(range.start.min(text.len()));
+                    let end = text.floor_char_boundary(range.end.clamp(start, text.len()));
+                    self.doc().editor_in(!view.right).update(cx, |i, cx| {
+                        i.set_selected_range(start..end, cx);
+                        i.set_scroll_y_f64(scroll, cx);
+                    });
+                }
+                if self.doc().in_view(true) {
+                    order.push((!self.doc().pinned, view.position.unwrap_or(usize::MAX), id))
+                }
+                if view.other {
+                    other = Some(id)
+                }
+                active_right = view.active_right;
+            }
         }
-        self.select(selected.min(self.docs.len() - 1), w, cx);
+        let active = self.docs[selected.min(self.docs.len() - 1)].id;
+        self.docs.sort_by_key(|doc| !doc.pinned);
+        order.sort_unstable();
+        self.workspace.right_tabs = order.into_iter().map(|(_, _, id)| id).collect();
+        self.restore_views(active, active_right, [other; 2], w, cx);
         self.recovery.changed = false;
     }
 
@@ -123,6 +170,10 @@ impl Pad {
     }
 
     pub fn finish_exit(&mut self, w: &mut Window, cx: &mut Context<Self>) {
+        self.check_project_exit(0, w, cx)
+    }
+
+    pub(crate) fn write_exit(&mut self, w: &mut Window, cx: &mut Context<Self>) {
         let store = self.recovery.store.clone();
         let linked = self.recovery.linked.take().filter(|_| self.settings.enabled("SESSIONININST_RADIO"));
         if store.is_none() && linked.is_none() {
@@ -130,34 +181,48 @@ impl Pad {
             return;
         }
         let paths: Vec<_> = self.docs.iter().filter_map(|doc| doc.path.clone()).collect();
-        let active = paths.iter().position(|p| Some(p) == self.doc().path.as_ref()).unwrap_or_default();
+        let layout = linked.as_ref().map(|_| self.session_layout(cx));
         let snapshot = self.snapshots_enabled().then(|| self.snapshot(cx));
         self.waiting = true;
         self.settings.session = if self.settings.restore { paths.clone() } else { vec![] };
         self.remember_panel();
-        let settings = self.settings.clone();
+        let mut settings = self.settings.clone();
+        if !settings.restore {
+            for path in &paths {
+                settings.remember_closed(path.clone());
+            }
+        }
         self.recovery.serial += 1;
         let serial = self.recovery.serial;
         self.work(
             w,
             cx,
             move || {
-                let save = || -> anyhow::Result<()> {
+                let save = || -> anyhow::Result<bool> {
+                    let mut synced = true;
                     if let Some(store) = store {
                         store.write(serial, snapshot)?;
-                        store.save_settings(serial, &settings)?;
+                        synced = store.save_on_exit(serial, &settings)?;
                     }
-                    if let Some(file) = linked {
-                        file.update(&paths, active)?
+                    if let Some(file) = linked
+                        && let Some(layout) = layout
+                    {
+                        file.update(&paths, &layout)?
                     }
-                    Ok(())
+                    Ok(synced)
                 };
                 Ok(save())
             },
             |pad, result, _, cx| {
                 pad.waiting = false;
                 match result {
-                    Ok(()) => cx.quit(),
+                    Ok(true) => cx.quit(),
+                    Ok(false) => {
+                        pad.dialog = "cloud_exit".into();
+                        let warning =
+                            "Local settings were saved, but the shared folder could not be updated. Exit anyway?";
+                        pad.message = pad.settings.tr(warning).into();
+                    }
                     Err(e) => {
                         pad.exiting = false;
                         pad.pending_close.clear();

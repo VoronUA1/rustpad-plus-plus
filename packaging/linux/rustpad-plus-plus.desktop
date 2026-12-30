@@ -6,6 +6,7 @@ Comment=Cross-platform text editor for code and plain text
 Exec=rustpad-plus-plus %F
 Icon=rustpad-plus-plus
 Terminal=false
+MimeType=text/plain;text/x-csrc;text/x-c++src;text/x-python;text/x-java;text/x-shellscript;text/markdown;text/html;text/css;application/json;application/xml;application/javascript;
 Categories=Development;TextEditor;
 StartupWMClass=Rustpad++
 Keywords=editor;code;text;rustpad;

@@ -179,6 +179,7 @@ jobs:
         with:
           name: ${{ matrix.asset_name }}
           path: dist/*
+          if-no-files-found: error
 
   publish:
     name: Publish GitHub Release
@@ -192,12 +193,25 @@ jobs:
           path: release-assets
           merge-multiple: true
 
-      - name: Generate SHA256SUMS.txt
+      - name: Verify release packages and generate SHA256SUMS.txt
         shell: bash
         run: |
           cd release-assets
-          rm -f SHA256SUMS.txt
-          LC_ALL=C sha256sum * > SHA256SUMS.txt
+          set -euo pipefail
+          prefix="rustpad-plus-plus-${GITHUB_REF_NAME#v}"
+          packages=(
+            "$prefix"-windows-{x64,arm64}-setup.exe
+            "$prefix"-macos-{x64,arm64}.{dmg,tar.gz}
+            "$prefix"-linux-{x86_64,aarch64}.{AppImage,tar.gz}
+            "$prefix"-linux-{amd64,arm64}.deb
+          )
+          for package in "${packages[@]}"; do
+            if [[ ! -s "$package" ]]; then
+              echo "::error::Missing or empty package $package"
+              exit 1
+            fi
+          done
+          LC_ALL=C sha256sum rustpad-plus-plus-* > SHA256SUMS.txt
           cat SHA256SUMS.txt
 
       - name: Create GitHub Release
@@ -205,5 +219,7 @@ jobs:
         with:
           name: Rustpad++ ${{ github.ref_name }}
           generate_release_notes: true
-          files: release-assets/*
+          files: |
+            release-assets/rustpad-plus-plus-*
+            release-assets/SHA256SUMS.txt
           fail_on_unmatched_files: true

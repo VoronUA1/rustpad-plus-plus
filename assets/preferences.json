@@ -191,7 +191,7 @@
 {"kind": "radio", "id": "RADIO_CUSTOMIZELENTH", "label": "Customize Maximum Length:", "rect": [106, 128, 120, 10]},
 {"kind": "edittext", "id": "EDIT_CUSTOMIZELENGTHVAL", "label": "", "rect": [230, 127, 20, 12]},
 {"kind": "ltext", "id": "CUSTOMIZELENGTH_RANGE_STATIC", "label": "(1 \u2013 259)", "rect": [256, 129, 95, 8]}]},
-{"title": "File Association", "items": [{"kind": "ltext", "id": "ADMINMUSTBEONMSG_STATIC", "label": "Please exit Rustpad++ and relaunch Rustpad++ in Administrator mode to use this feature.", "rect": [20, 0, 300, 16]},
+{"title": "File Association", "items": [{"kind": "ltext", "id": "ADMINMUSTBEONMSG_STATIC", "label": "Changes apply immediately to your user account. System defaults may take precedence.", "rect": [20, 0, 300, 16]},
 {"kind": "ltext", "id": "SUPPORTEDEXTS_STATIC", "label": "Supported extensions:", "rect": [70, 18, 80, 8]},
 {"kind": "listbox", "id": "REGEXT_LANG_LIST", "label": "", "rect": [70, 30, 100, 125]},
 {"kind": "listbox", "id": "REGEXT_LANGEXT_LIST", "label": "", "rect": [175, 30, 80, 125]},

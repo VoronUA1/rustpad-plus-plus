@@ -7,12 +7,16 @@ use gpui_kit::{prelude::FluentBuilder, *};
 fn width(label: &str) -> f32 {
     label.chars().map(|c| if c as u32 >= 0x3000 { 1.85 } else { 1. }).sum::<f32>() * 7.75 + 15.
 }
-fn item_width(items: &[Menu]) -> f32 {
+fn item_width(pad: &Pad, items: &[Menu]) -> f32 {
     items
         .iter()
-        .map(|m| width(&m.label) + if m.keys.is_empty() { 49. } else { 148. })
+        .map(|m| width(&m.label) + if pad.shortcut(m).is_empty() { 49. } else { width(pad.shortcut(m)) + 55. })
         .fold(176., f32::max)
         .min(510.)
+}
+fn menu_top(pad: &Pad, items: &[Menu], y: f32, w: &Window) -> f32 {
+    let height = items.iter().map(|m| if m.label.is_empty() { 7. } else { 22. }).sum::<f32>() + 6.;
+    y.min(f32::from(w.viewport_size().height) - height).max(if pad.menu.root.is_some() { 23. } else { 0. })
 }
 fn x_at(idx: usize, s: &crate::foundation::Settings) -> f32 {
     catalog::menus().iter().take(idx).map(|m| width(s.tr(&m.label))).sum()
@@ -31,6 +35,37 @@ impl Pad {
         let text = self.settings.tr(&m.label);
         if key.is_empty() { text.into() } else { format!("{text} ({key})") }
     }
+    fn tab_entries(&self, numbered: bool) -> Vec<Menu> {
+        let tabs = self.view_tabs(self.workspace.right_active);
+        tabs.into_iter()
+            .take(if numbered { 40 } else { usize::MAX })
+            .enumerate()
+            .map(|(n, i)| {
+                let doc = &self.docs[i];
+                let mut name = doc.name.clone();
+                if name.chars().count() > 60 {
+                    name = name.chars().take(57).collect();
+                    name.push_str("...");
+                }
+                if doc.changed() {
+                    name.push('*');
+                }
+                if numbered {
+                    name = format!("{}: {name}", n + 1)
+                }
+                let mut item = Menu::command(name, format!("tab:{i}"));
+                item.mnemonic =
+                    if numbered { char::from_digit(((n + 1) % 10) as u32, 10) } else { doc.name.chars().next() };
+                item
+            })
+            .collect()
+    }
+    pub fn tab_dropdown(&mut self, w: &Window, cx: &mut Context<Self>) {
+        let entries = self.tab_entries(false);
+        let x = (f32::from(w.viewport_size().width) - item_width(self, &entries) - 30.).max(0.);
+        self.menu = Popup::new(None, entries, x, 23.);
+        cx.notify();
+    }
     fn items(&self, root: usize) -> Vec<Menu> {
         let menu = &catalog::menus()[root];
         let mut items = menu.items.clone();
@@ -40,14 +75,9 @@ impl Pad {
             "Language" => self.language_menu(&mut items),
             "Window" => {
                 items.retain(|m| m.id != "WINDOW_MRU_FIRST");
-                items.extend(
-                    self.docs
-                        .iter()
-                        .enumerate()
-                        .map(|(i, d)| Menu::command(format!("{}  {}", i + 1, d.name), format!("tab:{i}"))),
-                )
+                items.extend(self.tab_entries(true));
             }
-            "Plugins" => {
+            "Plugins" if !self.workspace.launch.no_plugins => {
                 let mut commands: Vec<_> =
                     self.settings.plugins.keys().map(|k| Menu::command(k, format!("plugin:{k}"))).collect();
                 if !commands.is_empty() {
@@ -56,48 +86,33 @@ impl Pad {
                     items = commands
                 }
             }
-            "Macro" => items.extend(self.settings.macros.keys().map(|k| Menu::command(k, format!("macro:{k}")))),
+            "Run" | "Macro" => self.saved_menu(&mut items, menu.label == "Macro"),
             _ => {}
         }
         items
     }
     pub fn open_menu(&mut self, idx: usize, cx: &mut Context<Self>) {
-        self.menu = Popup {
-            root: Some(idx),
-            levels: vec![(self.items(idx), x_at(idx, &self.settings), 23.)],
-            selected: vec![],
-        };
+        self.menu = Popup::new(Some(idx), self.items(idx), x_at(idx, &self.settings), 23.);
         cx.notify()
     }
 
-    pub fn tab_menu(&mut self, at: Point<Pixels>, cx: &mut Context<Self>) {
-        let mut items = vec![];
-        for key in [
-            "FILE_CLOSE",
-            "FILE_CLOSEALL_BUT_CURRENT",
-            "FILE_CLOSEALL_TOLEFT",
-            "FILE_CLOSEALL_TORIGHT",
-            "",
-            "FILE_SAVE",
-            "FILE_SAVEAS",
-            "FILE_RELOAD",
-            "FILE_RENAME",
-            "",
-            "EDIT_FULLPATHTOCLIP",
-            "FILE_OPEN_FOLDER",
-            "EDIT_TOGGLEREADONLY",
-            "VIEW_GOTO_ANOTHER_VIEW",
-            "VIEW_CLONE_TO_ANOTHER_VIEW",
-        ] {
-            items.push(if key.is_empty() {
-                Menu::default()
-            } else {
-                catalog::command(key).cloned().unwrap_or_default()
-            })
+    pub fn status_menu(&mut self, name: &str, at: Point<Pixels>, cx: &mut Context<Self>) {
+        let items = if matches!(name, "EOL Conversion" | "Bookmark") {
+            let Some(menu) = catalog::menus().iter().flat_map(|root| &root.items).find(|item| item.label == name)
+            else {
+                return;
+            };
+            let mut items = menu.items.clone();
+            localize(&mut items, &self.settings);
+            items
+        } else {
+            let Some(index) = catalog::menus().iter().position(|item| item.label == name) else { return };
+            self.items(index)
+        };
+        if items.is_empty() {
+            return;
         }
-        items.push(Menu::command("Pin Tab", "PIN"));
-        localize(&mut items, &self.settings);
-        self.menu = Popup { root: None, levels: vec![(items, at.x.into(), at.y.into())], selected: vec![] };
+        self.menu = Popup::new(None, items, at.x.into(), at.y.into());
         cx.notify()
     }
 
@@ -147,14 +162,16 @@ impl Pad {
         if self.settings.enabled("CHECK_HIDERIGHTSHORTCUTSOFMENUBAR") {
             return row;
         }
-        for (label, id) in [("＋", "FILE_NEW"), ("▼", "WINDOW_WINDOWS"), ("✕", "FILE_CLOSE")] {
+        for (label, id) in [("＋", "FILE_NEW"), ("▼", "tab_dropdown"), ("✕", "FILE_CLOSE")] {
             row = row.child(
                 div()
                     .id(label)
                     .w(px(30.))
                     .text_center()
                     .hover(move |s| s.bg(hover))
-                    .on_click(cx.listener(move |pad, _, w, cx| pad.dispatch(id, w, cx)))
+                    .on_click(cx.listener(move |pad, _, w, cx| {
+                        if id == "tab_dropdown" { pad.tab_dropdown(w, cx) } else { pad.dispatch(id, w, cx) }
+                    }))
                     .child(label),
             )
         }
@@ -164,18 +181,17 @@ impl Pad {
     pub fn choose(&mut self, depth: usize, idx: usize, w: &Window, cx: &mut Context<Self>) {
         let Some((items, x, y)) = self.menu.levels.get(depth) else { return };
         let Some(m) = items.get(idx) else { return };
-        let mut x = *x + item_width(items) - 3.;
-        let y = *y + items.iter().take(idx).map(|m| if m.label.is_empty() { 7. } else { 22. }).sum::<f32>();
+        let mut x = *x + item_width(self, items) - 3.;
+        let y = menu_top(self, items, *y, w)
+            + f32::from(self.menu.scroll[depth].offset().y)
+            + items.iter().take(idx).map(|m| if m.label.is_empty() { 7. } else { 22. }).sum::<f32>();
         let children = m.items.clone();
-        if x + item_width(&children) > f32::from(w.viewport_size().width) {
-            x = self.menu.levels[depth].1 - item_width(&children)
+        if x + item_width(self, &children) > f32::from(w.viewport_size().width) {
+            x = self.menu.levels[depth].1 - item_width(self, &children)
         }
         self.menu.selected.truncate(depth);
         self.menu.selected.push(idx);
-        self.menu.levels.truncate(depth + 1);
-        if !children.is_empty() {
-            self.menu.levels.push((children, x, y))
-        }
+        self.menu.expand(depth, children, x, y);
         cx.notify()
     }
 
@@ -190,9 +206,8 @@ impl Pad {
     ) -> impl IntoElement {
         let hover = self.hover();
         let screen = w.viewport_size();
-        let width = item_width(items).min(screen.width.into());
-        let height = items.iter().map(|m| if m.label.is_empty() { 7. } else { 22. }).sum::<f32>() + 6.;
-        let top = y.min(f32::from(screen.height) - height).max(if self.menu.root.is_some() { 23. } else { 0. });
+        let width = item_width(self, items).min(screen.width.into());
+        let top = menu_top(self, items, y, w);
         let left = x.min(f32::from(screen.width) - width).max(0.);
         let mut menu = div()
             .id(("popup", depth))
@@ -202,6 +217,7 @@ impl Pad {
             .left(px(left))
             .w(px(width))
             .max_h(screen.height - px(top))
+            .track_scroll(&self.menu.scroll[depth])
             .overflow_y_scroll()
             .p(px(2.))
             .shadow_lg()
@@ -233,10 +249,13 @@ impl Pad {
                 .mr(px(6.))
                 .border_r_1()
                 .border_color(self.edge());
-            if checked {
+            if let Some(index) = cmd.strip_prefix("VIEW_TAB_COLOUR_").and_then(|s| s.parse::<usize>().ok()) {
+                icon =
+                    icon.child(div().size(px(15.)).bg(self.tab_color(index)).border_1().border_color(self.edge()))
+            } else if checked {
                 icon = icon.child("✓")
             } else if !cmd.is_empty() && catalog::TOOLBAR.lines().any(|s| s == cmd) {
-                icon = icon.child(self.icon(&cmd))
+                icon = icon.child(self.icon(&cmd, enabled, false, w))
             }
             let mut line = div()
                 .id(("entry", depth * 1000 + i))

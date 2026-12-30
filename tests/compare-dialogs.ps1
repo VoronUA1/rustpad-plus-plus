@@ -81,7 +81,7 @@ function Read-DialogPixels([string]$Path, [Drawing.Rectangle]$Bounds, [int]$Widt
     }
 }
 
-$pages = Get-Content -LiteralPath "$PSScriptRoot/../locales/preferences.json" -Raw | ConvertFrom-Json
+$pages = Get-Content -LiteralPath "$PSScriptRoot/../assets/preferences.json" -Raw | ConvertFrom-Json
 foreach ($index in 0..26) {
     $number = $FirstScreenshot + $index
     if ($index -lt 24) {

@@ -1,3 +1,6 @@
+[env]
+PCRE2_SYS_STATIC = "1"
+
 [target.x86_64-pc-windows-msvc]
 rustflags = ["-C", "target-feature=+crt-static"]
 

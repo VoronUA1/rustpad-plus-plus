@@ -48,12 +48,12 @@ fn cloned_editor_tracks_edits(cx: &mut TestAppContext) {
     pad.update_in(cx, |pad, w, cx| {
         pad.dispatch("VIEW_CLONE_TO_ANOTHER_VIEW", w, cx);
         pad.replace(0..0, "one".into(), false, w, cx);
-        let mirror = pad.workspace.mirror.as_ref().unwrap().1.clone();
+        let mirror = pad.doc().mirror.as_ref().unwrap().input.clone();
         assert_eq!(mirror.read(cx).value().as_str(), "one");
     });
     cx.run_until_parked();
     pad.update_in(cx, |pad, w, cx| {
-        let mirror = pad.workspace.mirror.as_ref().unwrap().1.clone();
+        let mirror = pad.doc().mirror.as_ref().unwrap().input.clone();
         mirror.update(cx, |i, cx| {
             i.set_selected_range(0..3, cx);
             i.replace("two", w, cx);
@@ -64,7 +64,12 @@ fn cloned_editor_tracks_edits(cx: &mut TestAppContext) {
     pad.update_in(cx, |pad, w, cx| {
         assert_eq!(pad.input().read(cx).value().as_str(), "two");
         pad.dispatch("VIEW_CLONE_TO_ANOTHER_VIEW", w, cx);
-        assert!(pad.workspace.mirror.is_none());
+        assert!(pad.doc().mirror.is_some());
+        assert!(!pad.workspace.right_active);
+        assert_eq!(pad.input().read(cx).value().as_str(), "two");
+        pad.dispatch("FILE_CLOSE", w, cx);
+        assert!(pad.doc().mirror.is_none());
+        assert_eq!(pad.input().read(cx).value().as_str(), "two");
     })
 }
 
@@ -169,10 +174,11 @@ fn draft_session_restores_without_overwriting_disk(cx: &mut TestAppContext) {
     pad.update_in(cx, |pad, w, cx| {
         pad.restore_tabs(tabs, snapshot.active, w, cx);
         assert_eq!(pad.docs.len(), 3);
-        assert_eq!(pad.active, 2);
+        assert_eq!(pad.active, 0);
         assert_eq!(pad.input().read(cx).value().as_str(), "başlık\n📝");
         assert!(pad.doc().pinned && pad.doc().changed());
-        pad.select(1, w, cx);
+        assert_eq!(pad.docs[2].path.as_deref(), Some(path.as_path()));
+        pad.select(2, w, cx);
         assert_eq!(pad.input().read(cx).value().as_str(), "değişiklik");
         assert_eq!(pad.doc().saved.as_str(), "external");
         assert!(pad.doc().changed());
@@ -200,4 +206,46 @@ fn backup_modes_preserve_previous_contents() {
     backup_on_save(&path, &s).unwrap();
     backup_on_save(&path, &s).unwrap();
     assert_eq!(fs::read_dir(s.backup_directory).unwrap().count(), 2);
+}
+
+#[gpui_kit::test]
+fn save_all_confirms_across_views_and_remembers_always_yes(cx: &mut TestAppContext) {
+    init(cx);
+    let dir = tempfile::tempdir().unwrap();
+    let first = dir.path().join("first.txt");
+    let second = dir.path().join("second.txt");
+    fs::write(&first, "first").unwrap();
+    fs::write(&second, "second").unwrap();
+    let (pad, cx) = cx.add_window_view(|w, cx| Pad::new(settings(), vec![first.clone(), second.clone()], w, cx));
+    cx.run_until_parked();
+    pad.update_in(cx, |pad, w, cx| {
+        pad.select(1, w, cx);
+        pad.dispatch("VIEW_GOTO_ANOTHER_VIEW", w, cx);
+        pad.replace(0..0, "B".into(), false, w, cx);
+        pad.switch_view(false, w, cx);
+        pad.replace(0..0, "A".into(), false, w, cx);
+    });
+    cx.simulate_keystrokes("ctrl-shift-s");
+    pad.update_in(cx, |pad, _, _| assert_eq!(pad.dialog, "save_all"));
+    cx.simulate_keystrokes("escape");
+    cx.run_until_parked();
+    assert_eq!(fs::read_to_string(&first).unwrap(), "first");
+    assert_eq!(fs::read_to_string(&second).unwrap(), "second");
+    cx.simulate_keystrokes("ctrl-shift-s shift-tab enter");
+    pad.update_in(cx, |pad, _, _| assert!(pad.dialog.is_empty() && pad.option_checked("CHECK_SAVEALLCONFIRM")));
+    cx.simulate_keystrokes("ctrl-shift-s tab enter");
+    cx.run_until_parked();
+    assert_eq!(fs::read_to_string(&first).unwrap(), "Afirst");
+    assert_eq!(fs::read_to_string(&second).unwrap(), "Bsecond");
+    pad.update_in(cx, |pad, w, cx| {
+        assert!(!pad.waiting && !pad.workspace.right_active);
+        assert!(!pad.option_checked("CHECK_SAVEALLCONFIRM"));
+        assert_eq!(pad.doc().name, "first.txt");
+        pad.toggle_option("CHECK_SAVEALLCONFIRM", w, cx);
+        pad.replace(0..0, "C".into(), false, w, cx);
+        pad.dispatch("FILE_SAVEALL", w, cx);
+        assert!(pad.dialog.is_empty());
+    });
+    cx.run_until_parked();
+    assert_eq!(fs::read_to_string(first).unwrap(), "CAfirst");
 }

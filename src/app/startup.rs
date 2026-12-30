@@ -5,6 +5,7 @@ use crate::foundation::{
 use std::{path::PathBuf, sync::Arc};
 #[derive(Default)]
 pub struct Startup {
+    pub languages: crate::foundation::udl::Library,
     pub store: Option<Arc<Store>>,
     pub tabs: Vec<Recovered>,
     pub missing: Vec<Tab>,
@@ -30,16 +31,17 @@ impl Startup {
             if settings.snapshot
                 && let Some(session) = store.read()?
             {
+                let opening = settings.large_file_opening();
                 for (idx, tab) in session.tabs.into_iter().enumerate() {
                     if idx == session.active {
                         active = tabs.len()
                     }
                     if tab.draft.is_some() {
-                        if let Some(item) = tab.recover()? {
+                        if let Some(item) = tab.recover_with(|path, size| opening.approve(path, size))? {
                             tabs.push(item)
                         }
                     } else {
-                        match tab.clone().recover() {
+                        match tab.clone().recover_with(|path, size| opening.approve(path, size)) {
                             Ok(Some(item)) => tabs.push(item),
                             Ok(None) | Err(_) if settings.enabled("CHECK_KEEPABSENTFILESINSESSION") => {
                                 missing.push(tab)
@@ -53,6 +55,13 @@ impl Startup {
                 paths.extend(settings.session.iter().filter(|p| p.is_file()).cloned())
             }
         }
-        Ok(Self { store, tabs, active, paths, missing })
+        Ok(Self {
+            languages: crate::foundation::udl::Library::load(&settings.resource_dir(dir)),
+            store,
+            tabs,
+            active,
+            paths,
+            missing,
+        })
     }
 }

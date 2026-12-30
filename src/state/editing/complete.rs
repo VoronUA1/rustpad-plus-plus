@@ -4,60 +4,47 @@ use std::collections::{BTreeMap, BTreeSet};
 type Words = BTreeMap<String, Vec<String>>;
 static API: std::sync::LazyLock<Library<Words>> = include!(concat!(env!("OUT_DIR"), "/completion.rs"));
 
-fn dictionary(language: &str) -> Option<&'static Words> {
+pub(super) fn dictionary(language: &str) -> Option<&'static Words> {
     API.get(&catalog::language(language).name.to_lowercase())
 }
-fn identifier(c: char) -> bool {
+pub(super) fn identifier(c: char) -> bool {
     c.is_alphanumeric() || c == '_'
 }
 
+fn collect_words(text: &str, at: usize, prefix: &str, words: &mut BTreeSet<String>) {
+    let rest = text[at..].split(|c| !identifier(c)).next().unwrap_or_default();
+    let current = &text[at - prefix.len()..at + rest.len()];
+    words.extend(
+        text.split(|c| !identifier(c))
+            .filter(|s| *s != current && s.starts_with(prefix) && s.len() > prefix.len())
+            .map(String::from),
+    );
+}
+
 impl Pad {
-    pub fn insert_pair(&mut self, key: &str, w: &mut Window, cx: &mut Context<Self>) -> bool {
-        if self.doc().readonly || self.doc().monitoring || key.is_empty() {
-            return false;
-        }
-        let s = &self.settings;
-        let close = match key {
-            "(" if s.enabled("AUTOCPARENTHESES_CHECK") => ")",
-            "[" if s.enabled("AUTOCBRACKET_CHECK") => "]",
-            "{" if s.enabled("AUTOCCURLYBRACKET_CHECK") => "}",
-            "\"" if s.enabled("AUTOC_DOUBLEQUOTESCHECK") => "\"",
-            "'" if s.enabled("AUTOC_QUOTESCHECK") => "'",
-            _ => {
-                let Some(close) = (1..=3).find_map(|i| {
-                    if s.values.get(&format!("MACHEDPAIROPEN_EDIT{i}"))?.as_str() != key {
-                        return None;
-                    }
-                    s.values.get(&format!("MACHEDPAIRCLOSE_EDIT{i}")).filter(|s| !s.is_empty())
-                }) else {
-                    return false;
-                };
-                close.as_str()
-            }
-        };
-        let input = self.input();
-        let range = input.read(cx).selected_range();
-        let start = range.start + key.len();
-        let content = &input.read(cx).value()[range.clone()];
-        let end = start + content.len();
-        self.replace(range, format!("{key}{content}{close}"), false, w, cx);
-        self.highlight(start..end, cx);
-        true
-    }
     pub fn autocomplete(&mut self, w: &mut Window, cx: &mut Context<Self>) {
+        self.workspace.pending_completion = None;
         let s = &self.settings;
         let editor = self.input();
         let input = editor.read(cx);
-        if !s.enabled("AUTOC_ENABLECHECK")
-            || !input.selected_range().is_empty()
+        if !input.selected_range().is_empty()
             || self.waiting
             || !self.dialog.is_empty()
             || !input.focus_handle(cx).is_focused(w)
-            || input.text().len() > 1024 * 1024 && !s.enabled("CHECK_PERFORMANCE_ALLOWAUTOCOMPLETION")
+            || s.large(input.text().len()) && !s.enabled("CHECK_PERFORMANCE_ALLOWAUTOCOMPLETION")
         {
+            self.workspace.completion = None;
             return;
         }
-        self.complete("AUTO", w, cx)
+        if (self.workspace.signature.is_some() || input.value()[..input.cursor()].ends_with(['(', ',', ')']))
+            && self.signature("AUTO", cx)
+        {
+            w.on_next_frame(|w, _| w.refresh());
+            return;
+        }
+        if self.settings.enabled("AUTOC_ENABLECHECK") {
+            self.complete("AUTO", w, cx)
+        }
     }
 
     pub(super) fn complete(&mut self, id: &str, w: &mut Window, cx: &mut Context<Self>) {
@@ -67,32 +54,9 @@ impl Pad {
         let head = &text[..at];
         let language = self.doc().language.clone();
         if id.starts_with("FUNCCALLTIP") {
-            let name = head
-                .rsplit_once('(')
-                .map_or(head, |(s, _)| s)
-                .trim_end()
-                .rsplit(|c| !identifier(c))
-                .next()
-                .unwrap_or_default();
-            let mut tips = dictionary(&language).and_then(|api| api.get(name)).cloned().unwrap_or_default();
-            tips.extend(
-                tools::functions(&text)
-                    .into_iter()
-                    .map(|(_, line)| line)
-                    .filter(|s| s.contains(&format!("{name}("))),
-            );
-            if tips.is_empty() {
+            if !self.signature(id, cx) && id == "FUNCCALLTIP" {
                 self.alert("No matching function signature.", cx);
-                return;
             }
-            let n = tips.len();
-            self.workspace.overload = match id {
-                "FUNCCALLTIP_NEXT" => (self.workspace.overload + 1) % n,
-                "FUNCCALLTIP_PREVIOUS" => (self.workspace.overload + n - 1) % n,
-                _ => 0,
-            };
-            let tip = &tips[self.workspace.overload];
-            self.alert(format!("{}/{}    {tip}", self.workspace.overload + 1, n), cx);
             return;
         }
         if id == "AUTOCOMPLETE_PATH" {
@@ -135,75 +99,100 @@ impl Pad {
             && (prefix.chars().count() < self.settings.number("AUTOC_CHAR_SLIDER", 1).clamp(1, 9)
                 || self.settings.enabled("AUTOC_IGNORENUMBERS") && prefix.chars().all(|c| c.is_ascii_digit()))
         {
+            self.workspace.completion = None;
             return;
         }
-        let mut words: BTreeSet<_> = if auto && self.settings.enabled("AUTOC_FUNCRADIO") {
-            BTreeSet::new()
-        } else {
-            text.split(|c| !identifier(c))
-                .filter(|s| s.starts_with(prefix) && s.len() > prefix.len())
-                .map(String::from)
-                .collect()
-        };
+        if auto && self.reuse_completions(prefix, cx) {
+            return;
+        }
+        let scan = !auto || !self.settings.enabled("AUTOC_FUNCRADIO");
+        let mut words = BTreeSet::new();
         if (id == "AUTOCOMPLETE" || auto && !self.settings.enabled("AUTOC_WORDRADIO"))
             && let Some(api) = dictionary(&language)
         {
-            words.extend(api.keys().filter(|s| s.starts_with(prefix) && s.len() > prefix.len()).cloned())
+            let full =
+                auto && self.settings.enabled("AUTOC_FUNCRADIO") && !self.settings.enabled("AUTOC_BRIEF_CHECK");
+            if full && api.range(prefix.to_owned()..).next().is_some_and(|(s, _)| s.starts_with(prefix)) {
+                words.extend(api.keys().cloned());
+            } else {
+                words.extend(
+                    api.range(prefix.to_owned()..)
+                        .take_while(|(s, _)| s.starts_with(prefix))
+                        .filter(|(s, _)| s.len() > prefix.len())
+                        .map(|(s, _)| s.clone()),
+                );
+            }
+        }
+        if (id == "AUTOCOMPLETE" || auto && !self.settings.enabled("AUTOC_WORDRADIO"))
+            && let Some(lang) = self.workspace.languages.get(&language)
+        {
+            for n in 1..=8 {
+                words.extend(
+                    lang.list(&format!("Keywords{n}"))
+                        .split_whitespace()
+                        .filter(|s| s.starts_with(prefix) && s.len() > prefix.len())
+                        .map(String::from),
+                )
+            }
+        }
+        if id == "AUTOCOMPLETE" || auto && !self.settings.enabled("AUTOC_WORDRADIO") {
+            let name = catalog::language(&language).name.to_lowercase();
+            let key = self.settings.lexer_key(&name, "");
+            for (id, value) in self.settings.values.range(key.clone()..).take_while(|(k, _)| k.starts_with(&key)) {
+                if !id.ends_with(".extensions") && !id[key.len()..].contains('.') {
+                    words.extend(
+                        value
+                            .split_whitespace()
+                            .filter(|s| s.starts_with(prefix) && s.len() > prefix.len())
+                            .map(str::to_owned),
+                    );
+                }
+            }
+        }
+        if scan && text.len() > 65536 {
+            let weak = cx.weak_entity();
+            let prefix = prefix.to_owned();
+            let revision = self.smart.revision;
+            let executor = cx.background_executor().clone();
+            self.workspace.pending_completion = Some(w.spawn(cx, async move |cx| {
+                if auto {
+                    executor.timer(std::time::Duration::from_millis(90)).await;
+                }
+                let (words, prefix) = executor
+                    .spawn(async move {
+                        collect_words(&text, at, &prefix, &mut words);
+                        (words, prefix)
+                    })
+                    .await;
+                let _ = cx.update(|w, cx| {
+                    weak.update(cx, |pad, cx| {
+                        pad.workspace.pending_completion = None;
+                        if pad.smart.revision == revision
+                            && pad.input() == input
+                            && input.read(cx).cursor() == at
+                            && input.read(cx).focus_handle(cx).is_focused(w)
+                            && pad.dialog.is_empty()
+                            && pad.menu.levels.is_empty()
+                            && !pad.waiting
+                        {
+                            pad.suggest(words, &prefix, auto, w, cx);
+                        }
+                    })
+                });
+            }));
+            return;
+        }
+        if scan {
+            collect_words(&text, at, prefix, &mut words);
         }
         self.suggest(words, prefix, auto, w, cx)
     }
 
-    fn suggest(
-        &mut self,
-        words: BTreeSet<String>,
-        prefix: &str,
-        auto: bool,
-        w: &mut Window,
-        cx: &mut Context<Self>,
-    ) {
-        let items: Vec<_> = words
-            .into_iter()
-            .take(100)
-            .map(|word| {
-                let id = format!("complete:{}", &word[prefix.len()..]);
-                Menu::command(word, id)
-            })
-            .collect();
-        if !auto && items.len() == 1 {
-            return self.dispatch(&items[0].id, w, cx);
-        }
-        if items.is_empty() {
-            return;
-        }
-        let at = self
-            .input()
-            .read(cx)
-            .cursor_layout()
-            .map(|(bounds, h)| bounds.origin + point(px(0.), h))
-            .unwrap_or(point(px(80.), px(100.)));
-        self.menu = Popup { levels: vec![(items, at.x.into(), at.y.into())], root: None, selected: vec![0] };
-        cx.notify()
-    }
-
-    pub(super) fn column_selection(&self, text: &str, a: usize, b: usize, cx: &mut Context<Self>) {
-        let col = |p| text[..p].rsplit('\n').next().unwrap_or_default().chars().count();
-        let left = col(a).min(col(b));
-        let right = col(a).max(col(b));
-        let mut offset = lines::block(text, a.min(b)..a.min(b)).start;
-        self.input().update(cx, |input, cx| {
-            for (row, line) in text[offset..].split('\n').enumerate() {
-                if offset > a.max(b) {
-                    break;
-                }
-                let pos = |n| offset + line.char_indices().nth(n).map_or(line.len(), |(idx, _)| idx);
-                let range = pos(left)..pos(right);
-                if row == 0 {
-                    input.set_selected_range(range, cx)
-                } else {
-                    input.add_selection(range, cx)
-                }
-                offset += line.len() + 1;
-            }
-        })
+    pub(super) fn column_selection(&mut self, text: &str, a: usize, b: usize, cx: &mut Context<Self>) {
+        let tabs = self.tab_width().max(1);
+        let mut rectangle = crate::editor::rectangle::Rectangle::between(self.doc().id, text, a, b, tabs);
+        let ranges = rectangle.extend(text, "", 0, tabs);
+        self.workspace.rectangle = Some(rectangle);
+        self.select_ranges(ranges, cx);
     }
 }

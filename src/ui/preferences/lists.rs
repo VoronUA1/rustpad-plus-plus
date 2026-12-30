@@ -11,7 +11,7 @@ impl Pad {
         for (idx, choice) in choices.into_iter().enumerate() {
             let selected = match id {
                 "STYLES_LIST" => idx == self.workspace.form.style,
-                "LIST_TABSETTNG" => idx == 0,
+                "LIST_TABSETTNG" => idx == form.indent_index,
                 "LIST_ENABLEDLANG" | "LIST_DISABLEDLANG" => choice == self.workspace.form.selected,
                 _ if is_combo && form.cursor.is_some() => form.cursor == Some(idx),
                 _ => choice == value,
@@ -24,7 +24,11 @@ impl Pad {
                     .truncate()
                     .when(selected, |d| d.bg(rgb(0x0078d7)).text_color(white()))
                     .when(!selected, |d| d.hover(move |s| s.bg(hover)))
-                    .child(choice.clone())
+                    .child(if id == "COMBO_FILEUPDATECHOICE" {
+                        self.settings.tr(&choice).to_owned()
+                    } else {
+                        choice.clone()
+                    })
                     .on_click(cx.listener(move |pad, _, w, cx| pad.pick_choice(id, choice.clone(), idx, w, cx))),
             )
         }
@@ -46,11 +50,7 @@ impl Pad {
         let (_, fg, bg) = self.style_row();
         let mut row = div();
         for (i, key) in [fg, bg].into_iter().enumerate() {
-            let color = key
-                .split_once('.')
-                .and_then(|(l, k)| self.settings.syntax_color(l, k))
-                .or_else(|| self.settings.colors.get(&key).copied())
-                .unwrap_or_default();
+            let color = self.style_color(&key, i == 0);
             row = row.child(place(266., 68. + 27. * i as f32, 17., 16.).child(
                 div().id(("color", i)).size_full().bg(rgb(color)).border_1().border_color(self.ink()).when(
                     !key.is_empty(),
@@ -98,5 +98,31 @@ impl Pad {
             )
         }
         row
+    }
+}
+
+impl Pad {
+    pub(super) fn lexer_field(&self, id: &str, body: Div) -> Div {
+        match id {
+            "USER_EXT_EDIT" => body.child(Input::new(&self.fields[0]).xsmall().size_full().p_0().px(px(4.))),
+            "USER_KEYWORDS_EDIT" => body
+                .border_1()
+                .border_color(self.edge())
+                .bg(self.paper())
+                .overflow_hidden()
+                .when_some(self.workspace.form.keywords.as_ref(), |d, i| {
+                    d.child(gpui_kit::base::input::Textarea::new(i))
+                }),
+            "DEF_KEYWORDS_EDIT" => body.border_1().border_color(self.edge()).bg(self.face()).child(
+                div()
+                    .id("default-keywords")
+                    .size_full()
+                    .px(px(3.))
+                    .overflow_y_scroll()
+                    .whitespace_normal()
+                    .child(self.control_value(id)),
+            ),
+            _ => body,
+        }
     }
 }

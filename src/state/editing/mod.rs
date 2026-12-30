@@ -1,8 +1,21 @@
 mod complete;
+pub(super) mod completion;
+mod editor_keys;
 mod find;
+mod folder;
+mod hide;
+mod indent;
+mod jump;
+pub(super) use jump::byte_target;
 mod line_action;
+mod movement;
+pub(crate) mod multiple;
 mod navigation;
+pub(super) mod pairs;
 mod search;
+pub(super) mod signature;
+mod summary;
+mod tokens;
 mod view;
 mod zoom;
 use super::*;
@@ -22,7 +35,7 @@ impl Pad {
         w: &mut Window,
         cx: &mut Context<Self>,
     ) {
-        if self.doc().readonly || self.doc().monitoring {
+        if self.doc().locked() {
             return;
         }
         let new = range.start..range.start + text.len();
@@ -33,6 +46,7 @@ impl Pad {
                 input.set_selected_range(new, cx)
             }
         });
+        self.smart.revision += 1;
         self.recovery.changed = true;
         self.current().dirty = self.input().read(cx).value() != self.doc().saved;
         self.mirror_change(self.doc().id, &self.input(), w, cx);
@@ -48,6 +62,10 @@ impl Pad {
         cx.write_to_clipboard(ClipboardItem::new_string(text))
     }
     pub fn edit(&mut self, id: &str, w: &mut Window, cx: &mut Context<Self>) {
+        if id == "COLUMNMODE" {
+            self.open_column(w, cx);
+            return;
+        }
         self.focus(w, cx);
         let editor = self.input();
         let input = editor.read(cx);
@@ -56,7 +74,9 @@ impl Pad {
         let cursor = input.cursor();
         let chunk = &text[sel.clone()];
         let lines = lines::block(&text, sel.clone());
-        let lang = catalog::language(&self.doc().language);
+        let custom =
+            self.workspace.languages.get(&self.doc().language).map(crate::foundation::udl::Language::comments);
+        let lang = custom.as_ref().unwrap_or_else(|| catalog::language(&self.doc().language));
         let path = self.doc().path.clone().unwrap_or_default();
         let action: Option<Box<dyn Action>> = match id {
             "UNDO" => Some(Box::new(input::Undo)),
@@ -72,9 +92,7 @@ impl Pad {
             _ => None,
         };
         if let Some(action) = action {
-            if (self.doc().readonly || self.doc().monitoring)
-                && !matches!(id, "COPY" | "COPY_BINARY" | "SELECTALL")
-            {
+            if self.doc().locked() && !matches!(id, "COPY" | "COPY_BINARY" | "SELECTALL") {
                 return;
             }
             if matches!(id, "COPY" | "CUT") && !chunk.is_empty() {
@@ -85,6 +103,18 @@ impl Pad {
         }
         match id {
             _ if id.starts_with("AUTOCOMPLETE") || id.starts_with("FUNCCALLTIP") => self.complete(id, w, cx),
+            "SPLIT_LINES" => {
+                if self.doc().selections.len() > 1 && self.doc().selections.first() == Some(&sel) {
+                    return;
+                }
+                let width = self.split_width(w, cx);
+                let result = crate::editor::edges::split(&text[lines.clone()], width, self.tab_width());
+                if result == text[lines.clone()] {
+                    self.highlight(lines, cx)
+                } else {
+                    self.replace(lines, result, true, w, cx)
+                }
+            }
             "OVERTYPE" => self.workspace.overtype = !self.workspace.overtype,
             "TOGGLEREADONLY" => self.current().readonly = !self.doc().readonly,
             "SETREADONLYFORALLDOCS" | "CLEARREADONLYFORALLDOCS" => {
@@ -134,8 +164,12 @@ impl Pad {
                 url::form_urlencoded::byte_serialize(chunk.as_bytes()).collect::<String>()
             )),
             "CHANGESEARCHENGINE" => self.prompt("engine", &[&self.settings.search_url.clone()], w, cx),
-            "COLUMNMODE" => self.prompt("column", &[""], w, cx),
-            "COLUMNMODETIP" => self.alert("Select the lines, then use Alt+C to insert a column.", cx),
+            "COLUMNMODETIP" => self.alert(
+                self.settings.tr(
+                    "Hold Alt+Shift and use the arrow keys to select a rectangle. Press Alt+C to edit the column.",
+                ),
+                cx,
+            ),
             "REDACT_SELECTION" => self.replace(
                 sel,
                 chunk.chars().map(|c| if c.is_whitespace() { c } else { '█' }).collect(),
@@ -179,30 +213,7 @@ impl Pad {
                 };
                 self.replace(sel, next, true, w, cx)
             }
-            _ if id.starts_with("MULTISELECT") => {
-                if id == "MULTISELECTUNDO" {
-                    self.highlight(sel, cx);
-                    return;
-                }
-                let q = Query {
-                    find: chunk.into(),
-                    word: id.ends_with("WHOLEWORD"),
-                    case: id.contains("MATCHCASE"),
-                    ..Default::default()
-                };
-                if let Ok(re) = q.compile() {
-                    editor.update(cx, |i, cx| {
-                        for m in re.find_iter(&text) {
-                            if m.range() != sel && (id.starts_with("MULTISELECTALL") || m.start() >= sel.end) {
-                                i.add_selection(m.range(), cx);
-                                if !id.starts_with("MULTISELECTALL") {
-                                    break;
-                                }
-                            }
-                        }
-                    })
-                }
-            }
+            _ if id.starts_with("MULTISELECT") => self.multiple(id, &text, sel, cx),
             _ if id.contains("CASE") => self.replace(sel, lines::case(id, chunk), true, w, cx),
             _ if id.starts_with("INSERT_DATETIME") => self.replace(
                 sel,
@@ -217,7 +228,7 @@ impl Pad {
             ),
             _ => {
                 let range = if sel.is_empty() && !id.contains("COMMENT") { 0..text.len() } else { lines };
-                if let Some(s) = lines::transform(id, &text[range.clone()], lang, self.settings.tabs) {
+                if let Some(s) = lines::transform(id, &text[range.clone()], lang, self.tab_width()) {
                     self.replace(range, s, !sel.is_empty(), w, cx)
                 } else {
                     self.unsupported(id, cx)

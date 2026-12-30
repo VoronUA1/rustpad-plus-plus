@@ -8,27 +8,32 @@ impl Pad {
     }
 
     pub fn cycle_tabs(&mut self, forward: bool, w: &mut Window, cx: &mut Context<Self>) {
-        if self.docs.len() < 2 {
+        if self.docs.len() < 2 && self.workspace.second.is_none() {
             return;
         }
-        if !self.settings.enabled("CHECK_ENABLEDOCSWITCHER") {
-            self.navigate_tab(forward, w, cx);
-            return;
-        }
+        let enabled = self.settings.enabled("CHECK_ENABLEDOCSWITCHER");
         if self.workspace.switching.is_empty() {
             self.menu = Popup::default();
             self.remember_tab();
-            let mut ids: Vec<_> = self.docs.iter().map(|d| d.id).collect();
-            if self.settings.enabled("CHECK_STYLEMRU") {
+            let right = self.workspace.right_active;
+            let mut ids = Vec::new();
+            for side in [right, !right] {
+                ids.extend(self.view_tabs(side).into_iter().map(|idx| self.docs[idx].row_key(side)));
+            }
+            if enabled && self.settings.enabled("CHECK_STYLEMRU") {
                 let order: std::collections::HashMap<_, _> =
                     self.workspace.recent_tabs.iter().copied().enumerate().map(|(i, id)| (id, i)).collect();
                 ids.sort_by_key(|id| order.get(id).copied().unwrap_or(usize::MAX));
             }
-            self.workspace.switch_index = ids.iter().position(|&id| id == self.doc().id).unwrap_or_default();
+            self.workspace.switch_index =
+                ids.iter().position(|&id| id == self.doc().row_key(right)).unwrap_or_default();
             self.workspace.switching = ids;
         }
         let len = self.workspace.switching.len();
         self.workspace.switch_index = (self.workspace.switch_index + if forward { 1 } else { len - 1 }) % len;
+        if !enabled {
+            return self.finish_switch(true, w, cx);
+        }
         cx.notify()
     }
 
@@ -36,8 +41,11 @@ impl Pad {
         let id = self.workspace.switching.get(self.workspace.switch_index).copied();
         self.workspace.switching.clear();
         self.workspace.wheel_switch = false;
-        if accept && let Some(idx) = self.docs.iter().position(|d| Some(d.id) == id) {
-            self.select(idx, w, cx)
+        if accept
+            && let Some(key) = id
+            && let Some((idx, right)) = self.docs.iter().enumerate().find_map(|(i, d)| Some((i, d.row_side(key)?)))
+        {
+            self.select_view(idx, right, w, cx)
         }
         cx.notify()
     }
@@ -55,14 +63,8 @@ impl Pad {
             .min_w(px(180.))
             .max_w(relative(0.9));
         for (i, id) in ws.switching.iter().enumerate().skip(start).take(count) {
-            let Some(doc) = self.docs.iter().find(|d| d.id == *id) else { continue };
-            let icon = if doc.readonly {
-                "readonly.png"
-            } else if doc.changed() {
-                "unsaved.png"
-            } else {
-                "saved.png"
-            };
+            let Some(doc) = self.docs.iter().find(|d| d.row_side(*id).is_some()) else { continue };
+            let icon = self.tab_icon(doc);
             let hover = self.hover();
             list = list.child(
                 div()
@@ -73,6 +75,7 @@ impl Pad {
                     .h(px(24.))
                     .px(px(5.))
                     .hover(move |s| s.bg(hover))
+                    .when(doc.color != 0, |d| d.bg(self.tab_color(doc.color)))
                     .when(i == ws.switch_index, |d| d.bg(rgb(0x0078d7)).text_color(white()))
                     .on_mouse_down(
                         MouseButton::Left,
