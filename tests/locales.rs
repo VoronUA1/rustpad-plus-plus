@@ -47,6 +47,15 @@ fn language_codes_and_saved_names_select_the_same_catalog() {
 }
 
 #[test]
+fn ukrainian_locale_returns_translated_interface_text() {
+    let mut settings = Settings::default();
+    settings.values.insert("COMBO_LOCALIZATION".into(), "uk-UA".into());
+    assert_eq!(settings.locale().name(), "Українська");
+    assert_eq!(settings.tr("File"), "Файл");
+    assert_eq!(settings.tr("Window"), "Вікно");
+}
+
+#[test]
 fn english_covers_menu_and_preference_labels() {
     use crate::foundation::{appearance::FORMS, catalog};
     catalog::init().unwrap();
