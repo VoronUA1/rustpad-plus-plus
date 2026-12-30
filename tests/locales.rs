@@ -33,6 +33,10 @@ fn language_codes_and_saved_names_select_the_same_catalog() {
         ("en_GB", "English"),
         ("de", "Deutsch"),
         ("zh-Hans", "简体中文"),
+        ("uk", "Українська"),
+        ("uk-UA", "Українська"),
+        ("uk_UA", "Українська"),
+        ("Українська", "Українська"),
         ("English", "English"),
         ("unknown", "English"),
     ] {
